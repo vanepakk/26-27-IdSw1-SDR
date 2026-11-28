@@ -62,13 +62,13 @@ Ciclo de vida de las entidades principales del dominio.
 
 ---
 
-## [Diagramas de flujo](https://github.com/vanepakk/26-27-IdSw1-SDR/tree/feature/diagrama-flujo-de-adaptaci%C3%B3n-de-oferta-acad%C3%A9mica/documentos/modeloDeDominio/diagramaDeFlujo)
+## [Diagramas de flujo](documentos/modeloDeDominio/diagramaDeFlujo)
 
 Procesos del gestor web descritos paso a paso.
 
 | Proceso | Bloque |
 | :--- | :--- |
-| **[Publicación de contenido](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/diagrama-flujo-publicac%C3%ADon-contenido/documentos/modeloDeDominio/diagramaDeEstados/publicacionContenido.svg)** | GESTOR-WEB |
+| **[Publicación de contenido](documentos/modeloDeDominio/diagramaDeFlujo/publicacionContenido.svg)** | GESTOR-WEB |
 | **[Adaptación de la oferta académica por país](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/diagrama-flujo-de-adaptaci%C3%B3n-de-oferta-acad%C3%A9mica/documentos/modeloDeDominio/diagramaDeFlujo/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.svg)** | GESTOR-WEB |
 
 <br>
