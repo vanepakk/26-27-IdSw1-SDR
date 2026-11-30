@@ -142,6 +142,7 @@ Pendiente de incorporar.
 │   ├── propuestaActual/
 │   ├── propuestaSolución/
 │   ├── propuestaSolucionDividida/
+│   ├── diagramaDeEstados/
 │   └── diagramaDeFlujo/
 └── casos-de-uso/
     └── contexto/
