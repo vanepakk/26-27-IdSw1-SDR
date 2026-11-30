@@ -102,7 +102,7 @@ Identificación de los actores que utilizan el sistema y los objetivos de cada u
 | Contenido | Descripción |
 |---|---|
 | [Diagramas de contexto](https://github.com/vanepakk/26-27-IdSw1-SDR/tree/feature/diagramas-de-contexto/documentos/modeloDeDominio/diagramasDeContexto) | Casos de uso disponibles para Administrador, Editor y Usuario |
-| Actores y casos de uso | Pendiente de completar |
+| [Actores y casos de uso](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/priorizar-casos-de-uso/documentos/casosDeUso/actoresCasosUsoGestorWeb.svg) | Actores del gestor web y casos de uso de cada uno |
 | Casos de uso detallados | Pendiente de completar |
 
 Los diagramas de contexto se incorporarán a `casos-de-uso/contexto/` tras la integración de la rama correspondiente.
