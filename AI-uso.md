@@ -1,7 +1,7 @@
 
 # Uso de Inteligencia Artificial
 
-Durante el desarrollo del proyecto se ha utilizado ChatGPT como herramienta de apoyo para las siguientes tareas:
+Durante el desarrollo del proyecto se han utilizado diferentes modelos de inteligencia artificial como herramienta de apoyo para las siguientes tareas:
 
 - Elaboración y organización de diagramas PlantUML.
 - Reorganización de la estructura del repositorio.
