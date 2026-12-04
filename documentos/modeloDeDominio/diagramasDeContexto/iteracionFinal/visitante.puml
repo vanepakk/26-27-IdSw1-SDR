@@ -1,0 +1,30 @@
+@startuml diagramaContextoVisitante
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del Visitante: recortado del DiagramaDeContexto000.
+' No inicia sesión: entra a la web con navegar(), navega por países, directorios
+' y vistas, acepta cookies, cambia de idioma y rellena formularios.
+
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+
+' Entra a la web con navegar(), que lo deja en la lista de países (como funiber.org)
+[*] --> PAISES_ABIERTO : navegar()
+' Acepta las cookies al entrar, antes de elegir país
+PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()
+' idioma es atributo de País: cambiar de idioma es pasar al Directorio de otro País
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
+' El formulario es un Componente de la Vista: se rellena sin salir de ella
+VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()
+' DirectorioRaiz contiene 1..* Directorio: PAISES_ABIERTO es la lista; cada
+' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
+PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
+DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+
+@enduml
