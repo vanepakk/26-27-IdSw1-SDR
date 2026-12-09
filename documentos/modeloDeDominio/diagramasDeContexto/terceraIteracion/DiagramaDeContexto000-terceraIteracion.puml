@@ -1,0 +1,105 @@
+@startuml DiagramaDeContexto000
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto GENERAL del Gestor Web, organizado por RAMAS:
+' cada diagrama de actor es la suma exacta de sus ramas.
+'   Visitante     = VISITANTE (web pública, árbol propio)
+'   Editor        = NAVEGACIÓN DEL GESTOR + EDITOR
+'   Administrador = NAVEGACIÓN DEL GESTOR + EDITOR + ADMINISTRADOR (Administrador --|> Editor)
+
+state WEB_DIRECTORIOS_ABIERTO
+state WEB_DIRECTORIO_PAIS_ABIERTO
+state WEB_SUBDIRECTORIO_ABIERTO
+state WEB_VISTA_ABIERTO
+state SESION_CERRADA
+state PANEL_GESTOR_ABIERTO
+state DIRECTORIOS_ABIERTO
+state DIRECTORIO_PAIS_ABIERTO
+state SUBDIRECTORIO_ABIERTO
+state VISTA_ABIERTO
+state VISTA_EN_EDICION
+state VERSIONES_ABIERTO
+
+' ===== VISITANTE -- web pública, sin sesión (árbol propio: la web publicada no es el gestor) =====
+' Los estados WEB_ son lo que ve el Visitante: la web PUBLICADA. Mismas clases del
+' modelo que el gestor (Directorio, País, Subdirectorio, Vista), pero otro contexto:
+' aquí no hay casos de uso de gestión, solo de consulta
+[*] --> WEB_DIRECTORIOS_ABIERTO : navegar()
+' Acepta las cookies al entrar, antes de elegir país
+WEB_DIRECTORIOS_ABIERTO --> WEB_DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()
+WEB_DIRECTORIOS_ABIERTO --> WEB_DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+WEB_DIRECTORIO_PAIS_ABIERTO --> WEB_DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+' idioma es atributo de País: cambiar de idioma es pasar al Directorio de otro País
+WEB_DIRECTORIO_PAIS_ABIERTO --> WEB_DIRECTORIO_PAIS_ABIERTO : cambiarIdioma()
+WEB_DIRECTORIO_PAIS_ABIERTO --> WEB_SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+WEB_SUBDIRECTORIO_ABIERTO --> WEB_DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+' Vista: dos entradas y dos retornos, como en el gestor
+WEB_DIRECTORIO_PAIS_ABIERTO --> WEB_VISTA_ABIERTO : abrirVista()
+WEB_SUBDIRECTORIO_ABIERTO --> WEB_VISTA_ABIERTO : abrirVista()
+WEB_VISTA_ABIERTO --> WEB_DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+WEB_VISTA_ABIERTO --> WEB_SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+' El formulario es un Componente de la Vista: se rellena sin salir de ella
+WEB_VISTA_ABIERTO --> WEB_VISTA_ABIERTO : rellenarFormulario()
+
+' ===== EDITOR -- sesión, panel, contenido y consulta de versiones (el Administrador lo hereda) =====
+[*] --> SESION_CERRADA
+SESION_CERRADA --> PANEL_GESTOR_ABIERTO : iniciarSesion()
+' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PANEL_GESTOR_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' El panel es la entrada del gestor (como SISTEMA_DISPONIBLE en pyCelda);
+' la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
+PANEL_GESTOR_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+DIRECTORIOS_ABIERTO --> PANEL_GESTOR_ABIERTO : abrirPanelGestor()
+' Editor -- Contenido : cambia -- sin salir de la vista
+VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
+' Historial de la Vista (Vista 1 -- 1..* Versión): el Editor solo consulta
+VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+
+' ===== NAVEGACIÓN DEL GESTOR -- Editor y Administrador =====
+' DirectorioRaiz contiene 1..* Directorio: DIRECTORIOS_ABIERTO es la lista; cada
+' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIO_PAIS_ABIERTO
+DIRECTORIOS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+' Subdirectorio: composición de Directorio, vive anidado en él (sin listado propio),
+' como AsignaturaPrograma dentro de Programa en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+SUBDIRECTORIO_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+' Vista: dos entradas (Directorio la tiene como principal, Subdirectorio la muestra)
+' y dos retornos, uno por cada entrada -- mismo patrón que AsignaturaPrograma en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+SUBDIRECTORIO_ABIERTO --> VISTA_ABIERTO : abrirVista()
+VISTA_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+VISTA_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+
+' ===== ADMINISTRADOR -- estructura, edición de la vista, publicación y restauración =====
+' Patrón lista/detalle de pyCelda: crearX() abre lo recién creado;
+' eliminarX() desde el padre, sin abrirlo (como eliminarFacultad())
+DIRECTORIOS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : crearDirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarDirectorio()
+DIRECTORIO_PAIS_ABIERTO --> SUBDIRECTORIO_ABIERTO : crearSubdirectorio()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : eliminarSubdirectorio()
+DIRECTORIO_PAIS_ABIERTO --> VISTA_ABIERTO : crearVista()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : eliminarVista()
+SUBDIRECTORIO_ABIERTO --> VISTA_ABIERTO : crearVista()
+SUBDIRECTORIO_ABIERTO --> SUBDIRECTORIO_ABIERTO : eliminarVista()
+' Subdirectorio * -- * Vista : muestra -- enlaza una vista ya existente
+SUBDIRECTORIO_ABIERTO --> SUBDIRECTORIO_ABIERTO : vincularVista()
+' editarVista(): contexto de edición con sus <<extend>> del diagrama de casos de uso
+' (Vista * -- * Componente : se compone de)
+VISTA_ABIERTO --> VISTA_EN_EDICION : editarVista()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : crearComponente()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : editarComponente()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : eliminarComponente()
+' La Vista es la unidad de publicación (estado publicado / no publicado)
+VISTA_EN_EDICION --> VISTA_EN_EDICION : publicarVista()
+VISTA_EN_EDICION --> VISTA_ABIERTO : abrirVista()
+' Segunda entrada al historial: desde la edición se restaura una versión anterior
+VISTA_EN_EDICION --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()
+VERSIONES_ABIERTO --> VISTA_EN_EDICION : editarVista()
+
+@enduml
