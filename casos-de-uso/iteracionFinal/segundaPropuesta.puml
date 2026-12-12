@@ -1,0 +1,116 @@
+@startuml actoresCasosUsoGestorWebPanel
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+skinparam rectangle {
+  BorderColor #888888
+  FontStyle bold
+}
+
+' VARIANTE: en vez de 17 flechas <<extend>> hacia abrirPanelGestor(), el panel
+' se dibuja como un recuadro. Todo lo que está dentro se hace DESDE el panel
+' (tras iniciar sesión y abrirPanelGestor()); lo de fuera es la web pública.
+
+actor Visitante
+actor UsuarioNoLogueado
+actor Editor
+actor Administrador
+
+rectangle "Web pública" {
+  usecase navegar as "navegar()"
+  usecase gestionarPreferenciasCookies as "gestionarPreferenciasCookies()"
+  usecase cambiarIdioma as "cambiarIdioma()"
+  usecase rellenarFormulario as "rellenarFormulario()"
+  usecase abrirDirectorioRaiz as "abrirDirectorioRaiz()"
+  usecase abrirDirectorio as "abrirDirectorio()"
+  usecase abrirSubdirectorio as "abrirSubdirectorio()"
+  usecase abrirVista as "abrirVista()"
+}
+
+usecase iniciarSesion as "iniciarSesion()"
+
+rectangle "Panel del gestor" {
+  rectangle "Acceso" {
+    usecase abrirPanelGestor as "abrirPanelGestor()"
+    usecase cerrarSesion as "cerrarSesion()"
+  }
+
+  rectangle "Contenido y versiones" {
+    usecase editarContenido as "editarContenido()"
+    usecase crearVersion as "crearVersion()"
+    usecase enviarVersionARevision as "enviarVersionARevision()"
+    usecase abrirVersiones as "abrirVersiones()"
+    usecase restaurarVersion as "restaurarVersion()"
+  }
+
+  rectangle "Revisión" {
+    usecase publicarVista as "publicarVista()"
+    usecase devolverVersionAEdicion as "devolverVersionAEdicion()"
+  }
+
+  rectangle "Estructura" {
+    usecase crearDirectorio as "crearDirectorio()"
+    usecase eliminarDirectorio as "eliminarDirectorio()"
+    usecase crearSubdirectorio as "crearSubdirectorio()"
+    usecase eliminarSubdirectorio as "eliminarSubdirectorio()"
+    usecase crearVista as "crearVista()"
+    usecase eliminarVista as "eliminarVista()"
+    usecase vincularVista as "vincularVista()"
+  }
+
+  rectangle "Edición de la vista" {
+    usecase editarVista as "editarVista()"
+    usecase crearComponente as "crearComponente()"
+    usecase editarComponente as "editarComponente()"
+    usecase eliminarComponente as "eliminarComponente()"
+  }
+}
+
+' --- Visitante ---
+Visitante -- navegar
+Visitante -- gestionarPreferenciasCookies
+Visitante -- cambiarIdioma
+Visitante -- rellenarFormulario
+Visitante -- abrirDirectorioRaiz
+Visitante -- abrirDirectorio
+Visitante -- abrirSubdirectorio
+Visitante -- abrirVista
+
+' --- Acceso al panel ---
+UsuarioNoLogueado -- iniciarSesion
+iniciarSesion <.. abrirPanelGestor : <<extend>>\n(credenciales válidas)
+
+' --- Editor ---
+abrirDirectorioRaiz -- Editor
+abrirDirectorio -- Editor
+abrirSubdirectorio -- Editor
+abrirVista -- Editor
+Editor -- editarContenido
+Editor -- enviarVersionARevision
+Editor -- abrirVersiones
+Editor -- abrirPanelGestor
+Editor -- cerrarSesion
+editarContenido ..> crearVersion : <<include>>
+abrirVersiones <.. restaurarVersion : <<extend>>\n(rol = Administrador)
+
+' --- Administrador (hereda todo lo del Editor) ---
+Editor <|-- Administrador
+Administrador -- publicarVista
+Administrador -- devolverVersionAEdicion
+Administrador -- crearDirectorio
+Administrador -- eliminarDirectorio
+Administrador -- crearSubdirectorio
+Administrador -- eliminarSubdirectorio
+Administrador -- crearVista
+Administrador -- eliminarVista
+Administrador -- vincularVista
+Administrador -- editarVista
+editarVista <.. crearComponente : <<extend>>
+editarVista <.. editarComponente : <<extend>>
+editarVista <.. eliminarComponente : <<extend>>
+
+@enduml
