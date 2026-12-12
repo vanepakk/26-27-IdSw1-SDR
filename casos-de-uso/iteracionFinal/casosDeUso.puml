@@ -1,0 +1,136 @@
+@startuml actoresCasosUsoGestorWebPublicarVersion
+
+left to right direction
+
+' Diagrama de actores y casos de uso del Gestor Web -- iteración final.
+' Basado en DiagramaDeContexto000 (iteración final): cada caso de uso es una
+' transición de aquel, con el mismo nombre. Los del flujo de revisión
+' (enviarVersionARevision(), publicarVersion(), devolverVersionAEdicion()) y
+' crearVersion() son posteriores y se detallan en diagramaEstadosVista.puml.
+'
+' Estados del contexto donde vive cada grupo:
+'   SESION_CERRADA       iniciarSesion()
+'   PAIS_ABIERTO         cerrarSesion(), abrirDirectorioRaiz()
+'   PAISES_ABIERTO       navegar() (entrada), gestionarPreferenciasCookies(),
+'                        abrirPanelGestor(), crearDirectorio(), abrirDirectorio(),
+'                        eliminarDirectorio()
+'   DIRECTORIOS_ABIERTO  abrirSubdirectorio(), crearSubdirectorio(),
+'                        eliminarSubdirectorio(), cambiarIdioma(), crearVista(),
+'                        abrirVista(), eliminarVista(), vincularVista()
+'   VISTA_ABIERTO        editarContenido(), rellenarFormulario(), editarVista() y
+'                        sus <<extend>>, abrirVersiones(), enviarVersionARevision(),
+'                        publicarVersion(), devolverVersionAEdicion()
+'   VERSIONES_ABIERTO    restaurarVersion()
+
+actor Visitante
+actor Editor
+actor Administrador
+actor UsuarioNoLogueado
+
+' --- Visitante: web pública, sin sesión ---
+usecase navegar as "navegar()"
+usecase gestionarPreferenciasCookies as "gestionarPreferenciasCookies()"
+usecase cambiarIdioma as "cambiarIdioma()"
+usecase rellenarFormulario as "rellenarFormulario()"
+
+' --- Navegación compartida por los tres actores ---
+usecase abrirDirectorioRaiz as "abrirDirectorioRaiz()"
+usecase abrirDirectorio as "abrirDirectorio()"
+usecase abrirSubdirectorio as "abrirSubdirectorio()"
+usecase abrirVista as "abrirVista()"
+
+' --- Editor ---
+usecase cerrarSesion as "cerrarSesion()"
+usecase abrirPanelGestor as "abrirPanelGestor()"
+usecase editarContenido as "editarContenido()"
+usecase abrirVersiones as "abrirVersiones()"
+usecase enviarVersionARevision as "enviarVersionARevision()"
+usecase crearVersion as "crearVersion()"
+
+' --- Administrador: estructura ---
+usecase crearDirectorio as "crearDirectorio()"
+usecase eliminarDirectorio as "eliminarDirectorio()"
+usecase crearSubdirectorio as "crearSubdirectorio()"
+usecase eliminarSubdirectorio as "eliminarSubdirectorio()"
+usecase crearVista as "crearVista()"
+usecase eliminarVista as "eliminarVista()"
+usecase vincularVista as "vincularVista()"
+usecase editarVista as "editarVista()"
+
+' --- Administrador: dentro de la vista y del historial ---
+usecase crearComponente as "crearComponente()"
+usecase editarComponente as "editarComponente()"
+usecase eliminarComponente as "eliminarComponente()"
+usecase publicarVersion as "publicarVersion()"
+usecase devolverVersionAEdicion as "devolverVersionAEdicion()"
+usecase restaurarVersion as "restaurarVersion()"
+
+usecase iniciarSesion as "iniciarSesion()"
+
+' Visitante: no inicia sesión; entra a la web con navegar()
+navegar -- Visitante
+gestionarPreferenciasCookies -- Visitante
+' idioma es atributo de País (Directorio 1 -- 1 País)
+cambiarIdioma -- Visitante
+' el formulario es un Componente de la Vista
+rellenarFormulario -- Visitante
+Visitante -- abrirDirectorioRaiz
+Visitante -- abrirDirectorio
+Visitante -- abrirSubdirectorio
+Visitante -- abrirVista
+
+' Editor: navega, cambia el Contenido (Editor -- Contenido : cambia) y consulta
+' el historial de la vista
+abrirDirectorioRaiz -- Editor
+abrirDirectorio -- Editor
+abrirSubdirectorio -- Editor
+abrirVista -- Editor
+Editor -- cerrarSesion
+Editor -- abrirPanelGestor
+Editor -- editarContenido
+Editor -- abrirVersiones
+' Revisión: cuando termina de cambiar el contenido, el Editor envía la versión al
+' Administrador; pasa de no publicado a en revisión (como
+' enviarGuiaARevision() del Profesor en pyCelda)
+Editor -- enviarVersionARevision
+' Cada edición del contenido deja una versión nueva en el historial de la Vista
+' (Vista 1 -- 1..* Versión), esté publicada o no: ocurre siempre, por eso es
+' <<include>> y no <<extend>>
+editarContenido ..> crearVersion : <<include>>
+
+' Administrador --|> Editor: hereda todo lo del Editor; aquí solo lo propio
+Editor <|-- Administrador
+crearDirectorio -- Administrador
+eliminarDirectorio -- Administrador
+crearSubdirectorio -- Administrador
+eliminarSubdirectorio -- Administrador
+crearVista -- Administrador
+eliminarVista -- Administrador
+' Subdirectorio * -- * Vista : muestra -- enlaza una vista ya existente
+vincularVista -- Administrador
+editarVista -- Administrador
+' Revisión: el Administrador decide sobre la versión que le envió el Editor --
+' la publica (en revisión -> publicado) o se la devuelve (en revisión -> no publicado).
+' El estado (publicado / no publicado / en revisión) es de la Versión, por eso los
+' tres casos de uso del flujo hablan de versión: enviar, publicar y devolver
+' Casos de uso propios, no <<extend>>: son decisiones del Administrador que no
+' dependen de estar editando la vista
+publicarVersion -- Administrador
+devolverVersionAEdicion -- Administrador
+
+' Edición de la vista: en el contexto son autotransiciones de VISTA_ABIERTO, no
+' un estado aparte. Aquí, comportamiento opcional que ocurre al editar la vista.
+crearComponente ..> editarVista : <<extend>>
+editarComponente ..> editarVista : <<extend>>
+eliminarComponente ..> editarVista : <<extend>>
+
+' Restaurar se hace dentro del historial (VERSIONES_ABIERTO, al que se llega con
+' abrirVersiones()): extensión del caso de uso del Editor, solo para el Administrador
+abrirVersiones <.. restaurarVersion : <<extend>>\n(condición: rol = Administrador)
+
+' iniciarSesion() lo invoca UsuarioNoLogueado: el rol solo existe tras validar
+' las credenciales (criterio de actoresCasosUsoProfesor.puml en pyCelda)
+abrirPanelGestor ..> iniciarSesion : <<extend>>
+iniciarSesion -- UsuarioNoLogueado
+
+@enduml
