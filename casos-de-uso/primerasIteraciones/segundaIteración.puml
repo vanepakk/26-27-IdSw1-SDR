@@ -1,0 +1,84 @@
+@startuml actoresCasosUsoGestorWebAbstractoSinExtend
+
+left to right direction
+
+' Variante abstracta del diagrama general de casos de uso del Gestor Web.
+'
+' editarVista() es del Administrador (el "superadmin"): engloba todo lo que se
+' hace DENTRO de una vista (Vista "se compone de" Componente y "tiene" Versión
+' en cerebro-v16). El detalle -- crear/editar/eliminar Componente y
+' publicar/restaurar Versión -- va en actoresCasosUsoAdministrador.puml.
+
+actor Visitante
+actor Editor
+actor Administrador
+actor UsuarioNoLogueado
+
+usecase navegar as "navegar()"
+usecase rellenarFormulario as "rellenarFormulario()"
+usecase cambiarIdioma as "cambiarIdioma()"
+usecase gestionarPreferenciasCookies as "gestionarPreferenciasCookies()"
+usecase abrirVista as "abrirVista()"
+
+usecase abrirDirectorioRaiz as "abrirDirectorioRaiz()"
+usecase abrirDirectorio as "abrirDirectorio()"
+usecase abrirSubdirectorio as "abrirSubdirectorio()"
+usecase cerrarSesion as "cerrarSesion()"
+usecase abrirPanelGestor as "abrirPanelGestor()"
+usecase editarContenido as "editarContenido()"
+usecase abrirVersiones as "abrirVersiones()"
+
+usecase crearDirectorio as "crearDirectorio()"
+usecase eliminarDirectorio as "eliminarDirectorio()"
+usecase editarPais as "editarPais()"
+usecase crearSubdirectorio as "crearSubdirectorio()"
+usecase eliminarSubdirectorio as "eliminarSubdirectorio()"
+usecase crearVista as "crearVista()"
+usecase eliminarVista as "eliminarVista()"
+usecase vincularVista as "vincularVista()"
+usecase editarVista as "editarVista()"
+
+usecase iniciarSesion as "iniciarSesion()"
+
+' Visitante: no inicia sesión, entra a la web con navegar()
+navegar -- Visitante
+rellenarFormulario -- Visitante
+' idioma es atributo de País en cerebro-v16 (cada Directorio es un País)
+cambiarIdioma -- Visitante
+gestionarPreferenciasCookies -- Visitante
+Visitante -- abrirDirectorioRaiz
+Visitante -- abrirDirectorio
+Visitante -- abrirSubdirectorio
+Visitante -- abrirVista
+
+' Editor: navega la estructura, cambia el Contenido (Editor -- Contenido : cambia)
+' y consulta las versiones
+abrirDirectorioRaiz -- Editor
+abrirDirectorio -- Editor
+abrirSubdirectorio -- Editor
+abrirVista -- Editor
+Editor -- cerrarSesion
+Editor -- abrirPanelGestor
+Editor -- editarContenido
+Editor -- abrirVersiones
+
+' Administrador --|> Editor (cerebro-v16): hereda todo lo del Editor;
+' se le une la estructura y editarVista()
+Editor <|-- Administrador
+crearDirectorio -- Administrador
+eliminarDirectorio -- Administrador
+' País es la única clase de la estructura con atributos propios (idioma, denominación)
+editarPais -- Administrador
+crearSubdirectorio -- Administrador
+eliminarSubdirectorio -- Administrador
+crearVista -- Administrador
+eliminarVista -- Administrador
+' Subdirectorio "*" -- "*" Vista : muestra -> una vista puede mostrarse en varios subdirectorios
+vincularVista -- Administrador
+editarVista -- Administrador
+
+' iniciarSesion() lo invoca UsuarioNoLogueado (criterio de pyCelda)
+abrirPanelGestor ..> iniciarSesion : <<extend>>
+iniciarSesion -- UsuarioNoLogueado
+
+@enduml
