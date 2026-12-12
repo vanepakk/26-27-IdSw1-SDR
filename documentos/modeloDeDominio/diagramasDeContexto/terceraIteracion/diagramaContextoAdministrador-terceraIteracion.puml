@@ -1,0 +1,77 @@
+@startuml diagramaContextoAdministrador
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del Administrador = ramas NAVEGACIÓN DEL GESTOR + EDITOR + ADMINISTRADOR
+' del general (Administrador --|> Editor: hereda la rama del Editor)
+
+state SESION_CERRADA
+state PANEL_GESTOR_ABIERTO
+state DIRECTORIOS_ABIERTO
+state DIRECTORIO_PAIS_ABIERTO
+state SUBDIRECTORIO_ABIERTO
+state VISTA_ABIERTO
+state VISTA_EN_EDICION
+state VERSIONES_ABIERTO
+
+' ===== EDITOR -- sesión, panel, contenido y consulta de versiones (el Administrador lo hereda) =====
+[*] --> SESION_CERRADA
+SESION_CERRADA --> PANEL_GESTOR_ABIERTO : iniciarSesion()
+' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PANEL_GESTOR_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' El panel es la entrada del gestor (como SISTEMA_DISPONIBLE en pyCelda);
+' la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
+PANEL_GESTOR_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+DIRECTORIOS_ABIERTO --> PANEL_GESTOR_ABIERTO : abrirPanelGestor()
+' Editor -- Contenido : cambia -- sin salir de la vista
+VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
+' Historial de la Vista (Vista 1 -- 1..* Versión): el Editor solo consulta
+VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+
+' ===== NAVEGACIÓN DEL GESTOR -- Editor y Administrador =====
+' DirectorioRaiz contiene 1..* Directorio: DIRECTORIOS_ABIERTO es la lista; cada
+' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIO_PAIS_ABIERTO
+DIRECTORIOS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+' Subdirectorio: composición de Directorio, vive anidado en él (sin listado propio),
+' como AsignaturaPrograma dentro de Programa en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+SUBDIRECTORIO_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+' Vista: dos entradas (Directorio la tiene como principal, Subdirectorio la muestra)
+' y dos retornos, uno por cada entrada -- mismo patrón que AsignaturaPrograma en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+SUBDIRECTORIO_ABIERTO --> VISTA_ABIERTO : abrirVista()
+VISTA_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+VISTA_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+
+' ===== ADMINISTRADOR -- estructura, edición de la vista, publicación y restauración =====
+' Patrón lista/detalle de pyCelda: crearX() abre lo recién creado;
+' eliminarX() desde el padre, sin abrirlo (como eliminarFacultad())
+DIRECTORIOS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : crearDirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarDirectorio()
+DIRECTORIO_PAIS_ABIERTO --> SUBDIRECTORIO_ABIERTO : crearSubdirectorio()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : eliminarSubdirectorio()
+DIRECTORIO_PAIS_ABIERTO --> VISTA_ABIERTO : crearVista()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : eliminarVista()
+SUBDIRECTORIO_ABIERTO --> VISTA_ABIERTO : crearVista()
+SUBDIRECTORIO_ABIERTO --> SUBDIRECTORIO_ABIERTO : eliminarVista()
+' Subdirectorio * -- * Vista : muestra -- enlaza una vista ya existente
+SUBDIRECTORIO_ABIERTO --> SUBDIRECTORIO_ABIERTO : vincularVista()
+' editarVista(): contexto de edición con sus <<extend>> del diagrama de casos de uso
+' (Vista * -- * Componente : se compone de)
+VISTA_ABIERTO --> VISTA_EN_EDICION : editarVista()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : crearComponente()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : editarComponente()
+VISTA_EN_EDICION --> VISTA_EN_EDICION : eliminarComponente()
+' La Vista es la unidad de publicación (estado publicado / no publicado)
+VISTA_EN_EDICION --> VISTA_EN_EDICION : publicarVista()
+VISTA_EN_EDICION --> VISTA_ABIERTO : abrirVista()
+' Segunda entrada al historial: desde la edición se restaura una versión anterior
+VISTA_EN_EDICION --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()
+VERSIONES_ABIERTO --> VISTA_EN_EDICION : editarVista()
+
+@enduml

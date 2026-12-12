@@ -1,0 +1,58 @@
+@startuml diagramaContextoAdministrador
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del Administrador: recortado del DiagramaDeContexto000.
+' Administrador --|> Editor: tiene todo lo del Editor, más crear y eliminar la
+' estructura, editar la vista (componentes y publicación) y restaurar versiones.
+
+state SESION_CERRADA
+state PAIS_ABIERTO
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+state VERSIONES_ABIERTO
+
+[*] --> SESION_CERRADA
+SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
+' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' PAIS_ABIERTO es la entrada del gestor tras iniciar sesión (como SISTEMA_DISPONIBLE
+' en pyCelda); la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
+PAIS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()
+' Editor -- Contenido : cambia -- sin salir de la vista
+VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
+' Historial de la Vista (Vista 1 -- 1..* Versión): el Editor consulta
+VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+' El Administrador restaura una versión anterior desde el historial
+VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()
+' DirectorioRaiz contiene 1..* Directorio: PAISES_ABIERTO es la lista; cada
+' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
+PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
+DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+' Patrón lista/detalle de pyCelda: crearX() abre lo recién creado;
+' eliminarX() desde el padre, sin abrirlo (como eliminarFacultad()).
+' Subdirectorio no tiene estado propio: es composición de Directorio y se elimina
+' desde DIRECTORIOS_ABIERTO
+PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()
+PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio()
+DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista()
+' editarVista() ya no abre un estado: es una transición de la Vista, y sus <<extend>>
+' (componentes y publicación) también son autotransiciones de VISTA_ABIERTO
+VISTA_ABIERTO --> VISTA_ABIERTO : editarVista()
+VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : editarComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente()
+' La Vista es la unidad de publicación (estado publicado / no publicado)
+VISTA_ABIERTO --> VISTA_ABIERTO : publicarVista()
+
+@enduml

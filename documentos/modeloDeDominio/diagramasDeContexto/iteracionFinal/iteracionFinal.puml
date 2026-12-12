@@ -1,0 +1,80 @@
+@startuml DiagramaDeContexto000
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto GENERAL del Gestor Web (Administrador, Editor y Visitante).
+
+state SESION_CERRADA
+state PAIS_ABIERTO
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+state VERSIONES_ABIERTO
+
+[*] --> SESION_CERRADA
+' El Visitante no inicia sesión: entra a la web con navegar(), que lo deja en la
+' lista de países, como quien entra a funiber.org
+[*] --> PAISES_ABIERTO : navegar()
+
+SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
+' credenciales invalidas: no hay transicion de estado, self-loop explicito
+' (mismo criterio que pyCelda)
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
+
+' PAIS_ABIERTO es la entrada del gestor (como SISTEMA_DISPONIBLE en pyCelda);
+' la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
+PAIS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()
+
+' Países -- DirectorioRaiz contiene 1..* Directorio y cada Directorio corresponde
+' a un País (Directorio 1 -- 1 País): PAISES_ABIERTO es la lista.
+' crearDirectorio() abre el directorio recién creado; eliminarDirectorio() desde
+' la lista, sin abrirlo (como eliminarFacultad() en pyCelda)
+PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()
+PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio()
+' El Visitante acepta las cookies al entrar, antes de elegir país
+PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()
+DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+
+' Directorios -- los directorios de un país. Subdirectorio no tiene estado propio:
+' es composición de Directorio (Directorio 1 -- * Subdirectorio) y se recorre,
+' crea y elimina sin salir de este contexto
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : crearSubdirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio()
+' cambiarIdioma(): idioma es atributo de País
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
+
+' Vista: crearVista() abre la vista nueva; eliminarVista() desde el directorio,
+' sin abrirla. vincularVista(): Subdirectorio * -- * Vista : muestra
+DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()
+DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista()
+VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+
+' Sin salir de la vista: el Editor cambia el Contenido (Editor -- Contenido : cambia)
+' y el Visitante rellena un formulario (Componente de tipo formulario)
+VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
+VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()
+
+' Edición de la vista: no es un estado, son transiciones de la Vista.
+' editarVista() y sus <<extend>> del diagrama de casos de uso son autotransiciones
+' (como editarMateria() y sus asociaciones sobre MATERIA_ABIERTO en pyCelda).
+' publicado / no publicado es una propiedad de la Vista que cambia publicarVista()
+VISTA_ABIERTO --> VISTA_ABIERTO : editarVista()
+VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : editarComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : publicarVista()
+
+' Versiones: historial de la Vista (Vista 1 -- 1..* Versión). El Editor consulta;
+' el Administrador restaura una versión anterior
+VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()
+VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+
+@enduml

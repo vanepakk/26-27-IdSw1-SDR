@@ -1,0 +1,48 @@
+@startuml diagramaContextoEditor
+
+left to right direction
+skinparam linetype polyline
+
+' Diagrama de contexto del Editor = ramas NAVEGACIÓN DEL GESTOR + EDITOR del general
+
+state SESION_CERRADA
+state PANEL_GESTOR_ABIERTO
+state DIRECTORIOS_ABIERTO
+state DIRECTORIO_PAIS_ABIERTO
+state SUBDIRECTORIO_ABIERTO
+state VISTA_ABIERTO
+state VERSIONES_ABIERTO
+
+' ===== EDITOR -- sesión, panel, contenido y consulta de versiones (el Administrador lo hereda) =====
+[*] --> SESION_CERRADA
+SESION_CERRADA --> PANEL_GESTOR_ABIERTO : iniciarSesion()
+' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+PANEL_GESTOR_ABIERTO --> SESION_CERRADA : cerrarSesion()
+' El panel es la entrada del gestor (como SISTEMA_DISPONIBLE en pyCelda);
+' la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
+PANEL_GESTOR_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+DIRECTORIOS_ABIERTO --> PANEL_GESTOR_ABIERTO : abrirPanelGestor()
+' Editor -- Contenido : cambia -- sin salir de la vista
+VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
+' Historial de la Vista (Vista 1 -- 1..* Versión): el Editor solo consulta
+VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
+VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+
+' ===== NAVEGACIÓN DEL GESTOR -- Editor y Administrador =====
+' DirectorioRaiz contiene 1..* Directorio: DIRECTORIOS_ABIERTO es la lista; cada
+' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIO_PAIS_ABIERTO
+DIRECTORIOS_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+DIRECTORIO_PAIS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorioRaiz()
+' Subdirectorio: composición de Directorio, vive anidado en él (sin listado propio),
+' como AsignaturaPrograma dentro de Programa en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+SUBDIRECTORIO_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+' Vista: dos entradas (Directorio la tiene como principal, Subdirectorio la muestra)
+' y dos retornos, uno por cada entrada -- mismo patrón que AsignaturaPrograma en pyCelda
+DIRECTORIO_PAIS_ABIERTO --> VISTA_ABIERTO : abrirVista()
+SUBDIRECTORIO_ABIERTO --> VISTA_ABIERTO : abrirVista()
+VISTA_ABIERTO --> DIRECTORIO_PAIS_ABIERTO : abrirDirectorio()
+VISTA_ABIERTO --> SUBDIRECTORIO_ABIERTO : abrirSubdirectorio()
+
+@enduml
