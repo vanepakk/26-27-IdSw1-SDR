@@ -1,3 +1,9 @@
+<div align=right>
+
+[![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=github&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_y_casos_de_uso-24292e?style=flat)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Minutas-24292e?style=flat)](/docs/minutas/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat)](/docs/evidencias/README.md) [![](https://img.shields.io/badge/-modelosUML-24292e?style=flat)](/modelosUML/README.md) [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=flat)](/AI-uso.md)
+
+</div>
+
 
 # 26-27-IdSw1-SDR · Reorganización web de FUNIBER
 
@@ -45,27 +51,27 @@ El trabajo se organiza en dos bloques:
 
 ## Minutas
 
-Minutas de las reuniones de requisitado: temas tratados, vocabulario del dominio y dudas pendientes.
+Minutas de las reuniones de requisitado: temas tratados, vocabulario del dominio y dudas pendientes. Índice en [docs/minutas](/docs/minutas/README.md).
 
 | Sesión | Fecha | Objetivo |
 |---|---|---|
-| [Sesión 1](minutas/sesion01.md) | 26/10/2026 | Primer acercamiento al problema y al contexto de FUNIBER |
-| [Sesión 2](minutas/sesion02.md) | 25/11/2026 | Aclaración de dudas y propuesta del gestor web |
+| [Sesión 1](/docs/minutas/sesion01.md) | 26/10/2026 | Primer acercamiento al problema y al contexto de FUNIBER |
+| [Sesión 2](/docs/minutas/sesion02.md) | 25/11/2026 | Aclaración de dudas y propuesta del gestor web |
 
 ---
 
 ## Modelo del dominio
 
-Conceptos del negocio expresados con el vocabulario de la clienta.
+Conceptos del negocio expresados con el vocabulario de la clienta. Todo el detalle en [RUP/00-modelo-del-dominio](/RUP/00-modelo-del-dominio/README.md).
 
 | Contenido | Descripción |
 |---|---|
-| [Primer esbozo](modelos/primeraIteracion.md) | Planteamiento inicial del modelo del dominio |
-| [Modelo del estado actual](modelos/propuestaActual/) | Bloque FUNIBER: funcionamiento actual de la organización y sus iteraciones |
-| [Modelo final del estado actual](modelos/propuestaActual/modelo-dominio-final.svg) | Iteración final del modelo actual |
-| [Modelo de la solución](modelos/propuestaSoluci%C3%B3n/) | Bloque GESTOR-WEB: propuesta del gestor web |
-| [Modelo por bloques](modelos/propuestaSolucionDividida/) | Integración de ambos bloques |
-| [Modelo con atributos](modelos/propuestaSolucionDividida/ModeloDeDominioAtributos.svg) | Modelo del dominio con sus atributos |
+| [Primer esbozo](/docs/evidencias/primeraAproximacion/primeraIteracion.md) | Planteamiento inicial del modelo del dominio |
+| [Modelo del estado actual](/docs/evidencias/README.md#estructura-existente-modelo-del-estado-actual-funiber) | Bloque FUNIBER: iteraciones del modelo actual |
+| [Modelo final del estado actual](/docs/evidencias/estructuraExistente/propuestaActual/modelo-dominio-final.svg) | Iteración final del modelo actual |
+| [Modelo de la solución](/docs/evidencias/README.md#estructura-existente-propuesta-de-solución-gestor-web) | Bloque GESTOR-WEB: propuesta del gestor web |
+| [Modelo por bloques](/RUP/00-modelo-del-dominio/README.md#diagrama-de-clases) | Integración de ambos bloques |
+| [Modelo con atributos](/RUP/00-modelo-del-dominio/DiagramaDeClases-PropuestaSolucionDividida/ModeloDeDominioAtributos.svg) | Modelo del dominio con sus atributos |
 | Glosario | Pendiente de incorporar |
 
 ---
@@ -76,11 +82,9 @@ Ciclo de vida de las entidades principales del dominio.
 
 | Entidad | Bloque |
 |---|---|
-| [Publicación](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/diagramas-de-estados/documentos/modeloDeDominio/diagramaDeEstados/diagramaEstadosPublicacion.svg) | FUNIBER |
-| [Obra cultural](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/diagramas-de-estados/documentos/modeloDeDominio/diagramaDeEstados/diagramaEstadosObra-cultural.svg) | FUNIBER |
-| [Versión](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/diagramas-de-estados/documentos/modeloDeDominio/diagramaDeEstados/diagramaEstadosVersion.svg) | GESTOR-WEB |
-
-Pendiente de integración y reubicación definitiva.
+| [Publicación](/RUP/00-modelo-del-dominio/diagramaDeEstados/diagramaEstadosPublicacion.svg) | FUNIBER |
+| [Obra cultural](/RUP/00-modelo-del-dominio/diagramaDeEstados/diagramaEstadosObra-cultural.svg) | FUNIBER |
+| [Versión](/RUP/00-modelo-del-dominio/diagramaDeEstados/diagramaEstadosVersion.svg) | GESTOR-WEB |
 
 ---
 
@@ -90,22 +94,20 @@ Procesos del gestor web descritos paso a paso.
 
 | Proceso | Bloque |
 |---|---|
-| [Publicación de contenido](modelos/diagramaDeFlujo/publicacionContenido.svg) | GESTOR-WEB |
-| [Adaptación de la oferta académica por país](modelos/diagramaDeFlujo/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.svg) | GESTOR-WEB |
+| [Publicación de contenido](/RUP/00-modelo-del-dominio/diagramaDeFlujo/publicacionContenido.svg) | GESTOR-WEB |
+| [Adaptación de la oferta académica por país](/RUP/00-modelo-del-dominio/diagramaDeFlujo/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.svg) | GESTOR-WEB |
 
 ---
 
 ## Actores y casos de uso
 
-Identificación de los actores que utilizan el sistema y los objetivos de cada uno.
+Identificación de los actores que utilizan el sistema y los objetivos de cada uno. Todo el detalle en [RUP/01-actores-casos-uso](/RUP/01-actores-casos-uso/README.md).
 
 | Contenido | Descripción |
 |---|---|
-| [Diagramas de contexto](https://github.com/vanepakk/26-27-IdSw1-SDR/tree/feature/diagramas-de-contexto/documentos/modeloDeDominio/diagramasDeContexto) | Casos de uso disponibles para Administrador, Editor y Usuario |
-| [Actores y casos de uso](https://github.com/vanepakk/26-27-IdSw1-SDR/blob/feature/priorizar-casos-de-uso/documentos/casosDeUso/actoresCasosUsoGestorWeb.svg) | Actores del gestor web y casos de uso de cada uno |
+| [Diagramas de contexto](/RUP/00-modelo-del-dominio/README.md#diagramas-de-contexto) | Casos de uso disponibles para Administrador, Editor y Visitante |
+| [Actores y casos de uso](/RUP/01-actores-casos-uso/README.md) | Actores del gestor web y casos de uso de cada uno |
 | Casos de uso detallados | Pendiente de completar |
-
-Los diagramas de contexto se incorporarán a `casos-de-uso/contexto/` tras la integración de la rama correspondiente.
 
 ---
 
@@ -113,9 +115,7 @@ Los diagramas de contexto se incorporarán a `casos-de-uso/contexto/` tras la in
 
 Orden en que se abordan los casos de uso y criterios empleados.
 
-- [Propuesta de priorización](https://github.com/vanepakk/26-27-IdSw1-SDR/tree/feature/priorizar-casos-de-uso/documentos/casosDeUso).
-
-Pendiente de integración definitiva.
+Pendiente de incorporar.
 
 ---
 
@@ -133,25 +133,28 @@ Pendiente de incorporar.
 26-27-IdSw1-SDR/
 ├── README.md
 ├── AI-uso.md
-├── minutas/
-│   ├── sesion01.md
-│   └── sesion02.md
-├── modelos/
-│   ├── primeraIteracion.md
-│   ├── 1erEsbozoMdD.svg
-│   ├── propuestaActual/
-│   ├── propuestaSolución/
-│   ├── propuestaSolucionDividida/
-│   ├── diagramaDeEstados/
-│   └── diagramaDeFlujo/
-└── casos-de-uso/
-    └── contexto/
+├── RUP/                                   → README.md
+│   ├── 00-modelo-del-dominio/             → README.md
+│   │   ├── DiagramaDeClases-PropuestaSolucionDividida/
+│   │   ├── diagramaDeEstados/
+│   │   ├── diagramaDeFlujo/
+│   │   └── diagramasDeContexto/
+│   └── 01-actores-casos-uso/              → README.md
+│       ├── contexto/
+│       ├── iteracionFinal/
+│       └── primerasIteraciones/
+├── modelosUML/                            → README.md
+│   ├── 00-modelo-del-dominio/
+│   └── 01-casos-de-uso/
+└── docs/                                  → README.md
+    ├── minutas/                           → README.md
+    └── evidencias/                        → README.md
 ```
 
-La estructura del repositorio y los enlaces del README se mantendrán actualizados conforme avance el proyecto y se incorporen los nuevos entregables.
+Las imágenes (`.svg`) están en `RUP/` y sus fuentes (`.puml`) en `modelosUML/`. Cada carpeta marcada con README tiene su índice.
 
 ---
 
 ## Uso de inteligencia artificial
 
-El uso de herramientas de inteligencia artificial durante el desarrollo del proyecto se documenta en [AI-uso.md](AI-uso.md).
+El uso de herramientas de inteligencia artificial durante el desarrollo del proyecto se documenta en [AI-uso.md](/AI-uso.md).
