@@ -1,0 +1,89 @@
+@startuml eliminarComponente
+
+
+skinparam linetype polyline
+
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+
+VISTA_ABIERTO -[#green]-> eliminarComponente
+note on link
+<b>Administrador</b> solicita eliminar Componente
+end note
+
+
+state eliminarComponente as "eliminarComponente()" {
+
+
+    state " " as ConfirmandoEliminacion
+    state " " as ConfirmandoEliminacionCompartido
+    state c <<choice>>
+
+
+    [*] -[#green]-> c
+
+
+    c -[#green]-> ConfirmandoEliminacion
+    note on link
+    [Componente solo en esta Vista]
+    <b>Sistema</b> presenta información del Componente y advertencia de eliminación
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+
+    c -[#green]-> ConfirmandoEliminacionCompartido
+    note on link
+    [Componente compartido con otras Vistas]
+    <b>Sistema</b> presenta información del Componente y advertencia de eliminación
+    <b>Sistema</b> muestra las otras Vistas vinculadas al Componente
+    <b>Sistema</b> permite solicitar eliminar solo de esta Vista / de todas las Vistas vinculadas / cancelar eliminación
+    end note
+
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    end note
+
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar eliminación
+    end note
+
+
+    ConfirmandoEliminacionCompartido -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita eliminar solo de esta Vista
+    end note
+
+
+    ConfirmandoEliminacionCompartido -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita eliminar de todas las Vistas vinculadas
+    end note
+
+
+    ConfirmandoEliminacionCompartido -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar eliminación
+    end note
+}
+
+
+eliminarComponente -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Componente quitado de esta Vista
+(o de todas las Vistas vinculadas, si se pidió)
+end note
+
+
+eliminarComponente -[#blue]-> VISTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+
+
+@enduml
