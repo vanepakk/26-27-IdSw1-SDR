@@ -1,0 +1,64 @@
+@startuml crearDirectorio
+
+skinparam linetype polyline
+
+' Detalle de crearDirectorio(): amplía la transición
+' PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio() del diagrama de contexto.
+' Directorio 1 -- 1 País: crear el Directorio de un País da de alta ese País
+' con su idioma por defecto.
+
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
+state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> crearDirectorio
+note on link
+<b>Administrador</b> solicita crear Directorio
+end note
+
+state crearDirectorio as "crearDirectorio()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta los Países que ya tienen Directorio
+    <b>Sistema</b> presenta solicitud de País, idioma por defecto,
+    nombre y ruta del Directorio
+    <b>Sistema</b> permite solicitar crear
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce País, idioma por defecto, nombre y ruta
+    <b>Administrador</b> solicita crear
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos completos, País sin Directorio
+    y ruta no usada en el Directorio raíz]
+    <b>Sistema</b> presenta el Directorio nuevo, sin Subdirectorios ni Vistas
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [dato que falta, País que ya tiene Directorio
+    o ruta ya usada]
+    <b>Sistema</b> presenta mensaje de rechazo: dato que falta,
+    País que ya tiene Directorio o ruta ya usada
+    end note
+}
+
+crearDirectorio -[#green]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+Directorio y País creados
+end note
+
+crearDirectorio -[#red]-> PAISES_ABIERTO_SALIDA
+note on link
+dato que falta o repetido, no se crea
+end note
+
+@enduml

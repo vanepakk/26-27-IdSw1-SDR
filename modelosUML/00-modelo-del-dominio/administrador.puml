@@ -39,11 +39,16 @@ DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 ' Patrón lista/detalle de pyCelda: crearX() abre lo recién creado;
 ' eliminarX() desde el padre, sin abrirlo (como eliminarFacultad()).
-' Subdirectorio no tiene estado propio: es composición de Directorio y se elimina
+' Subdirectorio no tiene estado propio: es composición de Directorio y se crea y elimina
 ' desde DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()
 PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : crearSubdirectorio()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio()
+' Navegar por los Subdirectorios del Directorio, sin salir de DIRECTORIOS_ABIERTO
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
+' vincularVista(): Subdirectorio * -- * Vista : muestra -- enlaza una Vista ya existente
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista()
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista()
 ' editarVista() ya no abre un estado: es una transición de la Vista, y sus <<extend>>

@@ -1,0 +1,73 @@
+@startuml eliminarDirectorio
+
+skinparam linetype polyline
+
+' Detalle de eliminarDirectorio(): amplía la autotransición
+' PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio() del diagrama de contexto.
+' Se elimina desde la lista, sin abrir el Directorio. Bloqueo por
+' Directorio 1 -- * Subdirectorio y Directorio raíz 1 -- 1..* Directorio.
+
+state PAISES_ABIERTO
+state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> eliminarDirectorio
+note on link
+<b>Administrador</b> selecciona Directorio
+<b>Administrador</b> solicita eliminar Directorio
+end note
+
+state eliminarDirectorio as "eliminarDirectorio()" {
+
+    state c <<choice>>
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoEliminacion
+    note on link
+    [Directorio sin Subdirectorios y no es el único del Directorio raíz]
+    <b>Sistema</b> presenta información del Directorio (País, idioma por defecto, ruta)
+    y advertencia de eliminación
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Directorio con Subdirectorios]
+    <b>Sistema</b> presenta mensaje de bloqueo con sus Subdirectorios
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Directorio sin Subdirectorios, pero único del Directorio raíz]
+    <b>Sistema</b> presenta mensaje de que el Directorio raíz
+    necesita al menos un Directorio
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarDirectorio -[#green]-> PAISES_ABIERTO_SALIDA
+note on link
+lista actualizada, sin el Directorio ni su País
+end note
+
+eliminarDirectorio -[#red]-> PAISES_ABIERTO_SALIDA
+note on link
+bloqueado, sin cambios
+end note
+
+eliminarDirectorio -[#blue]-> PAISES_ABIERTO_SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

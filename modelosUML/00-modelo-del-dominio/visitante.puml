@@ -23,6 +23,8 @@ VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()
 ' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+' Subdirectorio no tiene estado propio: se recorre sin salir de DIRECTORIOS_ABIERTO
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
 ' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
