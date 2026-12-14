@@ -1,0 +1,37 @@
+@startuml vincularVista
+
+skinparam linetype polyline
+
+state DIRECTORIOS_ABIERTO
+state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> vincularVista
+note on link
+<b>Administrador</b> solicita vincular Vista a Subdirectorio
+end note
+
+state vincularVista as "vincularVista()" {
+
+    state " " as SolicitandoDatos
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta selección de Subdirectorio del Directorio
+    <b>Sistema</b> presenta selección de Vista no vinculadas aún al Subdirectorio
+    <b>Sistema</b> permite solicitar vincular
+    end note
+
+    SolicitandoDatos -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Subdirectorio
+    <b>Administrador</b> selecciona Vista
+    <b>Administrador</b> solicita vincular
+    end note
+}
+
+vincularVista -[#green]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+Vista vinculada al Subdirectorio
+end note
+
+@enduml
