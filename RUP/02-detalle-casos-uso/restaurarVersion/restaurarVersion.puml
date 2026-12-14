@@ -1,0 +1,60 @@
+@startuml restaurarVersion
+
+skinparam linetype polyline
+
+state VERSIONES_ABIERTO
+state VERSIONES_ABIERTO_SALIDA as "VERSIONES_ABIERTO"
+
+VERSIONES_ABIERTO -[#green]-> restaurarVersion
+note on link
+<b>Administrador</b> solicita restaurar Versión
+end note
+
+state restaurarVersion as "restaurarVersion()" {
+
+    state " " as ConfirmandoRestauracion
+    state c <<choice>>
+
+    [*] -[#green]-> c
+
+    c -[#green]-> ConfirmandoRestauracion
+    note on link
+    [Versión no publicada]
+    <b>Sistema</b> presenta información de la Versión y advertencia de restauración
+    <b>Sistema</b> muestra la Versión publicada actual, que pasará a no publicada
+    <b>Sistema</b> permite solicitar confirmar/cancelar restauración
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [Versión ya publicada]
+    <b>Sistema</b> presenta mensaje de Versión ya publicada
+    end note
+
+    ConfirmandoRestauracion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar restauración
+    end note
+
+    ConfirmandoRestauracion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar restauración
+    end note
+}
+
+restaurarVersion -[#green]-> VERSIONES_ABIERTO_SALIDA
+note on link
+Versión restaurada como publicada, listado actualizado
+end note
+
+restaurarVersion -[#red]-> VERSIONES_ABIERTO_SALIDA
+note on link
+ya publicada, sin cambios
+end note
+
+restaurarVersion -[#blue]-> VERSIONES_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+
+@enduml
