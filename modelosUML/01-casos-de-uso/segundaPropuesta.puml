@@ -42,14 +42,12 @@ rectangle "Panel del gestor" {
   rectangle "Contenido y versiones" {
     usecase editarContenido as "editarContenido()"
     usecase crearVersion as "crearVersion()"
-    usecase enviarVersionARevision as "enviarVersionARevision()"
     usecase abrirVersiones as "abrirVersiones()"
     usecase restaurarVersion as "restaurarVersion()"
   }
 
   rectangle "Revisión" {
     usecase publicarVista as "publicarVista()"
-    usecase devolverVersionAEdicion as "devolverVersionAEdicion()"
   }
 
   rectangle "Estructura" {
@@ -90,7 +88,6 @@ abrirDirectorio -- Editor
 abrirSubdirectorio -- Editor
 abrirVista -- Editor
 Editor -- editarContenido
-Editor -- enviarVersionARevision
 Editor -- abrirVersiones
 Editor -- abrirPanelGestor
 Editor -- cerrarSesion
@@ -100,7 +97,6 @@ abrirVersiones <.. restaurarVersion : <<extend>>\n(rol = Administrador)
 ' --- Administrador (hereda todo lo del Editor) ---
 Editor <|-- Administrador
 Administrador -- publicarVista
-Administrador -- devolverVersionAEdicion
 Administrador -- crearDirectorio
 Administrador -- eliminarDirectorio
 Administrador -- crearSubdirectorio
