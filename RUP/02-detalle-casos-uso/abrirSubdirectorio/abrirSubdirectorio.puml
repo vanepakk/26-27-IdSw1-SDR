@@ -1,0 +1,58 @@
+@startuml
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D4AC0D
+
+[*] -[#2E7D32]-> EN_DIRECTORIO
+EN_DIRECTORIO -[#2E7D32]-> abrirSubdirectorio
+note on link
+  El Cliente o Administrador hace
+  clic sobre un subdirectorio
+end note
+
+state abrirSubdirectorio {
+  [*] -[#2E7D32]-> evaluandoSubdirectorio
+  note on link
+    El sistema comprueba permisos
+    de lectura y consulta el contenido
+  end note
+
+  evaluandoSubdirectorio -[#C62828]-> accesoDenegado
+  note on link
+    [Sin permisos de lectura]
+    El sistema bloquea la apertura
+    y muestra un mensaje de error
+  end note
+
+  evaluandoSubdirectorio -[#2E7D32]-> vistaCarpetaVacia
+  note on link
+    [Con permisos y sin archivos]
+    Se abre mostrando el aviso
+    de subdirectorio vacío
+  end note
+
+  evaluandoSubdirectorio -[#2E7D32]-> vistaListadoElementos
+  note on link
+    [Con permisos y con archivos]
+    Se cargan y muestran en pantalla
+    los archivos y subcarpetas
+  end note
+
+  accesoDenegado -[#C62828]-> [*]
+  vistaCarpetaVacia -[#2E7D32]-> [*]
+  vistaListadoElementos -[#2E7D32]-> [*]
+}
+
+abrirSubdirectorio -[#C62828]-> EN_DIRECTORIO
+note on link
+  Acceso restringido; el actor
+  permanece en el directorio padre
+end note
+
+abrirSubdirectorio -[#2E7D32]-> EN_SUBDIRECTORIO
+note on link
+  El actor accede al interior
+  del subdirectorio seleccionado
+end note
+
+EN_SUBDIRECTORIO -[#2E7D32]-> [*]
+@enduml

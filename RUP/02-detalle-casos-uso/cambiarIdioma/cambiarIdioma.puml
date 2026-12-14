@@ -1,0 +1,72 @@
+@startuml
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D4AC0D
+
+[*] -[#2E7D32]-> EN_SISTEMA
+EN_SISTEMA -[#2E7D32]-> cambiarIdioma
+note on link
+El actor solicita
+cambiar el idioma
+end note
+
+state cambiarIdioma {
+[*] -[#2E7D32]-> seleccionarIdioma
+note on link
+El actor abre el
+selector de idioma
+end note
+
+seleccionarIdioma -[#2E7D32]-> cargarTraducciones
+note on link
+El actor elige un
+idioma de la lista
+end note
+
+state c <<choice>>
+cargarTraducciones -[#2E7D32]-> c
+note on link
+El sistema busca los
+archivos de traducción
+end note
+
+c -[#2E7D32]-> actualizarInterfaz
+note on link
+[Traducción disponible]
+El sistema carga los textos
+y guarda la preferencia
+end note
+
+c -[#C62828]-> mostrarErrorIdioma
+note on link
+[Idioma no disponible]
+El sistema mantiene el idioma
+actual y muestra aviso de error
+end note
+
+mostrarErrorIdioma -[#C62828]-> seleccionarIdioma
+note on link
+El actor elige
+otro idioma
+end note
+
+mostrarErrorIdioma -[#C62828]-> [*]
+note on link
+El actor cancela
+el cambio
+end note
+
+actualizarInterfaz -[#2E7D32]-> [*]
+note on link
+Interfaz actualizada
+con éxito
+end note
+}
+
+cambiarIdioma -[#2E7D32]-> IDIOMA_ACTUALIZADO
+note on link
+El actor visualiza la web
+en el nuevo idioma
+end note
+
+IDIOMA_ACTUALIZADO -[#2E7D32]-> [*]
+@enduml

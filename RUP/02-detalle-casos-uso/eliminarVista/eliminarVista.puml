@@ -1,0 +1,78 @@
+@startuml
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D4AC0D
+
+[*] -[#2E7D32]-> GESTION_VISTAS
+GESTION_VISTAS -[#2E7D32]-> eliminarVista
+note on link
+  El Administrador selecciona una
+  vista y pulsa "Eliminar"
+end note
+
+state eliminarVista {
+  [*] -[#2E7D32]-> dialogoConfirmacion
+  note on link
+    El sistema abre una ventana
+    emergente de confirmación
+  end note
+
+  state dialogoConfirmacion {
+    [*] -[#2E7D32]-> esperandoRespuesta
+    esperandoRespuesta -[#2E7D32]-> accionConfirmada
+    note on link
+      El Administrador
+      pulsa "Aceptar"
+    end note
+
+    esperandoRespuesta -[#C62828]-> accionCancelada
+    note on link
+      El Administrador
+      pulsa "Cancelar"
+    end note
+  }
+
+  accionCancelada -[#C62828]-> [*]
+  note on link
+    Se cierra el diálogo
+    sin realizar cambios
+  end note
+
+  accionConfirmada -[#2E7D32]-> comprobandoDependencias
+  note on link
+    El sistema verifica si la
+    vista está siendo utilizada
+  end note
+
+  comprobandoDependencias -[#C62828]-> alertaVistaEnUso
+  note on link
+    [Tiene dependencias activas]
+    Se bloquea el borrado y
+    se muestra una alerta
+  end note
+
+  alertaVistaEnUso -[#C62828]-> [*]
+
+  comprobandoDependencias -[#2E7D32]-> borrandoDeBD
+  note on link
+    [Sin dependencias]
+    Se elimina la vista de la BD
+    y se refresca el listado
+  end note
+
+  borrandoDeBD -[#2E7D32]-> [*]
+}
+
+eliminarVista -[#C62828]-> GESTION_VISTAS
+note on link
+  Borrado cancelado o bloqueado;
+  la vista se conserva intacta
+end note
+
+eliminarVista -[#2E7D32]-> VISTA_ELIMINADA
+note on link
+  La vista ha sido suprimida
+  permanentemente del sistema
+end note
+
+VISTA_ELIMINADA -[#2E7D32]-> [*]
+@enduml

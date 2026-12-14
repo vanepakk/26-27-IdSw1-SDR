@@ -1,0 +1,74 @@
+@startuml
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D4AC0D
+
+[*] -[#2E7D32]-> SESION_ACTIVA
+SESION_ACTIVA -[#2E7D32]-> cerrarSesion
+note on link
+  El Cliente o Administrador
+  pulsa "Cerrar sesión"
+end note
+
+state cerrarSesion {
+  state fork_cierre <<fork>>
+  state join_cierre <<join>>
+
+  [*] -[#2E7D32]-> fork_cierre
+  note on link
+    Se inician en paralelo
+    las tareas de desconexión
+  end note
+
+  fork_cierre -[#2E7D32]-> revocandoTokenServidor
+  note on link
+    El sistema solicita invalidar
+    la sesión en el servidor
+  end note
+
+  fork_cierre -[#2E7D32]-> borrandoCookiesLocales
+  note on link
+    El navegador limpia cookies
+    y credenciales temporales
+  end note
+
+  revocandoTokenServidor -[#2E7D32]-> join_cierre
+  note on link
+    [Respuesta correcta]
+    Token revocado en servidor
+  end note
+
+  revocandoTokenServidor -[#C62828]-> cierreForzadoLocal
+  note on link
+    [Sin conexión con servidor]
+    Se avisa del fallo de red
+  end note
+
+  cierreForzadoLocal -[#C62828]-> join_cierre
+  note on link
+    Se fuerza la salida
+    en el dispositivo local
+  end note
+
+  borrandoCookiesLocales -[#2E7D32]-> join_cierre
+  note on link
+    Almacenamiento local
+    vaciado correctamente
+  end note
+
+  join_cierre -[#2E7D32]-> redirigiendoLogin
+  note on link
+    Ambas tareas finalizadas;
+    se redirige al acceso público
+  end note
+
+  redirigiendoLogin -[#2E7D32]-> [*]
+}
+
+cerrarSesion -[#2E7D32]-> SESION_CERRADA
+note on link
+  El actor queda sin acceso
+  a las funciones privadas
+end note
+
+SESION_CERRADA -[#2E7D32]-> [*]
+@enduml

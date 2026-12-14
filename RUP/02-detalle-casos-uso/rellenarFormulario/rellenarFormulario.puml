@@ -1,0 +1,60 @@
+@startuml
+skinparam noteBackgroundColor #FFF9C4
+skinparam noteBorderColor #D4AC0D
+
+[*] -[#2E7D32]-> FORMULARIO_ABIERTO
+FORMULARIO_ABIERTO -[#2E7D32]-> rellenarFormulario
+note on link
+El actor accede a
+los campos editables
+end note
+
+state rellenarFormulario {
+[*] -[#2E7D32]-> introduciendoDatos
+note on link
+El actor rellena los campos
+obligatorios y opcionales
+end note
+
+introduciendoDatos -[#2E7D32]-> revisandoResumen
+note on link
+El actor termina de escribir
+y revisa la información
+end note
+
+revisandoResumen -[#C62828]-> introduciendoDatos
+note on link
+[Quiere modificar algo]
+El actor vuelve atrás
+para editar los datos
+end note
+
+revisandoResumen -[#2E7D32]-> validandoYEnviando
+note on link
+El actor pulsa "Enviar"
+y el sistema valida formato
+end note
+
+validandoYEnviando -[#C62828]-> introduciendoDatos
+note on link
+[Campos vacíos o formato inválido]
+El sistema resalta los errores
+y devuelve al modo edición
+end note
+
+validandoYEnviando -[#2E7D32]-> [*]
+note on link
+[Datos válidos]
+Se registra el formulario y
+se muestra confirmación
+end note
+}
+
+rellenarFormulario -[#2E7D32]-> FORMULARIO_ENVIADO
+note on link
+Formulario completado
+y guardado con éxito
+end note
+
+FORMULARIO_ENVIADO -[#2E7D32]-> [*]
+@enduml
