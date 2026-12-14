@@ -1,58 +1,52 @@
 @startuml
-skinparam noteBackgroundColor #FFF9C4
-skinparam noteBorderColor #D4AC0D
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
 
-[*] -[#2E7D32]-> EN_DIRECTORIO
-EN_DIRECTORIO -[#2E7D32]-> abrirSubdirectorio
-note on link
-  El Cliente o Administrador hace
-  clic sobre un subdirectorio
-end note
+state "DIRECTORIOS_ABIERTO" as inicio
+state "DIRECTORIOS_ABIERTO" as fin
+
+inicio -[#2E7D32]-> abrirSubdirectorio
 
 state abrirSubdirectorio {
-  [*] -[#2E7D32]-> evaluandoSubdirectorio
+  state " " as s1
+  state " " as s2
+  state " " as s3
+  state c <<choice>>
+
+  [*] -[#2E7D32]-> s1
   note on link
-    El sistema comprueba permisos
-    de lectura y consulta el contenido
+    **El sistema permite** recorrer los
+    Subdirectorios contenidos en el Directorio.
   end note
 
-  evaluandoSubdirectorio -[#C62828]-> accesoDenegado
+  s1 -[#2E7D32]-> s2
   note on link
-    [Sin permisos de lectura]
-    El sistema bloquea la apertura
-    y muestra un mensaje de error
+    **El actor selecciona** un Subdirectorio
+    del Directorio actual.
   end note
 
-  evaluandoSubdirectorio -[#2E7D32]-> vistaCarpetaVacia
+  s2 -[#2E7D32]-> c
   note on link
-    [Con permisos y sin archivos]
-    Se abre mostrando el aviso
-    de subdirectorio vacío
+    **El sistema consulta** la ruta y las
+    Vistas que muestra el Subdirectorio.
   end note
 
-  evaluandoSubdirectorio -[#2E7D32]-> vistaListadoElementos
+  c -[#C62828]-> s1
   note on link
-    [Con permisos y con archivos]
-    Se cargan y muestran en pantalla
-    los archivos y subcarpetas
+    [Subdirectorio no disponible]
+    **El sistema muestra** un aviso de error
+    y mantiene el Directorio actual.
   end note
 
-  accesoDenegado -[#C62828]-> [*]
-  vistaCarpetaVacia -[#2E7D32]-> [*]
-  vistaListadoElementos -[#2E7D32]-> [*]
+  c -[#2E7D32]-> s3
+  note on link
+    [Subdirectorio disponible]
+    **El sistema abre** el Subdirectorio y
+    muestra sus Vistas asociadas.
+  end note
+
+  s3 -[#2E7D32]-> [*]
 }
 
-abrirSubdirectorio -[#C62828]-> EN_DIRECTORIO
-note on link
-  Acceso restringido; el actor
-  permanece en el directorio padre
-end note
-
-abrirSubdirectorio -[#2E7D32]-> EN_SUBDIRECTORIO
-note on link
-  El actor accede al interior
-  del subdirectorio seleccionado
-end note
-
-EN_SUBDIRECTORIO -[#2E7D32]-> [*]
+abrirSubdirectorio -[#2E7D32]-> fin
 @enduml

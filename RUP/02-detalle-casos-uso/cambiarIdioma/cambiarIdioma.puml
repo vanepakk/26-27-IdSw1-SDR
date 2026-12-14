@@ -1,72 +1,65 @@
 @startuml
-skinparam noteBackgroundColor #FFF9C4
-skinparam noteBorderColor #D4AC0D
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
 
-[*] -[#2E7D32]-> EN_SISTEMA
-EN_SISTEMA -[#2E7D32]-> cambiarIdioma
-note on link
-El actor solicita
-cambiar el idioma
-end note
+state "DIRECTORIOS_ABIERTO" as inicio
+state "DIRECTORIOS_ABIERTO" as fin
+
+inicio -[#2E7D32]-> cambiarIdioma
 
 state cambiarIdioma {
-[*] -[#2E7D32]-> seleccionarIdioma
-note on link
-El actor abre el
-selector de idioma
-end note
+  state " " as s1
+  state " " as s2
+  state " " as s3
+  state " " as s4
+  state c <<choice>>
 
-seleccionarIdioma -[#2E7D32]-> cargarTraducciones
-note on link
-El actor elige un
-idioma de la lista
-end note
+  [*] -[#2E7D32]-> s1
+  note on link
+    **El sistema permite** cambiar el
+    idioma del País actual.
+  end note
 
-state c <<choice>>
-cargarTraducciones -[#2E7D32]-> c
-note on link
-El sistema busca los
-archivos de traducción
-end note
+  s1 -[#2E7D32]-> s2
+  note on link
+    **El Visitante solicita**
+    cambiar el idioma.
+  end note
 
-c -[#2E7D32]-> actualizarInterfaz
-note on link
-[Traducción disponible]
-El sistema carga los textos
-y guarda la preferencia
-end note
+  s2 -[#2E7D32]-> s3
+  note on link
+    **El sistema muestra** los idiomas
+    disponibles según los Países.
+  end note
 
-c -[#C62828]-> mostrarErrorIdioma
-note on link
-[Idioma no disponible]
-El sistema mantiene el idioma
-actual y muestra aviso de error
-end note
+  s3 -[#C62828]-> [*]
+  note on link
+    **El Visitante cancela** el cambio.
+    **El sistema mantiene** el Directorio actual.
+  end note
 
-mostrarErrorIdioma -[#C62828]-> seleccionarIdioma
-note on link
-El actor elige
-otro idioma
-end note
+  s3 -[#2E7D32]-> c
+  note on link
+    **El Visitante selecciona**
+    el idioma deseado.
+  end note
 
-mostrarErrorIdioma -[#C62828]-> [*]
-note on link
-El actor cancela
-el cambio
-end note
+  c -[#C62828]-> s2
+  note on link
+    [no existe Directorio asociado al idioma]
+    **El sistema informa** de que el idioma
+    no está disponible.
+  end note
 
-actualizarInterfaz -[#2E7D32]-> [*]
-note on link
-Interfaz actualizada
-con éxito
-end note
+  c -[#2E7D32]-> s4
+  note on link
+    [existe Directorio asociado al País del idioma]
+    **El sistema cambia** al Directorio
+    del País correspondiente al idioma elegido.
+  end note
+
+  s4 -[#2E7D32]-> [*]
 }
 
-cambiarIdioma -[#2E7D32]-> IDIOMA_ACTUALIZADO
-note on link
-El actor visualiza la web
-en el nuevo idioma
-end note
-
-IDIOMA_ACTUALIZADO -[#2E7D32]-> [*]
+cambiarIdioma -[#2E7D32]-> fin
 @enduml

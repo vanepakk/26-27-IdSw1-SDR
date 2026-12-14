@@ -1,60 +1,72 @@
 @startuml
-skinparam noteBackgroundColor #FFF9C4
-skinparam noteBorderColor #D4AC0D
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
 
-[*] -[#2E7D32]-> FORMULARIO_ABIERTO
-FORMULARIO_ABIERTO -[#2E7D32]-> rellenarFormulario
-note on link
-El actor accede a
-los campos editables
-end note
+state "VISTA_ABIERTO" as inicio
+state "VISTA_ABIERTO" as fin
+
+inicio -[#2E7D32]-> rellenarFormulario
 
 state rellenarFormulario {
-[*] -[#2E7D32]-> introduciendoDatos
-note on link
-El actor rellena los campos
-obligatorios y opcionales
-end note
+  state " " as s1
+  state " " as s2
+  state " " as s3
+  state " " as s4
+  state " " as s5
+  state c <<choice>>
 
-introduciendoDatos -[#2E7D32]-> revisandoResumen
-note on link
-El actor termina de escribir
-y revisa la información
-end note
+  [*] -[#2E7D32]-> s1
+  note on link
+    **El sistema permite** rellenar el
+    Componente de tipo formulario de la Vista.
+  end note
 
-revisandoResumen -[#C62828]-> introduciendoDatos
-note on link
-[Quiere modificar algo]
-El actor vuelve atrás
-para editar los datos
-end note
+  s1 -[#2E7D32]-> s2
+  note on link
+    **El Visitante solicita** rellenar
+    el Formulario de información.
+  end note
 
-revisandoResumen -[#2E7D32]-> validandoYEnviando
-note on link
-El actor pulsa "Enviar"
-y el sistema valida formato
-end note
+  s2 -[#2E7D32]-> s3
+  note on link
+    **El sistema solicita** nombre de contacto,
+    correo electrónico, teléfono de contacto y consulta.
+  end note
 
-validandoYEnviando -[#C62828]-> introduciendoDatos
-note on link
-[Campos vacíos o formato inválido]
-El sistema resalta los errores
-y devuelve al modo edición
-end note
+  s3 -[#C62828]-> [*]
+  note on link
+    **El Visitante cancela** el envío.
+    **El sistema descarta** los datos introducidos.
+  end note
 
-validandoYEnviando -[#2E7D32]-> [*]
-note on link
-[Datos válidos]
-Se registra el formulario y
-se muestra confirmación
-end note
+  s3 -[#2E7D32]-> s4
+  note on link
+    **El Visitante proporciona** los datos
+    y solicita enviar el formulario.
+  end note
+
+  s4 -[#2E7D32]-> c
+  note on link
+    **El sistema valida** los datos
+    del Formulario de información.
+  end note
+
+  c -[#C62828]-> s2
+  note on link
+    [datos inválidos o incompletos]
+    **El sistema muestra** los errores
+    y solicita corregir los campos.
+  end note
+
+  c -[#2E7D32]-> s5
+  note on link
+    [datos válidos]
+    **El sistema registra** el Formulario de información
+    con su fecha de solicitud y muestra confirmación.
+  end note
+
+  s5 -[#2E7D32]-> [*]
 }
 
-rellenarFormulario -[#2E7D32]-> FORMULARIO_ENVIADO
-note on link
-Formulario completado
-y guardado con éxito
-end note
-
-FORMULARIO_ENVIADO -[#2E7D32]-> [*]
+rellenarFormulario -[#2E7D32]-> fin
 @enduml

@@ -1,74 +1,57 @@
 @startuml
-skinparam noteBackgroundColor #FFF9C4
-skinparam noteBorderColor #D4AC0D
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
 
-[*] -[#2E7D32]-> SESION_ACTIVA
-SESION_ACTIVA -[#2E7D32]-> cerrarSesion
-note on link
-  El Cliente o Administrador
-  pulsa "Cerrar sesión"
-end note
+state "PAIS_ABIERTO" as inicio
+state "SESION_CERRADA" as fin
+
+inicio -[#2E7D32]-> cerrarSesion
 
 state cerrarSesion {
-  state fork_cierre <<fork>>
-  state join_cierre <<join>>
+  state " " as s1
+  state " " as s2
+  state " " as s3
+  state " " as s4
+  state " " as s5
 
-  [*] -[#2E7D32]-> fork_cierre
+  [*] -[#2E7D32]-> s1
   note on link
-    Se inician en paralelo
-    las tareas de desconexión
+    **El sistema permite** cerrar la sesión
+    del Gestor Web desde PAIS_ABIERTO.
   end note
 
-  fork_cierre -[#2E7D32]-> revocandoTokenServidor
+  s1 -[#2E7D32]-> s2
   note on link
-    El sistema solicita invalidar
-    la sesión en el servidor
+    **El Editor / Administrador solicita**
+    cerrar la sesión.
   end note
 
-  fork_cierre -[#2E7D32]-> borrandoCookiesLocales
+  s2 -[#2E7D32]-> s3
   note on link
-    El navegador limpia cookies
-    y credenciales temporales
+    **El sistema solicita** confirmación
+    para cerrar la sesión.
   end note
 
-  revocandoTokenServidor -[#2E7D32]-> join_cierre
+  s3 -[#C62828]-> inicio
   note on link
-    [Respuesta correcta]
-    Token revocado en servidor
+    **El Editor / Administrador cancela**
+    el cierre. **El sistema mantiene**
+    la sesión en PAIS_ABIERTO.
   end note
 
-  revocandoTokenServidor -[#C62828]-> cierreForzadoLocal
+  s3 -[#2E7D32]-> s4
   note on link
-    [Sin conexión con servidor]
-    Se avisa del fallo de red
+    **El Editor / Administrador confirma**
+    el cierre de sesión.
   end note
 
-  cierreForzadoLocal -[#C62828]-> join_cierre
+  s4 -[#2E7D32]-> s5
   note on link
-    Se fuerza la salida
-    en el dispositivo local
+    **El sistema finaliza** la sesión activa.
   end note
 
-  borrandoCookiesLocales -[#2E7D32]-> join_cierre
-  note on link
-    Almacenamiento local
-    vaciado correctamente
-  end note
-
-  join_cierre -[#2E7D32]-> redirigiendoLogin
-  note on link
-    Ambas tareas finalizadas;
-    se redirige al acceso público
-  end note
-
-  redirigiendoLogin -[#2E7D32]-> [*]
+  s5 -[#2E7D32]-> [*]
 }
 
-cerrarSesion -[#2E7D32]-> SESION_CERRADA
-note on link
-  El actor queda sin acceso
-  a las funciones privadas
-end note
-
-SESION_CERRADA -[#2E7D32]-> [*]
+cerrarSesion -[#2E7D32]-> fin
 @enduml

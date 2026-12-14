@@ -1,78 +1,72 @@
 @startuml
-skinparam noteBackgroundColor #FFF9C4
-skinparam noteBorderColor #D4AC0D
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
 
-[*] -[#2E7D32]-> GESTION_VISTAS
-GESTION_VISTAS -[#2E7D32]-> eliminarVista
-note on link
-  El Administrador selecciona una
-  vista y pulsa "Eliminar"
-end note
+state "DIRECTORIOS_ABIERTO" as inicio
+state "DIRECTORIOS_ABIERTO" as fin
+
+inicio -[#2E7D32]-> eliminarVista
 
 state eliminarVista {
-  [*] -[#2E7D32]-> dialogoConfirmacion
+  state " " as s1
+  state " " as s2
+  state " " as s3
+  state " " as s4
+  state " " as s5
+  state c <<choice>>
+
+  [*] -[#2E7D32]-> s1
   note on link
-    El sistema abre una ventana
-    emergente de confirmación
+    **El sistema permite** eliminar una Vista
+    desde el Directorio sin abrirla.
   end note
 
-  state dialogoConfirmacion {
-    [*] -[#2E7D32]-> esperandoRespuesta
-    esperandoRespuesta -[#2E7D32]-> accionConfirmada
-    note on link
-      El Administrador
-      pulsa "Aceptar"
-    end note
-
-    esperandoRespuesta -[#C62828]-> accionCancelada
-    note on link
-      El Administrador
-      pulsa "Cancelar"
-    end note
-  }
-
-  accionCancelada -[#C62828]-> [*]
+  s1 -[#2E7D32]-> s2
   note on link
-    Se cierra el diálogo
-    sin realizar cambios
+    **El Administrador selecciona** la Vista
+    y solicita eliminarla.
   end note
 
-  accionConfirmada -[#2E7D32]-> comprobandoDependencias
+  s2 -[#2E7D32]-> s3
   note on link
-    El sistema verifica si la
-    vista está siendo utilizada
+    **El sistema solicita** confirmación
+    para eliminar la Vista seleccionada.
   end note
 
-  comprobandoDependencias -[#C62828]-> alertaVistaEnUso
+  s3 -[#C62828]-> [*]
   note on link
-    [Tiene dependencias activas]
-    Se bloquea el borrado y
-    se muestra una alerta
+    **El Administrador cancela** la operación.
+    **El sistema conserva** la Vista sin cambios.
   end note
 
-  alertaVistaEnUso -[#C62828]-> [*]
-
-  comprobandoDependencias -[#2E7D32]-> borrandoDeBD
+  s3 -[#2E7D32]-> s4
   note on link
-    [Sin dependencias]
-    Se elimina la vista de la BD
-    y se refresca el listado
+    **El Administrador confirma**
+    la eliminación de la Vista.
   end note
 
-  borrandoDeBD -[#2E7D32]-> [*]
+  s4 -[#2E7D32]-> c
+  note on link
+    **El sistema comprueba** si la Vista es la
+    Vista principal del Directorio.
+  end note
+
+  c -[#C62828]-> s2
+  note on link
+    [es la Vista principal del Directorio]
+    **El sistema muestra** error e
+    impide eliminar la Vista.
+  end note
+
+  c -[#2E7D32]-> s5
+  note on link
+    [eliminación permitida]
+    **El sistema elimina** la Vista
+    y actualiza el listado del Directorio.
+  end note
+
+  s5 -[#2E7D32]-> [*]
 }
 
-eliminarVista -[#C62828]-> GESTION_VISTAS
-note on link
-  Borrado cancelado o bloqueado;
-  la vista se conserva intacta
-end note
-
-eliminarVista -[#2E7D32]-> VISTA_ELIMINADA
-note on link
-  La vista ha sido suprimida
-  permanentemente del sistema
-end note
-
-VISTA_ELIMINADA -[#2E7D32]-> [*]
+eliminarVista -[#2E7D32]-> fin
 @enduml
