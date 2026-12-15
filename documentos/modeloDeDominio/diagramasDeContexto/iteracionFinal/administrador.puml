@@ -16,9 +16,16 @@ state VERSIONES_ABIERTO
 
 [*] --> SESION_CERRADA
 SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
+
 ' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
+
+' Cierre de sesión desde cualquier contexto autenticado
 PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
+PAISES_ABIERTO --> SESION_CERRADA : cerrarSesion()
+DIRECTORIOS_ABIERTO --> SESION_CERRADA : cerrarSesion()
+VISTA_ABIERTO --> SESION_CERRADA : cerrarSesion()
+VERSIONES_ABIERTO --> SESION_CERRADA : cerrarSesion()
 
 ' PAIS_ABIERTO es la entrada del gestor tras iniciar sesión (como SISTEMA_DISPONIBLE
 ' en pyCelda); la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
