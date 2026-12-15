@@ -22,6 +22,10 @@ SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
 ' (mismo criterio que pyCelda)
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
+PAISES_ABIERTO --> SESION_CERRADA : cerrarSesion() [sesionActiva]
+DIRECTORIOS_ABIERTO --> SESION_CERRADA : cerrarSesion() [sesionActiva]
+VISTA_ABIERTO --> SESION_CERRADA : cerrarSesion() [sesionActiva]
+VERSIONES_ABIERTO --> SESION_CERRADA : cerrarSesion() [sesionActiva]
 
 ' PAIS_ABIERTO es la entrada del gestor (como SISTEMA_DISPONIBLE en pyCelda);
 ' la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
