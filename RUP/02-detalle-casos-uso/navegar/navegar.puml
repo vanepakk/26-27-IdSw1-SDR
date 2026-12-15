@@ -1,0 +1,44 @@
+@startuml navegar
+
+skinparam linetype polyline
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #999999
+
+state "WEB_NO_ABIERTO" as inicio
+state "DIRECTORIOS_ABIERTO" as fin
+
+inicio -[#green]down-> navegar
+note on link
+<b>Visitante</b> solicita acceder a la web pública de FUNIBER
+end note
+
+state navegar as "navegar()" {
+
+    state " " as s1
+    state " " as s2
+
+    [*] -[#green]down-> s1
+    note on link
+    <b>Sistema</b> presenta la web pública de FUNIBER
+    <b>Sistema</b> presenta el Directorio del País correspondiente
+    <b>Sistema</b> muestra los contenidos publicados
+    end note
+
+    s1 -[#green]down-> s2
+    note on link
+    <b>Sistema</b> presenta las opciones de navegación
+    <b>Sistema</b> permite consultar Directorios, Subdirectorios y Vistas
+    <b>Sistema</b> permite solicitar abrirDirectorioRaiz()
+    end note
+
+    s2 -[#green]down-> [*]
+    note on link
+    <b>Sistema</b> permite solicitar cambiarIdioma()
+    <b>Sistema</b> permite solicitar gestionarPreferenciasCookies()
+    <b>Sistema</b> permite solicitar rellenarFormulario()
+    end note
+}
+
+navegar -[#green]down-> fin
+
+@enduml
