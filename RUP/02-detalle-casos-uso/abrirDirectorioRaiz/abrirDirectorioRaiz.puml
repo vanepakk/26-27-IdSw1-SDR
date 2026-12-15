@@ -1,0 +1,37 @@
+@startuml abrirDirectorioRaiz
+
+skinparam linetype polyline
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #999999
+
+state "DIRECTORIOS_ABIERTO" as inicio
+state "DIRECTORIOS_ABIERTO" as fin
+
+inicio -[#green]down-> abrirRaiz
+note on link
+<b>Visitante / Editor</b> solicita abrir el Directorio raíz
+end note
+
+state abrirRaiz as "abrirDirectorioRaiz()" {
+
+    state " " as s1
+
+    [*] -[#green]down-> s1
+    note on link
+    <b>Sistema</b> presenta el Directorio raíz
+    <b>Sistema</b> presenta los Directorios asociados a los Países
+    <b>Sistema</b> muestra los nombres de los Directorios disponibles
+    end note
+
+    s1 -[#green]down-> [*]
+    note on link
+    <b>Sistema</b> permite seleccionar un Directorio
+    <b>Sistema</b> permite solicitar abrirDirectorio()
+    <b>Sistema</b> mantiene disponible la navegación
+    por los Directorios presentados
+    end note
+}
+
+abrirRaiz -[#green]down-> fin
+
+@enduml
