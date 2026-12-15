@@ -1,0 +1,40 @@
+@startuml crearVista
+
+skinparam linetype polyline
+
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+
+DIRECTORIOS_ABIERTO -[#green]-> crearVista
+note on link
+<b>Administrador</b> solicita crear Vista
+end note
+
+state crearVista as "crearVista()" {
+
+    state " " as SolicitandoDatos
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> permite introducir nombre de la Vista
+    <b>Sistema</b> permite introducir título de la Vista
+    <b>Sistema</b> presenta selección de Vista de partida (opcional)
+    <b>Sistema</b> permite solicitar crear
+    end note
+
+    SolicitandoDatos -[#green]-> [*]
+    note on link
+    <b>Administrador</b> introduce nombre
+    <b>Administrador</b> introduce título
+    <b>Administrador</b> selecciona Vista de partida
+    <b>Administrador</b> solicita crear
+    end note
+}
+
+crearVista -[#green]-> VISTA_ABIERTO
+note on link
+Vista creada, con los Componentes
+de la Vista de partida ya vinculados
+end note
+
+@enduml
