@@ -1,0 +1,36 @@
+@startuml publicarContenido
+
+skinparam linetype polyline
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> publicarContenido
+note on link
+<b>Administrador</b> solicita publicar Contenido
+end note
+
+state publicarContenido as "publicarContenido()" {
+
+    state " " as SeleccionandoContenido
+
+    [*] -[#green]-> SeleccionandoContenido
+    note on link
+    <b>Sistema</b> presenta datos actuales de la Vista
+    <b>Sistema</b> muestra listado de Componentes de la Vista con Contenido sin publicar, con idioma y versión
+    <b>Sistema</b> permite solicitar publicar
+    end note
+
+    SeleccionandoContenido -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Contenido
+    <b>Administrador</b> solicita publicar
+    end note
+}
+
+publicarContenido -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Contenido publicado
+end note
+
+@enduml
