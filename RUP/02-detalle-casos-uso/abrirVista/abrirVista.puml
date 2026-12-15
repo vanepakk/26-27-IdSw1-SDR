@@ -1,0 +1,29 @@
+@startuml abrirVista
+
+skinparam linetype polyline
+
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+
+DIRECTORIOS_ABIERTO -[#green]-> abrirVista
+note on link
+<b>Visitante</b> / <b>Editor</b> / <b>Administrador</b> solicita abrir Vista
+end note
+
+state abrirVista as "abrirVista()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta datos de la Vista
+    <b>Sistema</b> muestra listado de Componentes de la Vista con su Contenido publicado
+    <b>Sistema</b> muestra al Editor y al Administrador el Contenido sin publicar
+    y qué otras Vistas comparten cada Componente
+    end note
+}
+
+abrirVista -[#green]-> VISTA_ABIERTO
+note on link
+Vista abierta
+end note
+
+@enduml
