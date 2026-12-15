@@ -1,0 +1,51 @@
+@startuml editarContenido
+
+skinparam linetype polyline
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> editarContenido
+note on link
+<b>Editor</b> solicita editar Contenido
+end note
+
+state editarContenido as "editarContenido()" {
+
+    state " " as SeleccionandoComponente
+    state " " as EditandoContenido
+    state "crearVersion()" as IncluyeCrearVersion
+
+    [*] -[#green]-> SeleccionandoComponente
+    note on link
+    <b>Sistema</b> presenta selección de Componente de la Vista
+    end note
+
+    SeleccionandoComponente -[#green]-> EditandoContenido
+    note on link
+    <b>Editor</b> selecciona Componente
+    <b>Sistema</b> presenta datos actuales del Contenido del Componente
+    <b>Sistema</b> muestra idioma
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    EditandoContenido -[#green]-> IncluyeCrearVersion
+    note on link
+    <b>Editor</b> introduce título
+    <b>Editor</b> introduce texto
+    <b>Editor</b> selecciona formato
+    <b>Editor</b> solicita guardar
+    end note
+
+    IncluyeCrearVersion -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta Contenido cambiado, sin publicar
+    end note
+}
+
+editarContenido -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Contenido cambiado, nueva Versión no publicada
+end note
+
+@enduml
