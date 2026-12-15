@@ -1,0 +1,45 @@
+@startuml abrirDirectorio
+
+skinparam linetype polyline
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #999999
+
+state "DIRECTORIOS_ABIERTO" as inicio
+state "DIRECTORIO_ABIERTO" as fin
+
+inicio -[#green]down-> abrirDirectorio
+note on link
+<b>Visitante / Editor</b> solicita abrir un Directorio
+end note
+
+state abrirDirectorio as "abrirDirectorio()" {
+
+    state " " as s1
+    state " " as s2
+
+    [*] -[#green]down-> s1
+    note on link
+    <b>Sistema</b> presenta el Directorio seleccionado
+    <b>Sistema</b> muestra su nombre y ubicación
+    end note
+
+    s1 -[#green]down-> s2
+    note on link
+    <b>Sistema</b> presenta los Subdirectorios del Directorio
+    <b>Sistema</b> presenta las Vistas accesibles según el actor
+    <b>Sistema</b> informa si no existen contenidos disponibles
+    end note
+
+    s2 -[#green]down-> [*]
+    note on link
+    <b>Sistema</b> permite solicitar abrirSubdirectorio()
+    si existen Subdirectorios disponibles
+    <b>Sistema</b> permite solicitar abrirVista()
+    si existen Vistas accesibles
+    <b>Sistema</b> permite solicitar abrirDirectorioRaiz()
+    end note
+}
+
+abrirDirectorio -[#green]down-> fin
+
+@enduml
