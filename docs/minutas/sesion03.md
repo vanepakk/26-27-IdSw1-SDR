@@ -14,8 +14,6 @@ Tras la sesión 2, el equipo había modelado la **Vista** como la unidad que se 
 
 ## 3. Publicación del contenido
 
-Dicho por la clienta:
-
 - Lo que se publica es el **Contenido**, no la Vista.
 - La **Vista** es una plantilla: no se publica.
 - Se puede preparar una Vista con sus Componentes, verla solo dentro del gestor y vincularla después.
@@ -24,11 +22,9 @@ Dicho por la clienta:
 
 ## 4. Idiomas
 
-Dicho por la clienta:
-
 - Cada **País** tiene un **idioma por defecto** y puede ofrecer otros idiomas.
 
-El Administrador crea los idiomas a nivel de gestor (ya lo dijo en la sesión 2).
+El Administrador crea los idiomas a nivel de gestor.
 
 ## 5. Vistas compartidas entre países: el ejemplo de Argentina
 
