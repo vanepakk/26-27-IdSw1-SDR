@@ -3,13 +3,8 @@
 [![](https://img.shields.io/badge/-Inicio-24292e?style=flat&logo=github&logoColor=white)](/README.md) [![](https://img.shields.io/badge/-RUP-24292e?style=flat)](/RUP/README.md) [![](https://img.shields.io/badge/-Modelo_del_dominio-24292e?style=flat)](/RUP/00-modelo-del-dominio/README.md) [![](https://img.shields.io/badge/-Actores_y_casos_de_uso-24292e?style=flat)](/RUP/01-actores-casos-uso/README.md) [![](https://img.shields.io/badge/-Minutas-24292e?style=flat)](/docs/minutas/README.md) [![](https://img.shields.io/badge/-Evidencias-24292e?style=flat)](/docs/evidencias/README.md) [![](https://img.shields.io/badge/-modelosUML-24292e?style=flat)](/modelosUML/README.md) [![](https://img.shields.io/badge/-Uso_de_IA-24292e?style=flat)](/AI-uso.md)
 
 </div>
+
 # Detalle de los casos de uso
-
-Cada caso de uso tiene su carpeta con la especificación (diagrama de estados `.puml` y su `.svg`) y una ficha `README.md` con precondición, garantías, escenario, extensiones y trazabilidad con el modelo del dominio.
-
-El detalle amplía una transición de los [diagramas de contexto](/RUP/00-modelo-del-dominio/README.md#diagramas-de-contexto): entra y sale por los mismos estados. Verde = éxito, rojo = fallo, azul = cancelación; un fallo termina el caso de uso.
-
-El Visitante no ve la Vista (es la plantilla del gestor): ve el Contenido publicado del Directorio o Subdirectorio abierto (`DIRECTORIOS_ABIERTO`). Por eso `abrirVista()` es solo del Editor y del Administrador.
 
 ## Acceso
 
