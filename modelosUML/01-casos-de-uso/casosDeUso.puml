@@ -1,26 +1,27 @@
-@startuml actoresCasosUsoGestorWebPublicarVersion
+@startuml actoresCasosUsoGestorWebPublicarVista
 
 left to right direction
 
 ' Diagrama de actores y casos de uso del Gestor Web -- iteración final.
-' Basado en DiagramaDeContexto000 (iteración final): cada caso de uso es una
-' transición de aquel, con el mismo nombre. Los del flujo de revisión
-' (enviarVersionARevision(), publicarVersion(), devolverVersionAEdicion()) y
-' crearVersion() son posteriores y se detallan en diagramaEstadosVista.puml.
+' Basado en DiagramaDeContexto000 (iteración final): los casos de uso
+' principales se corresponden con las transiciones del contexto.
 '
 ' Estados del contexto donde vive cada grupo:
 '   SESION_CERRADA       iniciarSesion()
 '   PAIS_ABIERTO         cerrarSesion(), abrirDirectorioRaiz()
 '   PAISES_ABIERTO       navegar() (entrada), gestionarPreferenciasCookies(),
 '                        abrirPanelGestor(), crearDirectorio(), abrirDirectorio(),
-'                        eliminarDirectorio()
+'                        eliminarDirectorio(), cerrarSesion()
 '   DIRECTORIOS_ABIERTO  abrirSubdirectorio(), crearSubdirectorio(),
 '                        eliminarSubdirectorio(), cambiarIdioma(), crearVista(),
-'                        abrirVista(), eliminarVista(), vincularVista()
+'                        abrirVista(), eliminarVista(), vincularVista(),
+'                        cerrarSesion()
 '   VISTA_ABIERTO        editarContenido(), rellenarFormulario(), editarVista() y
-'                        sus <<extend>>, abrirVersiones(), enviarVersionARevision(),
-'                        publicarVersion(), devolverVersionAEdicion()
-'   VERSIONES_ABIERTO    restaurarVersion()
+'                        sus <<extend>>, abrirVersiones(), publicarVista(),
+'                        cerrarSesion()
+'   VERSIONES_ABIERTO    restaurarVersion(), cerrarSesion()
+'
+' cerrarSesion() está disponible únicamente para usuarios autenticados.
 
 actor Visitante
 actor Editor
@@ -44,7 +45,6 @@ usecase cerrarSesion as "cerrarSesion()"
 usecase abrirPanelGestor as "abrirPanelGestor()"
 usecase editarContenido as "editarContenido()"
 usecase abrirVersiones as "abrirVersiones()"
-usecase enviarVersionARevision as "enviarVersionARevision()"
 usecase crearVersion as "crearVersion()"
 
 ' --- Administrador: estructura ---
@@ -61,8 +61,7 @@ usecase editarVista as "editarVista()"
 usecase crearComponente as "crearComponente()"
 usecase editarComponente as "editarComponente()"
 usecase eliminarComponente as "eliminarComponente()"
-usecase publicarVersion as "publicarVersion()"
-usecase devolverVersionAEdicion as "devolverVersionAEdicion()"
+usecase publicarVista as "publicarVista()"
 usecase restaurarVersion as "restaurarVersion()"
 
 usecase iniciarSesion as "iniciarSesion()"
@@ -70,10 +69,13 @@ usecase iniciarSesion as "iniciarSesion()"
 ' Visitante: no inicia sesión; entra a la web con navegar()
 navegar -- Visitante
 gestionarPreferenciasCookies -- Visitante
+
 ' idioma es atributo de País (Directorio 1 -- 1 País)
 cambiarIdioma -- Visitante
+
 ' el formulario es un Componente de la Vista
 rellenarFormulario -- Visitante
+
 Visitante -- abrirDirectorioRaiz
 Visitante -- abrirDirectorio
 Visitante -- abrirSubdirectorio
@@ -89,10 +91,7 @@ Editor -- cerrarSesion
 Editor -- abrirPanelGestor
 Editor -- editarContenido
 Editor -- abrirVersiones
-' Revisión: cuando termina de cambiar el contenido, el Editor envía la versión al
-' Administrador; pasa de no publicado a en revisión (como
-' enviarGuiaARevision() del Profesor en pyCelda)
-Editor -- enviarVersionARevision
+
 ' Cada edición del contenido deja una versión nueva en el historial de la Vista
 ' (Vista 1 -- 1..* Versión), esté publicada o no: ocurre siempre, por eso es
 ' <<include>> y no <<extend>>
@@ -106,17 +105,16 @@ crearSubdirectorio -- Administrador
 eliminarSubdirectorio -- Administrador
 crearVista -- Administrador
 eliminarVista -- Administrador
+
 ' Subdirectorio * -- * Vista : muestra -- enlaza una vista ya existente
 vincularVista -- Administrador
 editarVista -- Administrador
-' Revisión: el Administrador decide sobre la versión que le envió el Editor --
-' la publica (en revisión -> publicado) o se la devuelve (en revisión -> no publicado).
-' El estado (publicado / no publicado / en revisión) es de la Versión, por eso los
-' tres casos de uso del flujo hablan de versión: enviar, publicar y devolver
-' Casos de uso propios, no <<extend>>: son decisiones del Administrador que no
-' dependen de estar editando la vista
-publicarVersion -- Administrador
-devolverVersionAEdicion -- Administrador
+
+' Publicación directa de la vista por parte del Administrador.
+' No se contempla un estado intermedio de revisión.
+' La publicación se corresponde con la transición publicarVista()
+' del estado VISTA_ABIERTO en el diagrama de contexto.
+publicarVista -- Administrador
 
 ' Edición de la vista: en el contexto son autotransiciones de VISTA_ABIERTO, no
 ' un estado aparte. Aquí, comportamiento opcional que ocurre al editar la vista.
