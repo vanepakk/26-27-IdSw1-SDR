@@ -1,37 +1,41 @@
 @startuml abrirDirectorioRaiz
 
 skinparam linetype polyline
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #999999
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+' Detalle de abrirDirectorioRaiz(): amplía las transiciones hacia PAISES_ABIERTO.
 
-inicio -[#green]down-> abrirRaiz
+state PAIS_ABIERTO
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+state SALIDA as "PAISES_ABIERTO"
+
+PAIS_ABIERTO -[#green]-> abrirDirectorioRaiz
 note on link
-<b>Visitante / Editor</b> solicita abrir el Directorio raíz
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
 end note
 
-state abrirRaiz as "abrirDirectorioRaiz()" {
+DIRECTORIOS_ABIERTO -[#green]-> abrirDirectorioRaiz
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
+end note
 
-    state " " as s1
+VISTA_ABIERTO -[#green]-> abrirDirectorioRaiz
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
+end note
 
-    [*] -[#green]down-> s1
+state abrirDirectorioRaiz as "abrirDirectorioRaiz()" {
+
+
+    [*] -[#green]-> [*]
     note on link
-    <b>Sistema</b> presenta el Directorio raíz
-    <b>Sistema</b> presenta los Directorios asociados a los Países
-    <b>Sistema</b> muestra los nombres de los Directorios disponibles
-    end note
-
-    s1 -[#green]down-> [*]
-    note on link
-    <b>Sistema</b> permite seleccionar un Directorio
-    <b>Sistema</b> permite solicitar abrirDirectorio()
-    <b>Sistema</b> mantiene disponible la navegación
-    por los Directorios presentados
+    <b>Sistema</b> presenta los Directorios de los Países; al Editor y al Administrador, también las Vistas del Directorio raíz
     end note
 }
 
-abrirRaiz -[#green]down-> fin
+abrirDirectorioRaiz -[#green]-> SALIDA
+note on link
+Directorio raíz abierto
+end note
 
 @enduml

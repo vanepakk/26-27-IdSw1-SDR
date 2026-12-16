@@ -23,16 +23,41 @@
 
 |Atributo|Valor|
 |-|-|
-|**Actor**|Visitante, Editor, Administrador|
-|**Objetivo**|Acceder a un `Subdirectorio` contenido dentro del `Directorio` actual para visualizar las `Vistas` que muestra|
+|**Actor**|`Visitante`, `Editor`, `Administrador`|
+|**Objetivo**|Entrar en un `Subdirectorio` del `Directorio` abierto: el Visitante ve su `Contenido` publicado; el Editor y el Administrador, las `Vista` que muestra|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
+|**Precondición**|`DIRECTORIOS_ABIERTO`|
+|**Garantía de éxito**|El Visitante ve el Contenido publicado del Subdirectorio, sin ver la Vista; el Editor y el Administrador ven las Vistas que muestra, para abrirlas|
+|**Garantía mínima**|Si se cancela, se sigue en `DIRECTORIOS_ABIERTO` sin cambios|
+|**Origen**|[Minuta de la sesión 2](/docs/minutas/sesion02.md) §5, estructura de directorios|
 
 </div>
 
-`Subdirectorio` no tiene estado propio en el diagrama de contexto: es composición de `Directorio` (`Directorio 1 -- * Subdirectorio`) y se recorre sin salir de `DIRECTORIOS_ABIERTO`, por lo que `abrirSubdirectorio()` es una autotransición de `DIRECTORIOS_ABIERTO`.
+## Escenario
+
+**Escenario principal**
+
+1. El actor solicita abrir Subdirectorio.
+2. El Sistema presenta los Subdirectorios del Directorio.
+3. El actor selecciona un Subdirectorio.
+4. El Sistema presenta el Subdirectorio: al Visitante, el Contenido publicado, en su Idioma; al Editor y al Administrador, las Vistas que muestra.
+
+**Extensiones**
+
+- 3a. El actor solicita cancelar. Fin, sin cambios.
+
+## Trazabilidad con el modelo del dominio
+
+- `Directorio "1" -- "*" Subdirectorio : contiene`.
+- `Subdirectorio "*" -- "*" Vista : muestra`.
+
+## Notas
+
+- `Subdirectorio` no tiene estado propio en el diagrama de contexto: se recorre sin salir de `DIRECTORIOS_ABIERTO`, por eso es una autotransición.
+- **El Visitante no ve la Vista:** la Vista es la plantilla del gestor. Al Visitante se le presenta el Contenido publicado de los Componentes de las Vistas que muestra el Subdirectorio, sin la Vista.
 
 ## Referencias
 
-- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml) — `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()`
-- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) — `Directorio "1" --> "*" Subdirectorio : contiene`; `Subdirectorio "*" --> "*" Vista : muestra`; atributos de `Subdirectorio`: nombre, ruta
+- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()`
+- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

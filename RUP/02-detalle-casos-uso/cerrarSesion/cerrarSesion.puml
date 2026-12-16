@@ -1,57 +1,50 @@
-@startuml
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #A80036
+@startuml cerrarSesion
 
-state "PAIS_ABIERTO" as inicio
-state "SESION_CERRADA" as fin
+skinparam linetype polyline
 
-inicio -[#2E7D32]-> cerrarSesion
+' Detalle de cerrarSesion(): amplía la transición
+' PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion().
 
-state cerrarSesion {
-  state " " as s1
-  state " " as s2
-  state " " as s3
-  state " " as s4
-  state " " as s5
+state PAIS_ABIERTO
+state SALIDA as "SESION_CERRADA"
+state VUELTA as "PAIS_ABIERTO"
 
-  [*] -[#2E7D32]-> s1
-  note on link
-    **El sistema permite** cerrar la sesión
-    del Gestor Web desde PAIS_ABIERTO.
-  end note
+PAIS_ABIERTO -[#green]-> cerrarSesion
+note on link
+<b>Editor / Administrador</b> solicita cerrar sesión
+end note
 
-  s1 -[#2E7D32]-> s2
-  note on link
-    **El Editor / Administrador solicita**
-    cerrar la sesión.
-  end note
+state cerrarSesion as "cerrarSesion()" {
 
-  s2 -[#2E7D32]-> s3
-  note on link
-    **El sistema solicita** confirmación
-    para cerrar la sesión.
-  end note
+    state " " as ConfirmandoCierre
 
-  s3 -[#C62828]-> inicio
-  note on link
-    **El Editor / Administrador cancela**
-    el cierre. **El sistema mantiene**
-    la sesión en PAIS_ABIERTO.
-  end note
+    [*] -[#green]-> ConfirmandoCierre
+    note on link
+    <b>Sistema</b> presenta solicitud de confirmación de cierre de sesión
+    <b>Sistema</b> permite solicitar confirmar/cancelar
+    end note
 
-  s3 -[#2E7D32]-> s4
-  note on link
-    **El Editor / Administrador confirma**
-    el cierre de sesión.
-  end note
+    ConfirmandoCierre -[#green]-> [*]
+    note on link
+    <b>Editor / Administrador</b> solicita confirmar
+    <b>Sistema</b> presenta el acceso al gestor sin sesión
+    end note
 
-  s4 -[#2E7D32]-> s5
-  note on link
-    **El sistema finaliza** la sesión activa.
-  end note
+    ConfirmandoCierre -[#blue]-> [*]
+    note on link
+    <b>Editor / Administrador</b> solicita cancelar
+    end note
 
-  s5 -[#2E7D32]-> [*]
 }
 
-cerrarSesion -[#2E7D32]-> fin
+cerrarSesion -[#green]-> SALIDA
+note on link
+sesión cerrada
+end note
+
+cerrarSesion -[#blue]-> VUELTA
+note on link
+cancelado, sin cambios
+end note
+
 @enduml

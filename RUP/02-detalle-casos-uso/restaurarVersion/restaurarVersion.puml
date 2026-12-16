@@ -21,7 +21,8 @@ state restaurarVersion as "restaurarVersion()" {
     note on link
     [Versión no publicada]
     <b>Sistema</b> presenta información de la Versión y advertencia de restauración
-    <b>Sistema</b> muestra la Versión publicada actual, que pasará a no publicada
+    <b>Sistema</b> presenta la Versión publicada actual de ese Contenido, que pasará a no publicada
+    <b>Sistema</b> presenta los Países afectados, si el Componente está en varias Vistas
     <b>Sistema</b> permite solicitar confirmar/cancelar restauración
     end note
 

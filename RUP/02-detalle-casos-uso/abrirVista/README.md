@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > abrirVista()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/visitante.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -23,14 +23,14 @@
 
 |Atributo|Valor|
 |-|-|
-|**Actor**|`Visitante` y `Editor` (lo hereda `Administrador`)|
-|**Objetivo**|Abrir una Vista: el Visitante ve la página con el Contenido publicado y el Editor ve todos sus Componentes y el estado de su Contenido|
+|**Actor**|`Editor` (lo hereda `Administrador`)|
+|**Objetivo**|Abrir una Vista para trabajar su Contenido: ver sus Componentes y el Contenido de cada uno, publicado y sin publicar|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Web pública|
-|**Precondición**|En `DIRECTORIOS_ABIERTO` (el Editor y el Administrador, con sesión abierta)|
-|**Garantía de éxito**|`VISTA_ABIERTO`: la Vista abierta, con lo que corresponde a cada actor|
-|**Relación**|Ninguna: asociación directa `Visitante -- abrirVista` y `Editor -- abrirVista`|
+|**Paquete**|Panel del gestor › Contenido y versiones|
+|**Precondición**|Sesión abierta, en `DIRECTORIOS_ABIERTO`, `PAISES_ABIERTO` (Vistas del Directorio raíz) o `VERSIONES_ABIERTO`|
+|**Garantía de éxito**|`VISTA_ABIERTO`: la Vista abierta, con el Contenido publicado y sin publicar de sus Componentes|
+|**Relación**|Ninguna: asociación directa `Editor -- abrirVista`|
 
 </div>
 
@@ -38,9 +38,9 @@
 
 **Escenario principal**
 
-1. El Visitante, el Editor o el Administrador solicita abrir una Vista.
-2. El Sistema presenta los datos de la Vista y el listado de sus Componentes con su Contenido publicado.
-3. Al Editor y al Administrador, además, les muestra el Contenido sin publicar y qué otras Vistas comparten cada Componente.
+1. El Editor o el Administrador solicita abrir una Vista.
+2. El Sistema presenta los Componentes de la Vista en su orden de visualización, con el Contenido de cada uno, publicado y sin publicar, por Idioma.
+3. El Sistema presenta como hueco por rellenar los Componentes vacíos, y qué otras Vistas comparten cada Componente.
 
 **Extensiones**
 
@@ -48,18 +48,19 @@ Ninguna.
 
 ## Trazabilidad con el modelo del dominio
 
-- `Vista` → `Componente` → `Contenido`: se abre la Vista, que es la página, y dentro se ve el Contenido de sus Componentes.
-- Un `Componente` puede estar en varias Vistas: por eso el Editor ve qué otras Vistas lo comparten.
-- El Visitante solo ve Contenido publicado; el Contenido sin publicar solo lo ven el Editor y el Administrador.
+- `Vista` → `Componente` → `Contenido`: dentro de la Vista se ve el Contenido de sus Componentes; la Vista en sí es solo la plantilla.
+- `Componente en la Vista { orden de visualización }`: el orden en que se presentan.
+- `Contenido "1" -- "1..*" Versión : tiene` y `Versión ..> Estado`: se ve qué está publicado y qué no.
+- Un `Componente` puede estar en varias Vistas: por eso se ve qué otras Vistas lo comparten.
 
 ## Notas de diseño
 
-- Se mantiene el nombre `abrirVista()`: se abre la Vista (la página) y se publica el Contenido (`publicarContenido()`).
+- **El Visitante no abre la Vista:** la Vista es la plantilla del gestor. El Visitante ve el Contenido publicado desde el Directorio o Subdirectorio (`DIRECTORIOS_ABIERTO`), sin la Vista.
+- No se presentan «datos de la Vista»: lo que interesa al abrirla es el Contenido, publicado y sin publicar.
 - Primitiva de navegación: sin `<<choice>>` ni postcondición sobre ninguna entidad.
 
 ## Referencias
 
-- [Diagrama de contexto del Visitante](/modelosUML/00-modelo-del-dominio/visitante.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()`
-- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) y [del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()`
-- [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Visitante -- abrirVista`, `Editor -- abrirVista`
+- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) y [del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()`, `PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()` y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
+- [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Editor -- abrirVista`
 - [publicarContenido()](/RUP/02-detalle-casos-uso/publicarContenido/README.md): sale de `VISTA_ABIERTO`, el estado al que lleva este caso de uso

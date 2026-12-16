@@ -5,7 +5,7 @@ skinparam linetype polyline
 ' Detalle de crearDirectorio(): amplía la transición
 ' PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio() del diagrama de contexto.
 ' Directorio 1 -- 1 País: crear el Directorio de un País da de alta ese País
-' con su idioma por defecto.
+' con su Idioma por defecto, elegido entre los creados con crearIdioma().
 
 state PAISES_ABIERTO
 state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
@@ -24,14 +24,15 @@ state crearDirectorio as "crearDirectorio()" {
     [*] -[#green]-> SolicitandoDatos
     note on link
     <b>Sistema</b> presenta los Países que ya tienen Directorio
-    <b>Sistema</b> presenta solicitud de País, idioma por defecto,
-    nombre y ruta del Directorio
+    <b>Sistema</b> presenta selección de Idioma por defecto entre los Idiomas creados
+    <b>Sistema</b> presenta solicitud de País, nombre y ruta del Directorio
     <b>Sistema</b> permite solicitar crear
     end note
 
     SolicitandoDatos -[#green]-> c
     note on link
-    <b>Administrador</b> introduce País, idioma por defecto, nombre y ruta
+    <b>Administrador</b> selecciona Idioma por defecto
+    <b>Administrador</b> introduce País, nombre y ruta
     <b>Administrador</b> solicita crear
     end note
 
@@ -39,7 +40,7 @@ state crearDirectorio as "crearDirectorio()" {
     note on link
     [datos completos, País sin Directorio
     y ruta no usada en el Directorio raíz]
-    <b>Sistema</b> presenta el Directorio nuevo, sin Subdirectorios ni Vistas
+    <b>Sistema</b> presenta el Directorio nuevo
     end note
 
     c -[#red]-> [*]

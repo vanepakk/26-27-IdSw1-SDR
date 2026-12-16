@@ -1,45 +1,51 @@
 @startuml abrirDirectorio
 
 skinparam linetype polyline
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #999999
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIO_ABIERTO" as fin
+' Detalle de abrirDirectorio(): amplía la transición
+' PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio().
+' Directorio 1 -- 1 País: abrir el Directorio es entrar en un País.
 
-inicio -[#green]down-> abrirDirectorio
+state PAISES_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
+state VUELTA as "PAISES_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> abrirDirectorio
 note on link
-<b>Visitante / Editor</b> solicita abrir un Directorio
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio
 end note
 
 state abrirDirectorio as "abrirDirectorio()" {
 
-    state " " as s1
-    state " " as s2
+    state " " as SeleccionandoDirectorio
 
-    [*] -[#green]down-> s1
+    [*] -[#green]-> SeleccionandoDirectorio
     note on link
-    <b>Sistema</b> presenta el Directorio seleccionado
-    <b>Sistema</b> muestra su nombre y ubicación
+    <b>Sistema</b> presenta los Directorios de los Países
+    <b>Sistema</b> presenta selección de Directorio
     end note
 
-    s1 -[#green]down-> s2
+    SeleccionandoDirectorio -[#green]-> [*]
     note on link
-    <b>Sistema</b> presenta los Subdirectorios del Directorio
-    <b>Sistema</b> presenta las Vistas accesibles según el actor
-    <b>Sistema</b> informa si no existen contenidos disponibles
+    <b>Visitante / Editor / Administrador</b> selecciona Directorio
+    <b>Sistema</b> presenta el Directorio con sus Subdirectorios: al Visitante, el Contenido publicado de su vista principal; al Editor y al Administrador, sus Vistas
     end note
 
-    s2 -[#green]down-> [*]
+    SeleccionandoDirectorio -[#blue]-> [*]
     note on link
-    <b>Sistema</b> permite solicitar abrirSubdirectorio()
-    si existen Subdirectorios disponibles
-    <b>Sistema</b> permite solicitar abrirVista()
-    si existen Vistas accesibles
-    <b>Sistema</b> permite solicitar abrirDirectorioRaiz()
+    <b>Visitante / Editor / Administrador</b> solicita cancelar
     end note
+
 }
 
-abrirDirectorio -[#green]down-> fin
+abrirDirectorio -[#green]-> SALIDA
+note on link
+Directorio abierto
+end note
+
+abrirDirectorio -[#blue]-> VUELTA
+note on link
+cancelado, sin cambios
+end note
 
 @enduml

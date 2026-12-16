@@ -2,22 +2,38 @@
 
 skinparam linetype polyline
 
+' Detalle de abrirVista(): amplía las transiciones hacia VISTA_ABIERTO.
+' Solo Editor y Administrador: el Visitante no ve la Vista (es la plantilla del
+' gestor); ve el Contenido publicado desde DIRECTORIOS_ABIERTO.
+
 state DIRECTORIOS_ABIERTO
+state PAISES_ABIERTO
+state VERSIONES_ABIERTO
 state VISTA_ABIERTO
 
 DIRECTORIOS_ABIERTO -[#green]-> abrirVista
 note on link
-<b>Visitante</b> / <b>Editor</b> / <b>Administrador</b> solicita abrir Vista
+<b>Editor</b> / <b>Administrador</b> solicita abrir Vista
+end note
+
+PAISES_ABIERTO -[#green]-> abrirVista
+note on link
+<b>Editor</b> / <b>Administrador</b> solicita abrir Vista del Directorio raíz
+end note
+
+VERSIONES_ABIERTO -[#green]-> abrirVista
+note on link
+<b>Editor</b> / <b>Administrador</b> solicita volver a la Vista
 end note
 
 state abrirVista as "abrirVista()" {
 
     [*] -[#green]-> [*]
     note on link
-    <b>Sistema</b> presenta datos de la Vista
-    <b>Sistema</b> muestra listado de Componentes de la Vista con su Contenido publicado
-    <b>Sistema</b> muestra al Editor y al Administrador el Contenido sin publicar
-    y qué otras Vistas comparten cada Componente
+    <b>Sistema</b> presenta los Componentes de la Vista en su orden de visualización
+    <b>Sistema</b> presenta el Contenido de cada Componente, publicado y sin publicar, por Idioma
+    <b>Sistema</b> presenta como hueco por rellenar los Componentes vacíos
+    <b>Sistema</b> presenta qué otras Vistas comparten cada Componente
     end note
 }
 

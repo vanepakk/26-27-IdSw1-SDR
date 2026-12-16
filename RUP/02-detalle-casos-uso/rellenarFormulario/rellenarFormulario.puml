@@ -1,72 +1,68 @@
-@startuml
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #A80036
+@startuml rellenarFormulario
 
-state "VISTA_ABIERTO" as inicio
-state "VISTA_ABIERTO" as fin
+skinparam linetype polyline
 
-inicio -[#2E7D32]-> rellenarFormulario
+' Detalle de rellenarFormulario(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario().
+' El Visitante no ve la Vista: rellena el formulario publicado en el Directorio o Subdirectorio abierto.
 
-state rellenarFormulario {
-  state " " as s1
-  state " " as s2
-  state " " as s3
-  state " " as s4
-  state " " as s5
-  state c <<choice>>
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
 
-  [*] -[#2E7D32]-> s1
-  note on link
-    **El sistema permite** rellenar el
-    Componente de tipo formulario de la Vista.
-  end note
+DIRECTORIOS_ABIERTO -[#green]-> rellenarFormulario
+note on link
+<b>Visitante</b> solicita rellenar Formulario de información
+end note
 
-  s1 -[#2E7D32]-> s2
-  note on link
-    **El Visitante solicita** rellenar
-    el Formulario de información.
-  end note
+state rellenarFormulario as "rellenarFormulario()" {
 
-  s2 -[#2E7D32]-> s3
-  note on link
-    **El sistema solicita** nombre de contacto,
-    correo electrónico, teléfono de contacto y consulta.
-  end note
+    state " " as SolicitandoDatos
+    state c <<choice>>
 
-  s3 -[#C62828]-> [*]
-  note on link
-    **El Visitante cancela** el envío.
-    **El sistema descarta** los datos introducidos.
-  end note
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta solicitud de nombre de contacto, correo electrónico, teléfono de contacto y consulta
+    <b>Sistema</b> permite solicitar enviar
+    end note
 
-  s3 -[#2E7D32]-> s4
-  note on link
-    **El Visitante proporciona** los datos
-    y solicita enviar el formulario.
-  end note
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Visitante</b> introduce nombre de contacto, correo electrónico, teléfono de contacto y consulta
+    <b>Visitante</b> solicita enviar
+    end note
 
-  s4 -[#2E7D32]-> c
-  note on link
-    **El sistema valida** los datos
-    del Formulario de información.
-  end note
+    c -[#green]-> [*]
+    note on link
+    [datos completos y válidos]
+    <b>Sistema</b> presenta confirmación de envío
+    end note
 
-  c -[#C62828]-> s2
-  note on link
-    [datos inválidos o incompletos]
-    **El sistema muestra** los errores
-    y solicita corregir los campos.
-  end note
+    c -[#red]-> [*]
+    note on link
+    [dato que falta o no válido]
+    <b>Sistema</b> presenta mensaje de rechazo con los datos que faltan o no son válidos
+    end note
 
-  c -[#2E7D32]-> s5
-  note on link
-    [datos válidos]
-    **El sistema registra** el Formulario de información
-    con su fecha de solicitud y muestra confirmación.
-  end note
+    SolicitandoDatos -[#blue]-> [*]
+    note on link
+    <b>Visitante</b> solicita cancelar
+    end note
 
-  s5 -[#2E7D32]-> [*]
 }
 
-rellenarFormulario -[#2E7D32]-> fin
+rellenarFormulario -[#green]-> SALIDA
+note on link
+Formulario enviado
+end note
+
+rellenarFormulario -[#red]-> SALIDA
+note on link
+dato que falta o no válido, no se envía
+end note
+
+rellenarFormulario -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
 @enduml

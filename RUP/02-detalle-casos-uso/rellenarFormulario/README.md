@@ -23,17 +23,42 @@
 
 |Atributo|Valor|
 |-|-|
-|**Actor**|Visitante|
-|**Objetivo**|Cumplimentar y enviar un `Formulario de información` integrado en un `Componente` de tipo `formulario` de la `Vista` actual|
+|**Actor**|`Visitante`|
+|**Objetivo**|Pedir información a FUNIBER rellenando el `Formulario de información` publicado en el `Directorio` o `Subdirectorio` abierto|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
+|**Paquete**|Web pública|
+|**Precondición**|`DIRECTORIOS_ABIERTO`, y el `Directorio` o `Subdirectorio` abierto muestra un `Componente` de tipo `formulario` con `Contenido` publicado|
+|**Garantía de éxito**|Queda registrado el `Formulario de información` con su fecha de solicitud|
+|**Garantía mínima**|Si falta un dato, no es válido o se cancela, no se envía nada y se sigue en `DIRECTORIOS_ABIERTO`|
+|**Origen**|[Minuta de la sesión 2](/docs/minutas/sesion02.md) §3, captación de alumnos y formularios|
 
 </div>
 
-El formulario es un `Componente` de la `Vista` (`Tipo de componente`: `formulario`), por lo que el Visitante lo rellena sin salir de ella. En el diagrama de contexto del Visitante es una autotransición de `VISTA_ABIERTO`.
+## Escenario
+
+**Escenario principal**
+
+1. El Visitante solicita rellenar el Formulario de información.
+2. El Sistema presenta solicitud de nombre de contacto, correo electrónico, teléfono de contacto y consulta, y permite solicitar enviar.
+3. El Visitante introduce los datos y solicita enviar.
+4. El Sistema presenta confirmación de envío.
+
+**Extensiones**
+
+- 4a. Falta un dato o no es válido: el Sistema presenta mensaje de rechazo. Fin, no se envía; se reintenta invocando de nuevo el caso de uso.
+- 3a. El Visitante solicita cancelar. Fin, sin cambios.
+
+## Trazabilidad con el modelo del dominio
+
+- `Usuario --> Formulario de información : rellena`.
+- `Componente ..> Tipo de componente { formulario }`.
+
+## Notas
+
+- **El Visitante no ve la Vista:** el formulario es Contenido publicado de un Componente de tipo formulario; el Visitante lo ve y lo rellena desde el Directorio o Subdirectorio, sin abrir la Vista.
 
 ## Referencias
 
-- [Diagrama de contexto del Visitante](/modelosUML/00-modelo-del-dominio/visitante.puml) — `VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()`
-- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml) — `VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()`
-- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) — `Usuario --> Formulario de información : rellena`; atributos de `Formulario de información`: nombre de contacto, correo electrónico, consulta, fecha de solicitud, teléfono de contacto; `Componente` con `Tipo de componente`: `formulario`
+- [Diagrama de contexto del Visitante](/modelosUML/00-modelo-del-dominio/visitante.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario()`
+- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

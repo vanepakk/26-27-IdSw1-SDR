@@ -29,7 +29,7 @@
 |**Nivel**|Objetivo de usuario|
 |**Paquete**|Panel del gestor › Estructura|
 |**Precondición**|`PAISES_ABIERTO`, con al menos un Directorio|
-|**Garantía de éxito**|El Directorio y su País dejan de existir; la lista de Directorios queda actualizada|
+|**Garantía de éxito**|El Directorio y su País dejan de existir, con sus Vistas propias; las Vistas del Directorio raíz y las compartidas se quedan. La lista de Directorios queda actualizada|
 |**Garantía mínima**|Si está bloqueado o se cancela, no cambia nada|
 |**Requisitos no funcionales**|La eliminación no se puede deshacer|
 
@@ -40,7 +40,7 @@
 **Escenario principal**
 
 1. El Administrador selecciona un Directorio y solicita eliminarlo.
-2. El Sistema presenta información del Directorio (País, idioma por defecto y ruta) y advertencia de eliminación, y permite solicitar confirmar o cancelar eliminación.
+2. El Sistema presenta información del Directorio (País, Idioma por defecto y ruta), las Vistas propias del País y advertencia de eliminación, y permite solicitar confirmar o cancelar eliminación.
 3. El Administrador solicita confirmar eliminación.
 4. El Sistema presenta la lista de Directorios actualizada.
 
@@ -59,7 +59,7 @@
 ## Notas de diseño
 
 - El bloqueo se comprueba al inicio, antes de pedir confirmación.
-- Las Vistas no se eliminan, porque pueden mostrarse en otros Subdirectorios.
+- Las Vistas propias del País desaparecen con él. Las del Directorio raíz y las compartidas con otros Países se quedan.
 - Colores: verde éxito, rojo bloqueo, azul cancelación.
 
 ## Referencias

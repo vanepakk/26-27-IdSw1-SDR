@@ -1,72 +1,72 @@
-@startuml
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #A80036
+@startuml eliminarVista
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+skinparam linetype polyline
 
-inicio -[#2E7D32]-> eliminarVista
+' Detalle de eliminarVista(): amplía las autotransiciones
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista() (Vista propia del País) y
+' PAISES_ABIERTO --> PAISES_ABIERTO : eliminarVista() (Vista del Directorio raíz).
+' Se elimina desde la lista, sin abrir la Vista (como eliminarFacultad() en pyCelda).
 
-state eliminarVista {
-  state " " as s1
-  state " " as s2
-  state " " as s3
-  state " " as s4
-  state " " as s5
-  state c <<choice>>
+state DIRECTORIOS_ABIERTO
+state PAISES_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO o PAISES_ABIERTO"
 
-  [*] -[#2E7D32]-> s1
-  note on link
-    **El sistema permite** eliminar una Vista
-    desde el Directorio sin abrirla.
-  end note
+DIRECTORIOS_ABIERTO -[#green]-> eliminarVista
+note on link
+<b>Administrador</b> solicita eliminar Vista
+end note
 
-  s1 -[#2E7D32]-> s2
-  note on link
-    **El Administrador selecciona** la Vista
-    y solicita eliminarla.
-  end note
+PAISES_ABIERTO -[#green]-> eliminarVista
+note on link
+<b>Administrador</b> solicita eliminar Vista
+end note
 
-  s2 -[#2E7D32]-> s3
-  note on link
-    **El sistema solicita** confirmación
-    para eliminar la Vista seleccionada.
-  end note
+state eliminarVista as "eliminarVista()" {
 
-  s3 -[#C62828]-> [*]
-  note on link
-    **El Administrador cancela** la operación.
-    **El sistema conserva** la Vista sin cambios.
-  end note
+    state " " as ConfirmandoEliminacion
+    state c0 <<choice>>
 
-  s3 -[#2E7D32]-> s4
-  note on link
-    **El Administrador confirma**
-    la eliminación de la Vista.
-  end note
+    [*] -[#green]-> c0
 
-  s4 -[#2E7D32]-> c
-  note on link
-    **El sistema comprueba** si la Vista es la
-    Vista principal del Directorio.
-  end note
+    c0 -[#green]-> ConfirmandoEliminacion
+    note on link
+    [Vista que no es principal de ningún Directorio ni está vinculada en otros Países]
+    <b>Sistema</b> presenta la Vista y advertencia de eliminación
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
 
-  c -[#C62828]-> s2
-  note on link
-    [es la Vista principal del Directorio]
-    **El sistema muestra** error e
-    impide eliminar la Vista.
-  end note
+    c0 -[#red]-> [*]
+    note on link
+    [Vista principal de un Directorio o vinculada en otros Países]
+    <b>Sistema</b> presenta mensaje de bloqueo y los Directorios o Países que usan la Vista
+    end note
 
-  c -[#2E7D32]-> s5
-  note on link
-    [eliminación permitida]
-    **El sistema elimina** la Vista
-    y actualiza el listado del Directorio.
-  end note
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta la lista de Vistas actualizada
+    end note
 
-  s5 -[#2E7D32]-> [*]
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
 }
 
-eliminarVista -[#2E7D32]-> fin
+eliminarVista -[#green]-> SALIDA
+note on link
+Vista eliminada
+end note
+
+eliminarVista -[#red]-> SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+eliminarVista -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
 @enduml

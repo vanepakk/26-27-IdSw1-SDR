@@ -23,18 +23,37 @@
 
 |Atributo|Valor|
 |-|-|
-|**Actor**|Editor, Administrador|
-|**Objetivo**|Finalizar la sesión activa en el Gestor Web y volver al estado `SESION_CERRADA`|
+|**Actor**|`Editor`, `Administrador`|
+|**Objetivo**|Terminar la sesión en el gestor|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
+|**Paquete**|Panel del gestor › Acceso|
+|**Precondición**|`PAIS_ABIERTO`, con sesión iniciada|
+|**Garantía de éxito**|La sesión termina y se pasa a `SESION_CERRADA`|
+|**Garantía mínima**|Si se cancela, la sesión sigue en `PAIS_ABIERTO`|
+|**Origen**|[Minuta de la sesión 2](/docs/minutas/sesion02.md) §5, usuarios y roles|
 
 </div>
 
-En los diagramas de contexto del Editor y del Administrador (`Administrador --|> Editor`), `PAIS_ABIERTO` es la entrada del gestor tras iniciar sesión y desde ella se cierra sesión transitando a `SESION_CERRADA`. Si se cancela la confirmación, el actor permanece en `PAIS_ABIERTO`.
+## Escenario
+
+**Escenario principal**
+
+1. El actor solicita cerrar sesión.
+2. El Sistema presenta solicitud de confirmación.
+3. El actor solicita confirmar.
+4. El Sistema presenta el acceso al gestor sin sesión.
+
+**Extensiones**
+
+- 3a. El actor solicita cancelar. Fin: la sesión sigue en `PAIS_ABIERTO`.
+
+## Trazabilidad con el modelo del dominio
+
+- `Administrador --|> Editor`: los dos cierran sesión igual.
 
 ## Referencias
 
-- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) — `PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()`
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) — `PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()`
-- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml) — `PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()`
-- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) — `Administrador --|> Editor`; atributos: nombre, correo electrónico
+- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml): `PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()`
+- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml)
+- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

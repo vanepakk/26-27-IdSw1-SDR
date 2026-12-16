@@ -1,52 +1,50 @@
-@startuml
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #A80036
+@startuml abrirSubdirectorio
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+skinparam linetype polyline
 
-inicio -[#2E7D32]-> abrirSubdirectorio
+' Detalle de abrirSubdirectorio(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio().
+' Subdirectorio no tiene estado propio: es composición de Directorio.
 
-state abrirSubdirectorio {
-  state " " as s1
-  state " " as s2
-  state " " as s3
-  state c <<choice>>
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
 
-  [*] -[#2E7D32]-> s1
-  note on link
-    **El sistema permite** recorrer los
-    Subdirectorios contenidos en el Directorio.
-  end note
+DIRECTORIOS_ABIERTO -[#green]-> abrirSubdirectorio
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Subdirectorio
+end note
 
-  s1 -[#2E7D32]-> s2
-  note on link
-    **El actor selecciona** un Subdirectorio
-    del Directorio actual.
-  end note
+state abrirSubdirectorio as "abrirSubdirectorio()" {
 
-  s2 -[#2E7D32]-> c
-  note on link
-    **El sistema consulta** la ruta y las
-    Vistas que muestra el Subdirectorio.
-  end note
+    state " " as SeleccionandoSubdirectorio
 
-  c -[#C62828]-> s1
-  note on link
-    [Subdirectorio no disponible]
-    **El sistema muestra** un aviso de error
-    y mantiene el Directorio actual.
-  end note
+    [*] -[#green]-> SeleccionandoSubdirectorio
+    note on link
+    <b>Sistema</b> presenta los Subdirectorios del Directorio
+    <b>Sistema</b> presenta selección de Subdirectorio
+    end note
 
-  c -[#2E7D32]-> s3
-  note on link
-    [Subdirectorio disponible]
-    **El sistema abre** el Subdirectorio y
-    muestra sus Vistas asociadas.
-  end note
+    SeleccionandoSubdirectorio -[#green]-> [*]
+    note on link
+    <b>Visitante / Editor / Administrador</b> selecciona Subdirectorio
+    <b>Sistema</b> presenta el Subdirectorio: al Visitante, el Contenido publicado, en su Idioma; al Editor y al Administrador, las Vistas que muestra
+    end note
 
-  s3 -[#2E7D32]-> [*]
+    SeleccionandoSubdirectorio -[#blue]-> [*]
+    note on link
+    <b>Visitante / Editor / Administrador</b> solicita cancelar
+    end note
+
 }
 
-abrirSubdirectorio -[#2E7D32]-> fin
+abrirSubdirectorio -[#green]-> SALIDA
+note on link
+Subdirectorio abierto
+end note
+
+abrirSubdirectorio -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
 @enduml

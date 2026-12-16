@@ -24,12 +24,12 @@
 |Atributo|Valor|
 |-|-|
 |**Actor**|`Administrador`|
-|**Objetivo**|Dar de alta en el Directorio raíz (funiber.org) el `Directorio` de un `País`, con su idioma por defecto|
+|**Objetivo**|Dar de alta en el Directorio raíz (funiber.org) el `Directorio` de un `País`, con su `Idioma` por defecto|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
 |**Paquete**|Panel del gestor › Estructura|
-|**Precondición**|`PAISES_ABIERTO`: lista de Directorios del Directorio raíz abierta|
-|**Garantía de éxito**|Existen el Directorio y su País con su idioma por defecto; se abre el Directorio nuevo (`DIRECTORIOS_ABIERTO`), sin Subdirectorios ni Vistas|
+|**Precondición**|`PAISES_ABIERTO`: lista de Directorios del Directorio raíz abierta, y existe al menos un `Idioma` creado con `crearIdioma()`|
+|**Garantía de éxito**|Existen el Directorio y su País con su Idioma por defecto; se abre el Directorio nuevo (`DIRECTORIOS_ABIERTO`)|
 |**Garantía mínima**|Si falta un dato o está repetido no se crea nada y se vuelve a `PAISES_ABIERTO`|
 
 </div>
@@ -39,9 +39,9 @@
 **Escenario principal**
 
 1. El Administrador solicita crear Directorio.
-2. El Sistema presenta los Países que ya tienen Directorio y presenta solicitud de País, idioma por defecto, nombre y ruta del Directorio.
-3. El Administrador introduce País, idioma por defecto, nombre y ruta y solicita crear.
-4. El Sistema presenta el Directorio nuevo, sin Subdirectorios ni Vistas.
+2. El Sistema presenta los Países que ya tienen Directorio y presenta selección de Idioma por defecto entre los Idiomas creados con `crearIdioma()`, y solicitud de País, nombre y ruta del Directorio.
+3. El Administrador selecciona el Idioma por defecto, introduce País, nombre y ruta y solicita crear.
+4. El Sistema presenta el Directorio nuevo.
 
 **Extensiones**
 
@@ -50,14 +50,14 @@
 ## Trazabilidad con el modelo del dominio
 
 - `País "1" -- "1" Directorio : corresponde a`: crear el Directorio da de alta su País; un País no puede tener dos Directorios.
-- `País { idioma, denominación }`: idioma por defecto del País.
+- `País "*" -- "1" Idioma : tiene por defecto`: el Idioma ya existe, creado con `crearIdioma()`.
 - `Directorio { nombre, ruta }`, `Directorio raíz "1" -- "1..*" Directorio : contiene`.
 - `Administrador "1" --> "*" Directorio : crea`.
 
 ## Notas de diseño
 
-- El alta del País y de su idioma por defecto se hace en este caso de uso, porque Directorio y País son uno a uno.
-- El Directorio se crea sin Vista principal; las Vistas se crean después desde el Directorio con `crearVista()`.
+- El alta del País y la elección de su Idioma por defecto se hace en este caso de uso, porque Directorio y País son uno a uno.
+- El Directorio se crea sin Vista principal; la vista principal se asigna después con `vincularVista()`.
 
 ## Referencias
 

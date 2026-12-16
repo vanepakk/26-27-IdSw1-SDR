@@ -1,65 +1,51 @@
-@startuml
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #A80036
+@startuml cambiarIdioma
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+skinparam linetype polyline
 
-inicio -[#2E7D32]-> cambiarIdioma
+' Detalle de cambiarIdioma(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma().
+' El Visitante sigue en el mismo País y en el mismo Directorio o Subdirectorio.
 
-state cambiarIdioma {
-  state " " as s1
-  state " " as s2
-  state " " as s3
-  state " " as s4
-  state c <<choice>>
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
 
-  [*] -[#2E7D32]-> s1
-  note on link
-    **El sistema permite** cambiar el
-    idioma del País actual.
-  end note
+DIRECTORIOS_ABIERTO -[#green]-> cambiarIdioma
+note on link
+<b>Visitante</b> solicita cambiar Idioma
+end note
 
-  s1 -[#2E7D32]-> s2
-  note on link
-    **El Visitante solicita**
-    cambiar el idioma.
-  end note
+state cambiarIdioma as "cambiarIdioma()" {
 
-  s2 -[#2E7D32]-> s3
-  note on link
-    **El sistema muestra** los idiomas
-    disponibles según los Países.
-  end note
+    state " " as SeleccionandoIdioma
 
-  s3 -[#C62828]-> [*]
-  note on link
-    **El Visitante cancela** el cambio.
-    **El sistema mantiene** el Directorio actual.
-  end note
+    [*] -[#green]-> SeleccionandoIdioma
+    note on link
+    <b>Sistema</b> presenta el Idioma actual
+    <b>Sistema</b> presenta los Idiomas del País con la traducción publicada de todo el Contenido de esta página
+    <b>Sistema</b> presenta selección de Idioma
+    end note
 
-  s3 -[#2E7D32]-> c
-  note on link
-    **El Visitante selecciona**
-    el idioma deseado.
-  end note
+    SeleccionandoIdioma -[#green]-> [*]
+    note on link
+    <b>Visitante</b> selecciona Idioma
+    <b>Sistema</b> presenta el Contenido publicado de la página en ese Idioma
+    end note
 
-  c -[#C62828]-> s2
-  note on link
-    [no existe Directorio asociado al idioma]
-    **El sistema informa** de que el idioma
-    no está disponible.
-  end note
+    SeleccionandoIdioma -[#blue]-> [*]
+    note on link
+    <b>Visitante</b> solicita cancelar
+    end note
 
-  c -[#2E7D32]-> s4
-  note on link
-    [existe Directorio asociado al País del idioma]
-    **El sistema cambia** al Directorio
-    del País correspondiente al idioma elegido.
-  end note
-
-  s4 -[#2E7D32]-> [*]
 }
 
-cambiarIdioma -[#2E7D32]-> fin
+cambiarIdioma -[#green]-> SALIDA
+note on link
+página en el Idioma elegido
+end note
+
+cambiarIdioma -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
 @enduml

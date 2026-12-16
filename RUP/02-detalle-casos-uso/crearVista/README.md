@@ -28,7 +28,7 @@
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
 |**Paquete**|Panel del gestor › Estructura|
-|**Precondición**|Sesión abierta como Administrador, en `DIRECTORIOS_ABIERTO`|
+|**Precondición**|Sesión abierta como Administrador, en `DIRECTORIOS_ABIERTO` (Vista propia del País) o en `PAISES_ABIERTO` (Vista del Directorio raíz)|
 |**Garantía de éxito**|`VISTA_ABIERTO`: la Vista creada, con los Componentes de la Vista de partida ya vinculados si se eligió una|
 |**Relación**|Ninguna: asociación directa `Administrador -- crearVista`|
 
@@ -50,18 +50,18 @@ Ninguna.
 ## Trazabilidad con el modelo del dominio
 
 - `Vista` → `Componente`: la Vista nueva puede empezar con los mismos Componentes que otra Vista.
-- `Componente` → `Contenido`: lo que cambia entre las dos Vistas es el Contenido de cada Componente, no los Componentes.
+- `Componente` → `Contenido`: los Componentes de la Vista de partida quedan vinculados (compartidos, no copiados), así que su Contenido es el mismo en las dos Vistas. Para algo distinto, la Vista nueva usa un Componente propio.
 - Una Vista de la raíz la pueden usar todos los países; una Vista del país es la que usa un país cuando necesita algo distinto.
 
 ## Notas de diseño
 
-- La Vista queda en el Directorio abierto: si es la raíz, la comparten todos los países; si es el de un país, es propia de ese país.
+- Desde `PAISES_ABIERTO` se crea una Vista del Directorio raíz, que pueden usar todos los países; desde `DIRECTORIOS_ABIERTO`, una Vista propia de ese país.
 - Se pide solo lo imprescindible (nombre y título); el resto se completa después con `editarVista()`.
 - **Regla**: el nombre es obligatorio y no puede repetirse.
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()`
+- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()` y `PAISES_ABIERTO --> VISTA_ABIERTO : crearVista()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Administrador -- crearVista`
 - [editarVista()](/RUP/02-detalle-casos-uso/editarVista/README.md): donde se completa la Vista después de crearla
 - [abrirVista()](/RUP/02-detalle-casos-uso/abrirVista/README.md): llega al mismo estado, `VISTA_ABIERTO`

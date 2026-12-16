@@ -1,0 +1,68 @@
+@startuml desvincularVista
+
+skinparam linetype polyline
+
+' Detalle de desvincularVista(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista() del diagrama de contexto.
+' Lo contrario de vincularVista(): la Vista deja de mostrarse ahí, pero no se elimina.
+
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> desvincularVista
+note on link
+<b>Administrador</b> solicita desvincular Vista
+end note
+
+state desvincularVista as "desvincularVista()" {
+
+    state " " as SeleccionandoVista
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoVista
+    note on link
+    [el Directorio o sus Subdirectorios tienen Vistas vinculadas]
+    <b>Sistema</b> presenta la Vista principal del Directorio y las Vistas que muestra cada Subdirectorio
+    <b>Sistema</b> presenta los otros Países que usan cada Vista
+    <b>Sistema</b> permite solicitar desvincular
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [no hay Vistas vinculadas]
+    <b>Sistema</b> presenta mensaje: no hay Vistas vinculadas
+    end note
+
+    SeleccionandoVista -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Subdirectorio o Vista principal
+    <b>Administrador</b> selecciona Vista
+    <b>Administrador</b> solicita desvincular
+    <b>Sistema</b> presenta el Directorio sin la Vista vinculada
+    end note
+
+    SeleccionandoVista -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+desvincularVista -[#green]-> SALIDA
+note on link
+Vista desvinculada
+end note
+
+desvincularVista -[#red]-> SALIDA
+note on link
+nada que desvincular, sin cambios
+end note
+
+desvincularVista -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

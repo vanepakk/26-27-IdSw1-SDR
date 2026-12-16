@@ -3,11 +3,19 @@
 skinparam linetype polyline
 
 state DIRECTORIOS_ABIERTO
+state PAISES_ABIERTO
 state VISTA_ABIERTO
 
 DIRECTORIOS_ABIERTO -[#green]-> crearVista
 note on link
 <b>Administrador</b> solicita crear Vista
+(Vista propia del País)
+end note
+
+PAISES_ABIERTO -[#green]-> crearVista
+note on link
+<b>Administrador</b> solicita crear Vista
+(Vista del Directorio raíz)
 end note
 
 state crearVista as "crearVista()" {

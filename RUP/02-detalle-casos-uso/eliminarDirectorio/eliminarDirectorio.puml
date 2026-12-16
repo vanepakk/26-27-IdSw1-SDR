@@ -26,8 +26,9 @@ state eliminarDirectorio as "eliminarDirectorio()" {
     c -[#green]-> ConfirmandoEliminacion
     note on link
     [Directorio sin Subdirectorios y no es el único del Directorio raíz]
-    <b>Sistema</b> presenta información del Directorio (País, idioma por defecto, ruta)
+    <b>Sistema</b> presenta información del Directorio (País, Idioma por defecto, ruta)
     y advertencia de eliminación
+    <b>Sistema</b> presenta las Vistas propias del País, que desaparecen con él
     <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
     end note
 

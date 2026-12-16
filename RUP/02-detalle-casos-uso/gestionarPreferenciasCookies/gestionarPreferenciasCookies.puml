@@ -1,64 +1,59 @@
 @startuml gestionarPreferenciasCookies
 
 skinparam linetype polyline
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #999999
 
-state "DIRECTORIOS_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+' Detalle de gestionarPreferenciasCookies(): amplía las autotransiciones
+' PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies() y
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies().
+' El Visitante puede entrar por cualquiera de los dos estados (navegar()).
 
-inicio -[#green]down-> gestionarCookies
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO
+state SALIDA as "PAISES_ABIERTO o DIRECTORIOS_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> gestionarPreferenciasCookies
 note on link
-<b>Visitante</b> solicita gestionar sus preferencias de cookies
+<b>Visitante</b> solicita gestionar preferencias de cookies
 end note
 
-state gestionarCookies as "gestionarPreferenciasCookies()" {
+DIRECTORIOS_ABIERTO -[#green]-> gestionarPreferenciasCookies
+note on link
+<b>Visitante</b> solicita gestionar preferencias de cookies
+end note
 
-    state " " as s1
-    state " " as s2
-    state " " as s3
-    state decision <<choice>>
+state gestionarPreferenciasCookies as "gestionarPreferenciasCookies()" {
 
-    [*] -[#green]down-> s1
+    state " " as SolicitandoPreferencias
+
+    [*] -[#green]-> SolicitandoPreferencias
     note on link
-    <b>Sistema</b> presenta las preferencias actuales
-    <b>Sistema</b> presenta las categorías de cookies y su finalidad
-    <b>Sistema</b> distingue las cookies necesarias de las opcionales
+    <b>Sistema</b> presenta las categorías de cookies y su estado
+    <b>Sistema</b> permite introducir preferencias
+    <b>Sistema</b> permite solicitar guardar
     end note
 
-    s1 -[#green]down-> s2
+    SolicitandoPreferencias -[#green]-> [*]
     note on link
-    <b>Sistema</b> permite aceptar todas las cookies,
-    rechazar las opcionales o personalizar las preferencias
-    <b>Visitante</b> selecciona la configuración deseada
+    <b>Visitante</b> introduce preferencias
+    <b>Visitante</b> solicita guardar
+    <b>Sistema</b> presenta las preferencias guardadas
     end note
 
-    s2 -[#green]down-> decision
+    SolicitandoPreferencias -[#blue]-> [*]
     note on link
-    <b>Sistema</b> permite guardar o cancelar
-    <b>Visitante</b> selecciona una opción
+    <b>Visitante</b> solicita cancelar
     end note
 
-    decision -[#green]down-> s3
-    note on link
-    [Visitante confirma las preferencias]
-    <b>Sistema</b> guarda la configuración seleccionada
-    <b>Sistema</b> aplica las preferencias de cookies
-    end note
-
-    decision -[#red]-> [*]
-    note on link
-    [Visitante cancela]
-    <b>Sistema</b> conserva las preferencias anteriores
-    end note
-
-    s3 -[#green]down-> [*]
-    note on link
-    <b>Sistema</b> confirma la configuración guardada
-    <b>Sistema</b> permite continuar navegando
-    end note
 }
 
-gestionarCookies -[#green]down-> fin
+gestionarPreferenciasCookies -[#green]-> SALIDA
+note on link
+preferencias guardadas
+end note
+
+gestionarPreferenciasCookies -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
 
 @enduml

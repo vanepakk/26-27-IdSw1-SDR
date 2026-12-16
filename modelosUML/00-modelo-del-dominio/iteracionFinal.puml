@@ -13,9 +13,12 @@ state VISTA_ABIERTO
 state VERSIONES_ABIERTO
 
 [*] --> SESION_CERRADA
-' El Visitante no inicia sesión: entra a la web con navegar(), que lo deja en la
-' lista de países, como quien entra a funiber.org
+' El Visitante no inicia sesión: entra a la web con navegar(), por la página de
+' inicio (lista de países, como funiber.org) o por la URL de un Directorio o
+' Subdirectorio. El Visitante no ve la Vista (es la plantilla del gestor): ve el
+' Contenido publicado del Directorio o Subdirectorio; VISTA_ABIERTO es solo del gestor
 [*] --> PAISES_ABIERTO : navegar()
+[*] --> DIRECTORIOS_ABIERTO : navegar()
 
 SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
 ' credenciales invalidas: no hay transicion de estado, self-loop explicito
@@ -35,8 +38,16 @@ PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio()
-' El Visitante acepta las cookies al entrar, antes de elegir país
+' El Visitante acepta las cookies al entrar, entre por donde entre
 PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()
+' Administrador crea Idioma. Vistas del Directorio raíz (Directorio raíz -- Vista :
+' tiene como base): se crean, abren y eliminan desde la lista de países
+PAISES_ABIERTO --> PAISES_ABIERTO : crearIdioma()
+PAISES_ABIERTO --> VISTA_ABIERTO : crearVista()
+PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()
+PAISES_ABIERTO --> PAISES_ABIERTO : eliminarVista()
+VISTA_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 
 ' Directorios -- los directorios de un país. Subdirectorio no tiene estado propio:
@@ -45,8 +56,12 @@ DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : crearSubdirectorio()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio()
-' cambiarIdioma(): idioma es atributo de País
+' vincularIdioma(): País ofrece además Idioma
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularIdioma()
+' Visitante: cambia de idioma y rellena el formulario sin salir del Directorio o
+' Subdirectorio; solo se ofrecen los idiomas con la traducción completa
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario()
 
 ' Vista: crearVista() abre la vista nueva; eliminarVista() desde el directorio,
 ' sin abrirla. vincularVista(): Subdirectorio * -- * Vista : muestra
@@ -54,24 +69,32 @@ DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista()
 VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 
-' Sin salir de la vista: el Editor cambia el Contenido (Editor -- Contenido : cambia)
-' y el Visitante rellena un formulario (Componente de tipo formulario)
+' Sin salir de la vista, el Editor añade Contenido a un Componente que ya existe
+' (más información, otro grado...) y edita el que hay (Editor -- Contenido : cambia).
+' eliminarContenido() es lo contrario de añadirContenido() y solo lo hace el Administrador
+VISTA_ABIERTO --> VISTA_ABIERTO : añadirContenido()
 VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
-VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()
 
 ' Edición de la vista: no es un estado, son transiciones de la Vista.
 ' editarVista() y sus <<extend>> del diagrama de casos de uso son autotransiciones
 ' (como editarMateria() y sus asociaciones sobre MATERIA_ABIERTO en pyCelda).
-' publicado / no publicado es una propiedad de la Vista que cambia publicarVista()
+' Se publica el Contenido, en un Idioma; la Vista es una plantilla y no se publica.
+' vincularComponente(): un Componente ya existente se comparte, no se duplica
 VISTA_ABIERTO --> VISTA_ABIERTO : editarVista()
 VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()
 VISTA_ABIERTO --> VISTA_ABIERTO : editarComponente()
 VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente()
-VISTA_ABIERTO --> VISTA_ABIERTO : publicarVista()
+VISTA_ABIERTO --> VISTA_ABIERTO : vincularComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : desvincularComponente()
+VISTA_ABIERTO --> VISTA_ABIERTO : publicarContenido()
+VISTA_ABIERTO --> VISTA_ABIERTO : despublicarContenido()
+VISTA_ABIERTO --> VISTA_ABIERTO : eliminarContenido()
 
-' Versiones: historial de la Vista (Vista 1 -- 1..* Versión). El Editor consulta;
+' Versiones: historial de un Contenido en un Idioma (Contenido 1 -- 1..* Versión).
+' El Editor consulta;
 ' el Administrador restaura una versión anterior
 VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
 VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()

@@ -4,41 +4,68 @@ skinparam linetype polyline
 skinparam noteBackgroundColor #FEFECE
 skinparam noteBorderColor #999999
 
-state "WEB_NO_ABIERTO" as inicio
-state "DIRECTORIOS_ABIERTO" as fin
+' Detalle de navegar(): amplía las transiciones de entrada del Visitante
+' [*] --> PAISES_ABIERTO : navegar() y [*] --> DIRECTORIOS_ABIERTO : navegar().
+' Parte de la versión de Vanessa, sin el estado previo WEB_NO_ABIERTO: el
+' Visitante no inicia sesión, entra a la web desde fuera (pseudoestado inicial).
+' El Visitante no ve la Vista (es la plantilla del gestor): ve el Contenido
+' publicado. Nunca llega a VISTA_ABIERTO.
 
-inicio -[#green]down-> navegar
+state "PAISES_ABIERTO" as finPaises
+state "DIRECTORIOS_ABIERTO" as finDirectorios
+
+[*] -[#green]down-> navegar
 note on link
 <b>Visitante</b> solicita acceder a la web pública de FUNIBER
+(por la página de inicio o por la URL de un Directorio o Subdirectorio)
 end note
 
 state navegar as "navegar()" {
 
-    state " " as s1
-    state " " as s2
+    state c <<choice>>
 
-    [*] -[#green]down-> s1
+    [*] -[#green]down-> c
+
+    c -[#green]down-> [*]
     note on link
+    [página de inicio]
     <b>Sistema</b> presenta la web pública de FUNIBER
-    <b>Sistema</b> presenta el Directorio del País correspondiente
-    <b>Sistema</b> muestra los contenidos publicados
+    <b>Sistema</b> presenta los Directorios de los Países
+    <b>Sistema</b> muestra el Contenido publicado de la página de inicio
+    <b>Sistema</b> permite solicitar abrirDirectorio(), gestionarPreferenciasCookies()
     end note
 
-    s1 -[#green]down-> s2
+    c -[#green]down-> [*]
     note on link
-    <b>Sistema</b> presenta las opciones de navegación
-    <b>Sistema</b> permite consultar Directorios, Subdirectorios y Vistas
-    <b>Sistema</b> permite solicitar abrirDirectorioRaiz()
+    [URL de un Directorio o Subdirectorio con Contenido publicado]
+    <b>Sistema</b> presenta el Directorio o Subdirectorio de la URL
+    <b>Sistema</b> muestra su Contenido publicado, en el Idioma por defecto del País
+    <b>Sistema</b> presenta las opciones de navegación: sus Subdirectorios
+    <b>Sistema</b> permite solicitar abrirSubdirectorio(), abrirDirectorioRaiz(),
+    cambiarIdioma(), rellenarFormulario(), gestionarPreferenciasCookies()
     end note
 
-    s2 -[#green]down-> [*]
+    c -[#red]down-> [*]
     note on link
-    <b>Sistema</b> permite solicitar cambiarIdioma()
-    <b>Sistema</b> permite solicitar gestionarPreferenciasCookies()
-    <b>Sistema</b> permite solicitar rellenarFormulario()
+    [URL que no existe o sin Contenido publicado]
+    <b>Sistema</b> presenta mensaje: página no encontrada
+    <b>Sistema</b> presenta los Directorios de los Países
     end note
 }
 
-navegar -[#green]down-> fin
+navegar -[#green]down-> finPaises
+note on link
+[página de inicio]
+end note
+
+navegar -[#green]down-> finDirectorios
+note on link
+[URL de un Directorio o Subdirectorio]
+end note
+
+navegar -[#red]down-> finPaises
+note on link
+página no encontrada
+end note
 
 @enduml

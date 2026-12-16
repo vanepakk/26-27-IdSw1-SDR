@@ -24,17 +24,32 @@
 |Atributo|Valor|
 |-|-|
 |**Actor**|`Editor` (lo hereda `Administrador`)|
-|**Objetivo**|Consultar el historial de `Versión` de la `Vista` abierta|
+|**Objetivo**|Consultar el historial de `Versión` de un `Contenido` de la `Vista`, en un `Idioma`|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
+|**Precondición**|`VISTA_ABIERTO`, y la `Vista` tiene algún `Contenido`|
+|**Garantía de éxito**|Se presenta el historial de `Versión` del `Contenido` elegido, en un `Idioma` (`VERSIONES_ABIERTO`)|
+|**Garantía mínima**|No cambia nada: es una consulta|
+|**Origen**|[Minuta de la sesión 2](/docs/minutas/sesion02.md) §5, historial de versiones; [Minuta de la sesión 3](/docs/minutas/sesion03.md)|
 
 </div>
 
 **Punto de extensión `restaurarVersion()`**: en el listado de Versiones, solo el `Administrador` puede solicitar restaurar una `Versión` (`abrirVersiones <.. restaurarVersion : <<extend>>`, condición: rol = Administrador). Esa acción es su propio caso de uso, que se inicia desde `VERSIONES_ABIERTO`; aquí solo aparece como la opción que el Sistema ofrece al `Administrador`.
 
+## Escenario
+
+**Escenario principal**
+
+1. El Editor selecciona un Contenido y un Idioma, y solicita abrir Versiones.
+2. El Sistema presenta el listado de Versiones de ese Contenido en ese Idioma, con número, fecha, estado y descripción de los cambios; al Administrador le permite solicitar restaurar Versión.
+
+**Extensiones**
+
+- Sin extensiones.
+
 ## Referencias
 
 - [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) y [del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) -- `VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()`; desde ahí, `VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()` (solo Administrador) y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
-- [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/casosDeUso.puml) -- `Editor -- abrirVersiones` y `abrirVersiones <.. restaurarVersion : <<extend>>`
-- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) -- `Vista "1" --> "1..*" Versión : tiene`; atributos de `Versión`: estado, número de versión, fecha, descripción de los cambios
+- [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) -- `Editor -- abrirVersiones` y `abrirVersiones <.. restaurarVersion : <<extend>>`
+- [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) -- `Contenido "1" --> "1..*" Versión : tiene` (desde la sesión 3, solo el Contenido tiene versiones); atributos de `Versión`: estado, número de versión, fecha, descripción de los cambios
 - [Diagrama de estados de Versión](/modelosUML/00-modelo-del-dominio/diagramaEstadosVersion.puml) -- estados que muestra el listado (publicado / no publicado)
