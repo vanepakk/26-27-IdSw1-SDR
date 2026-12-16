@@ -26,7 +26,7 @@ Conceptos del negocio con el vocabulario de la clienta.
 
 | Diagrama | Qué muestra |
 |---|---|
-| [Diagrama de clases](/RUP/00-modelo-del-dominio/README.md#diagrama-de-clases) | Bloques FUNIBER (cómo funciona hoy) y GESTOR-WEB (la solución) |
+| [Diagrama de clases](/RUP/00-modelo-del-dominio/README.md#diagrama-de-clases) | Bloques FUNIBER y GESTOR-WEB|
 | [Diagramas de estados](/RUP/00-modelo-del-dominio/README.md#diagramas-de-estados) | Ciclo de vida de Publicación, Obra cultural y Versión |
 | [Diagramas de flujo](/RUP/00-modelo-del-dominio/README.md#diagramas-de-flujo) | Publicación de contenido y adaptación de la oferta por país |
 
