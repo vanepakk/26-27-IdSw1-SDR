@@ -1,0 +1,69 @@
+@startuml vincularVista
+
+skinparam linetype polyline
+
+' Detalle de vincularVista(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista().
+' Subdirectorio * -- * Vista : muestra; Directorio -- 0..1 Vista : tiene como principal.
+
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> vincularVista
+note on link
+<b>Administrador</b> solicita vincular Vista
+end note
+
+state vincularVista as "vincularVista()" {
+
+    state " " as SolicitandoDatos
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SolicitandoDatos
+    note on link
+    [hay Vistas por vincular]
+    <b>Sistema</b> presenta selección de Subdirectorio del Directorio o de la Vista principal del Directorio
+    <b>Sistema</b> presenta selección de Vista: las del Directorio y las del Directorio raíz aún no vinculadas
+    <b>Sistema</b> presenta los Países que ya usan cada Vista
+    <b>Sistema</b> permite solicitar vincular
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [no hay Vistas por vincular]
+    <b>Sistema</b> presenta mensaje: no hay Vistas por vincular
+    end note
+
+    SolicitandoDatos -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Subdirectorio o Vista principal
+    <b>Administrador</b> selecciona Vista
+    <b>Administrador</b> solicita vincular
+    <b>Sistema</b> presenta el Directorio con la Vista vinculada
+    end note
+
+    SolicitandoDatos -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+vincularVista -[#green]-> SALIDA
+note on link
+Vista vinculada
+end note
+
+vincularVista -[#red]-> SALIDA
+note on link
+nada que vincular, sin cambios
+end note
+
+vincularVista -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

@@ -28,8 +28,9 @@ rectangle "Web pública" {
   usecase abrirDirectorioRaiz as "abrirDirectorioRaiz()"
   usecase abrirDirectorio as "abrirDirectorio()"
   usecase abrirSubdirectorio as "abrirSubdirectorio()"
-  usecase abrirVista as "abrirVista()"
 }
+' El Visitante no ve la Vista: es la plantilla del gestor. Ve el Contenido
+' publicado del Directorio o Subdirectorio que abre
 
 usecase iniciarSesion as "iniciarSesion()"
 
@@ -40,14 +41,14 @@ rectangle "Panel del gestor" {
   }
 
   rectangle "Contenido y versiones" {
+    usecase abrirVista as "abrirVista()"
+    usecase anadirContenido as "añadirContenido()"
     usecase editarContenido as "editarContenido()"
-    usecase crearVersion as "crearVersion()"
+    usecase publicarContenido as "publicarContenido()"
+    usecase despublicarContenido as "despublicarContenido()"
+    usecase eliminarContenido as "eliminarContenido()"
     usecase abrirVersiones as "abrirVersiones()"
     usecase restaurarVersion as "restaurarVersion()"
-  }
-
-  rectangle "Revisión" {
-    usecase publicarVista as "publicarVista()"
   }
 
   rectangle "Estructura" {
@@ -58,6 +59,9 @@ rectangle "Panel del gestor" {
     usecase crearVista as "crearVista()"
     usecase eliminarVista as "eliminarVista()"
     usecase vincularVista as "vincularVista()"
+    usecase desvincularVista as "desvincularVista()"
+    usecase crearIdioma as "crearIdioma()"
+    usecase vincularIdioma as "vincularIdioma()"
   }
 
   rectangle "Edición de la vista" {
@@ -65,6 +69,8 @@ rectangle "Panel del gestor" {
     usecase crearComponente as "crearComponente()"
     usecase editarComponente as "editarComponente()"
     usecase eliminarComponente as "eliminarComponente()"
+    usecase vincularComponente as "vincularComponente()"
+    usecase desvincularComponente as "desvincularComponente()"
   }
 }
 
@@ -76,7 +82,6 @@ Visitante -- rellenarFormulario
 Visitante -- abrirDirectorioRaiz
 Visitante -- abrirDirectorio
 Visitante -- abrirSubdirectorio
-Visitante -- abrirVista
 
 ' --- Acceso al panel ---
 UsuarioNoLogueado -- iniciarSesion
@@ -87,16 +92,20 @@ abrirDirectorioRaiz -- Editor
 abrirDirectorio -- Editor
 abrirSubdirectorio -- Editor
 abrirVista -- Editor
+Editor -- anadirContenido
 Editor -- editarContenido
 Editor -- abrirVersiones
 Editor -- abrirPanelGestor
 Editor -- cerrarSesion
-editarContenido ..> crearVersion : <<include>>
 abrirVersiones <.. restaurarVersion : <<extend>>\n(rol = Administrador)
 
 ' --- Administrador (hereda todo lo del Editor) ---
 Editor <|-- Administrador
-Administrador -- publicarVista
+Administrador -- publicarContenido
+Administrador -- despublicarContenido
+Administrador -- eliminarContenido
+Administrador -- crearIdioma
+Administrador -- vincularIdioma
 Administrador -- crearDirectorio
 Administrador -- eliminarDirectorio
 Administrador -- crearSubdirectorio
@@ -104,9 +113,12 @@ Administrador -- eliminarSubdirectorio
 Administrador -- crearVista
 Administrador -- eliminarVista
 Administrador -- vincularVista
+Administrador -- desvincularVista
 Administrador -- editarVista
 editarVista <.. crearComponente : <<extend>>
 editarVista <.. editarComponente : <<extend>>
 editarVista <.. eliminarComponente : <<extend>>
+editarVista <.. vincularComponente : <<extend>>
+editarVista <.. desvincularComponente : <<extend>>
 
 @enduml

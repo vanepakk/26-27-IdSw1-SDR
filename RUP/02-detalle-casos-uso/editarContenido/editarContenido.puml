@@ -1,0 +1,96 @@
+@startuml editarContenido
+
+skinparam linetype polyline
+
+' Detalle de editarContenido(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido() del diagrama de contexto.
+' Cambia el Contenido que ya hay, o rellena el hueco de un Componente vacío que dejó el Administrador.
+' Editor --> Contenido : cambia. Guardar deja una Versión nueva no publicada.
+
+state VISTA_ABIERTO
+state SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> editarContenido
+note on link
+<b>Editor</b> solicita editar Contenido
+end note
+
+state editarContenido as "editarContenido()" {
+
+    state " " as SeleccionandoContenido
+    state " " as EditandoDatos
+    state c0 <<choice>>
+    state c <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoContenido
+    note on link
+    [la Vista tiene Componentes]
+    <b>Sistema</b> presenta los Componentes de la Vista con su tipo y su Contenido, por Idioma
+    <b>Sistema</b> presenta como hueco por rellenar los Componentes vacíos
+    <b>Sistema</b> presenta selección de Contenido o hueco, e Idioma
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [la Vista no tiene Componentes]
+    <b>Sistema</b> presenta mensaje: la Vista no tiene Componentes
+    end note
+
+    SeleccionandoContenido -[#green]-> EditandoDatos
+    note on link
+    <b>Editor</b> selecciona Contenido o hueco, e Idioma
+    <b>Sistema</b> presenta los datos del Contenido según el tipo de Componente (texto, imagen, enlace, grado...); vacíos si es un hueco
+    <b>Sistema</b> presenta las Vistas y los Países a los que llegará el cambio
+    <b>Sistema</b> permite introducir cambios
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    EditandoDatos -[#green]-> c
+    note on link
+    <b>Editor</b> introduce cambios en los datos
+    <b>Editor</b> solicita guardar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos que pide el tipo de Componente completos]
+    <b>Sistema</b> presenta el Componente con el Contenido cambiado, en una Versión nueva no publicada
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [falta un dato que pide el tipo de Componente]
+    <b>Sistema</b> presenta mensaje de rechazo: dato que falta
+    end note
+
+    SeleccionandoContenido -[#blue]-> [*]
+    note on link
+    <b>Editor</b> solicita cancelar
+    end note
+
+    EditandoDatos -[#blue]-> [*]
+    note on link
+    <b>Editor</b> solicita cancelar
+    end note
+
+}
+
+editarContenido -[#green]-> SALIDA
+note on link
+Versión nueva, no publicada
+end note
+
+editarContenido -[#red]-> SALIDA
+note on link
+Vista sin Componentes o dato que falta:
+no se guarda
+end note
+
+editarContenido -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

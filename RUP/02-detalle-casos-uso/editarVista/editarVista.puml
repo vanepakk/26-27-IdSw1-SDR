@@ -1,0 +1,41 @@
+@startuml editarVista
+
+skinparam linetype polyline
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> editarVista
+note on link
+<b>Administrador</b> solicita editar Vista
+end note
+
+state editarVista as "editarVista()" {
+
+    state " " as EditandoDatos
+
+    [*] -[#green]-> EditandoDatos
+    note on link
+    <b>Sistema</b> presenta datos actuales de la Vista
+    <b>Sistema</b> presenta listado de Componentes de la Vista con tipo, denominación y orden de visualización
+    <b>Sistema</b> permite solicitar crear Componente
+    <b>Sistema</b> permite solicitar editar Componente
+    <b>Sistema</b> permite solicitar eliminar Componente
+    <b>Sistema</b> permite solicitar vincular Componente
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    EditandoDatos -[#green]-> [*]
+    note on link
+    <b>Administrador</b> introduce nombre
+    <b>Administrador</b> introduce título
+    <b>Administrador</b> solicita guardar
+    end note
+}
+
+editarVista -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Vista actualizada
+end note
+
+@enduml

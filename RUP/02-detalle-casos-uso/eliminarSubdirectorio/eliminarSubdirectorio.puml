@@ -1,0 +1,50 @@
+@startuml eliminarSubdirectorio
+
+skinparam linetype polyline
+
+' Detalle de eliminarSubdirectorio(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio() del diagrama de contexto.
+' Subdirectorio * -- * Vista : muestra: las Vistas no se eliminan con él.
+
+state DIRECTORIOS_ABIERTO
+state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> eliminarSubdirectorio
+note on link
+<b>Administrador</b> selecciona Subdirectorio
+<b>Administrador</b> solicita eliminar Subdirectorio
+end note
+
+state eliminarSubdirectorio as "eliminarSubdirectorio()" {
+
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> ConfirmandoEliminacion
+    note on link
+    <b>Sistema</b> presenta nombre y ruta del Subdirectorio, las Vistas que muestra
+    y advertencia de eliminación (las Vistas no se eliminan)
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarSubdirectorio -[#green]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+Directorio actualizado, sin el Subdirectorio; sus Vistas siguen existiendo
+end note
+
+eliminarSubdirectorio -[#blue]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,51 @@
+@startuml eliminarComponente
+
+skinparam linetype polyline
+
+' Detalle de eliminarComponente(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente().
+' Borra el Componente, con su Contenido, de todas las Vistas que lo usan.
+' Para quitarlo solo de esta Vista está desvincularComponente().
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> eliminarComponente
+note on link
+<b>Administrador</b> solicita eliminar Componente
+end note
+
+state eliminarComponente as "eliminarComponente()" {
+
+    state " " as ConfirmandoEliminacion
+
+    [*] -[#green]-> ConfirmandoEliminacion
+    note on link
+    <b>Sistema</b> presenta información del Componente y advertencia de eliminación
+    <b>Sistema</b> presenta las Vistas y los Países de los que desaparecerá
+    <b>Sistema</b> presenta advertencia: se pierde también su Contenido, con su historial
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar eliminación
+    end note
+}
+
+eliminarComponente -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Componente eliminado de todas las Vistas
+end note
+
+eliminarComponente -[#blue]-> VISTA_ABIERTO_SALIDA
+note on link
+cancelada, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,26 @@
+@startuml abrirVersiones
+
+skinparam linetype polyline
+
+state VISTA_ABIERTO
+state VERSIONES_ABIERTO
+
+VISTA_ABIERTO -[#green]-> abrirVersiones
+note on link
+<b>Editor</b> selecciona Contenido e Idioma
+<b>Editor</b> solicita abrir Versiones
+end note
+
+state abrirVersiones as "abrirVersiones()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta listado de Versiones del Contenido en ese Idioma
+    <b>Sistema</b> presenta número de versión, fecha, estado y descripción de los cambios de cada Versión
+    <b>Sistema</b> permite solicitar restaurar Versión, si el actor es Administrador
+    end note
+}
+
+abrirVersiones -[#green]-> VERSIONES_ABIERTO
+
+@enduml

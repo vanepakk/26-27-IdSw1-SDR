@@ -1,0 +1,98 @@
+@startuml anadirContenido
+
+skinparam linetype polyline
+
+' Detalle de añadirContenido(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : añadirContenido() del diagrama de contexto.
+' Se añade Contenido a un Componente que YA tiene Contenido (otro grado, más información...).
+' No se parte de cero: el Componente vacío que deja el Administrador se rellena con editarContenido().
+' Es lo contrario de eliminarContenido().
+
+state VISTA_ABIERTO
+state SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> anadirContenido
+note on link
+<b>Editor</b> solicita añadir Contenido
+end note
+
+state anadirContenido as "añadirContenido()" {
+
+    state " " as SeleccionandoComponente
+    state " " as SolicitandoDatos
+    state c0 <<choice>>
+    state c <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoComponente
+    note on link
+    [la Vista tiene Componentes con Contenido]
+    <b>Sistema</b> presenta los Componentes de la Vista con su tipo y el Contenido que ya tienen, por Idioma
+    <b>Sistema</b> presenta las Vistas que comparten cada Componente
+    <b>Sistema</b> presenta selección de Componente
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [ningún Componente de la Vista tiene Contenido]
+    <b>Sistema</b> presenta mensaje: no hay Contenido al que añadir; un Componente vacío se rellena con editarContenido()
+    end note
+
+    SeleccionandoComponente -[#green]-> SolicitandoDatos
+    note on link
+    <b>Editor</b> selecciona Componente
+    <b>Sistema</b> presenta el Contenido que ya tiene el Componente
+    <b>Sistema</b> presenta solicitud de los datos del Contenido según el tipo de Componente (texto, imagen, enlace, grado...)
+    <b>Sistema</b> presenta selección de Idioma y, si es una traducción, del Contenido original
+    <b>Sistema</b> permite solicitar añadir
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Editor</b> introduce los datos
+    <b>Editor</b> selecciona Idioma y, si es una traducción, el Contenido original
+    <b>Editor</b> solicita añadir
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos completos y Contenido original sin traducción en ese Idioma]
+    <b>Sistema</b> presenta el Componente con el Contenido añadido, como no publicado
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [dato que falta o Contenido original que ya tiene traducción en ese Idioma]
+    <b>Sistema</b> presenta mensaje de rechazo: dato que falta o traducción que ya existe
+    end note
+
+    SeleccionandoComponente -[#blue]-> [*]
+    note on link
+    <b>Editor</b> solicita cancelar
+    end note
+
+    SolicitandoDatos -[#blue]-> [*]
+    note on link
+    <b>Editor</b> solicita cancelar
+    end note
+
+}
+
+anadirContenido -[#green]-> SALIDA
+note on link
+Contenido añadido, no publicado
+end note
+
+anadirContenido -[#red]-> SALIDA
+note on link
+nada a lo que añadir, dato que falta
+o traducción repetida: no se añade
+end note
+
+anadirContenido -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

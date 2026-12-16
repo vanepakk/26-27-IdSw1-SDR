@@ -1,0 +1,72 @@
+@startuml eliminarVista
+
+skinparam linetype polyline
+
+' Detalle de eliminarVista(): amplía las autotransiciones
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista() (Vista propia del País) y
+' PAISES_ABIERTO --> PAISES_ABIERTO : eliminarVista() (Vista del Directorio raíz).
+' Se elimina desde la lista, sin abrir la Vista (como eliminarFacultad() en pyCelda).
+
+state DIRECTORIOS_ABIERTO
+state PAISES_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO o PAISES_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> eliminarVista
+note on link
+<b>Administrador</b> solicita eliminar Vista
+end note
+
+PAISES_ABIERTO -[#green]-> eliminarVista
+note on link
+<b>Administrador</b> solicita eliminar Vista
+end note
+
+state eliminarVista as "eliminarVista()" {
+
+    state " " as ConfirmandoEliminacion
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> ConfirmandoEliminacion
+    note on link
+    [Vista que no es principal de ningún Directorio ni está vinculada en otros Países]
+    <b>Sistema</b> presenta la Vista y advertencia de eliminación
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [Vista principal de un Directorio o vinculada en otros Países]
+    <b>Sistema</b> presenta mensaje de bloqueo y los Directorios o Países que usan la Vista
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta la lista de Vistas actualizada
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+eliminarVista -[#green]-> SALIDA
+note on link
+Vista eliminada
+end note
+
+eliminarVista -[#red]-> SALIDA
+note on link
+bloqueada, sin cambios
+end note
+
+eliminarVista -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

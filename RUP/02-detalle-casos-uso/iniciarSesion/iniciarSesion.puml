@@ -1,0 +1,60 @@
+@startuml iniciarSesion
+
+skinparam linetype polyline
+
+' Detalle de iniciarSesion(): amplía SESION_CERRADA --> PAIS_ABIERTO y la
+' autotransición de fallo SESION_CERRADA --> SESION_CERRADA del diagrama de contexto.
+' Actor UsuarioNoLogueado: el rol (Editor o Administrador) solo existe tras validar.
+' Punto de extensión "credenciales válidas": lo extiende abrirPanelGestor().
+
+state SESION_CERRADA
+state PAIS_ABIERTO_SALIDA as "PAIS_ABIERTO"
+state SESION_CERRADA_SALIDA as "SESION_CERRADA"
+
+SESION_CERRADA -[#green]-> iniciarSesion
+note on link
+<b>UsuarioNoLogueado</b> solicita iniciar sesión
+end note
+
+state iniciarSesion as "iniciarSesion()" {
+
+    state " " as SolicitandoCredenciales
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoCredenciales
+    note on link
+    <b>Sistema</b> presenta solicitud de correo electrónico y contraseña
+    <b>Sistema</b> permite solicitar entrar
+    end note
+
+    SolicitandoCredenciales -[#green]-> c
+    note on link
+    <b>UsuarioNoLogueado</b> introduce correo electrónico y contraseña
+    <b>UsuarioNoLogueado</b> solicita entrar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [credenciales de un Editor o de un Administrador]
+    <b>Sistema</b> presenta el panel del gestor del rol identificado
+    <b>punto de extensión:</b> credenciales válidas
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [credenciales que no corresponden a ningún Editor ni Administrador]
+    <b>Sistema</b> presenta mensaje de credenciales no válidas
+    end note
+}
+
+iniciarSesion -[#green]-> PAIS_ABIERTO_SALIDA
+note on link
+sesión abierta como Editor o Administrador
+end note
+
+iniciarSesion -[#red]-> SESION_CERRADA_SALIDA
+note on link
+credenciales no válidas, self-loop
+end note
+
+@enduml

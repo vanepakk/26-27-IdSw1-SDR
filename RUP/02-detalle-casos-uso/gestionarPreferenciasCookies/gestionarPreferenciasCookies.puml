@@ -1,0 +1,59 @@
+@startuml gestionarPreferenciasCookies
+
+skinparam linetype polyline
+
+' Detalle de gestionarPreferenciasCookies(): amplía las autotransiciones
+' PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies() y
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies().
+' El Visitante puede entrar por cualquiera de los dos estados (navegar()).
+
+state PAISES_ABIERTO
+state DIRECTORIOS_ABIERTO
+state SALIDA as "PAISES_ABIERTO o DIRECTORIOS_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> gestionarPreferenciasCookies
+note on link
+<b>Visitante</b> solicita gestionar preferencias de cookies
+end note
+
+DIRECTORIOS_ABIERTO -[#green]-> gestionarPreferenciasCookies
+note on link
+<b>Visitante</b> solicita gestionar preferencias de cookies
+end note
+
+state gestionarPreferenciasCookies as "gestionarPreferenciasCookies()" {
+
+    state " " as SolicitandoPreferencias
+
+    [*] -[#green]-> SolicitandoPreferencias
+    note on link
+    <b>Sistema</b> presenta las categorías de cookies y su estado
+    <b>Sistema</b> permite introducir preferencias
+    <b>Sistema</b> permite solicitar guardar
+    end note
+
+    SolicitandoPreferencias -[#green]-> [*]
+    note on link
+    <b>Visitante</b> introduce preferencias
+    <b>Visitante</b> solicita guardar
+    <b>Sistema</b> presenta las preferencias guardadas
+    end note
+
+    SolicitandoPreferencias -[#blue]-> [*]
+    note on link
+    <b>Visitante</b> solicita cancelar
+    end note
+
+}
+
+gestionarPreferenciasCookies -[#green]-> SALIDA
+note on link
+preferencias guardadas
+end note
+
+gestionarPreferenciasCookies -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

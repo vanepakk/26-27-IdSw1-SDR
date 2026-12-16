@@ -1,0 +1,50 @@
+@startuml cerrarSesion
+
+skinparam linetype polyline
+
+' Detalle de cerrarSesion(): amplía la transición
+' PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion().
+
+state PAIS_ABIERTO
+state SALIDA as "SESION_CERRADA"
+state VUELTA as "PAIS_ABIERTO"
+
+PAIS_ABIERTO -[#green]-> cerrarSesion
+note on link
+<b>Editor / Administrador</b> solicita cerrar sesión
+end note
+
+state cerrarSesion as "cerrarSesion()" {
+
+    state " " as ConfirmandoCierre
+
+    [*] -[#green]-> ConfirmandoCierre
+    note on link
+    <b>Sistema</b> presenta solicitud de confirmación de cierre de sesión
+    <b>Sistema</b> permite solicitar confirmar/cancelar
+    end note
+
+    ConfirmandoCierre -[#green]-> [*]
+    note on link
+    <b>Editor / Administrador</b> solicita confirmar
+    <b>Sistema</b> presenta el acceso al gestor sin sesión
+    end note
+
+    ConfirmandoCierre -[#blue]-> [*]
+    note on link
+    <b>Editor / Administrador</b> solicita cancelar
+    end note
+
+}
+
+cerrarSesion -[#green]-> SALIDA
+note on link
+sesión cerrada
+end note
+
+cerrarSesion -[#blue]-> VUELTA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,50 @@
+@startuml abrirSubdirectorio
+
+skinparam linetype polyline
+
+' Detalle de abrirSubdirectorio(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio().
+' Subdirectorio no tiene estado propio: es composición de Directorio.
+
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> abrirSubdirectorio
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Subdirectorio
+end note
+
+state abrirSubdirectorio as "abrirSubdirectorio()" {
+
+    state " " as SeleccionandoSubdirectorio
+
+    [*] -[#green]-> SeleccionandoSubdirectorio
+    note on link
+    <b>Sistema</b> presenta los Subdirectorios del Directorio
+    <b>Sistema</b> presenta selección de Subdirectorio
+    end note
+
+    SeleccionandoSubdirectorio -[#green]-> [*]
+    note on link
+    <b>Visitante / Editor / Administrador</b> selecciona Subdirectorio
+    <b>Sistema</b> presenta el Subdirectorio: al Visitante, el Contenido publicado, en su Idioma; al Editor y al Administrador, las Vistas que muestra
+    end note
+
+    SeleccionandoSubdirectorio -[#blue]-> [*]
+    note on link
+    <b>Visitante / Editor / Administrador</b> solicita cancelar
+    end note
+
+}
+
+abrirSubdirectorio -[#green]-> SALIDA
+note on link
+Subdirectorio abierto
+end note
+
+abrirSubdirectorio -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

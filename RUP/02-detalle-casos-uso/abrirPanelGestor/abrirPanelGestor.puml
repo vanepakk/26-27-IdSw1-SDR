@@ -1,0 +1,29 @@
+@startuml abrirPanelGestor
+
+skinparam linetype polyline
+
+' Detalle de abrirPanelGestor(): amplía PAISES_ABIERTO --> PAIS_ABIERTO del
+' diagrama de contexto. Primitiva de navegación: vuelve al panel del gestor.
+' Extiende iniciarSesion() con la condición "credenciales válidas".
+' Actor: Editor (lo hereda el Administrador).
+
+state PAISES_ABIERTO
+state PAIS_ABIERTO_SALIDA as "PAIS_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> abrirPanelGestor
+note on link
+<b>Editor</b> solicita volver al panel del gestor
+end note
+
+state abrirPanelGestor as "abrirPanelGestor()" {
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta el panel del gestor:
+    acceso al Directorio raíz y a cerrar sesión
+    end note
+}
+
+abrirPanelGestor -[#green]-> PAIS_ABIERTO_SALIDA
+
+@enduml

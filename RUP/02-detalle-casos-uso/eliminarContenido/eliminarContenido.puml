@@ -1,0 +1,81 @@
+@startuml eliminarContenido
+
+skinparam linetype polyline
+
+' Detalle de eliminarContenido(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : eliminarContenido() del diagrama de contexto.
+' Es lo contrario de añadirContenido(): quita uno de los Contenidos de un Componente.
+' Solo el Administrador elimina Contenido.
+
+state VISTA_ABIERTO
+state SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> eliminarContenido
+note on link
+<b>Administrador</b> solicita eliminar Contenido
+end note
+
+state eliminarContenido as "eliminarContenido()" {
+
+    state " " as SeleccionandoContenido
+    state " " as ConfirmandoEliminacion
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoContenido
+    note on link
+    [la Vista tiene Componentes con Contenido]
+    <b>Sistema</b> presenta los Componentes de la Vista con su tipo y el Contenido que tienen, por Idioma
+    <b>Sistema</b> presenta las Vistas que comparten cada Componente
+    <b>Sistema</b> presenta selección de Contenido
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [ningún Componente de la Vista tiene Contenido]
+    <b>Sistema</b> presenta mensaje: no hay Contenido que eliminar
+    end note
+
+    SeleccionandoContenido -[#green]-> ConfirmandoEliminacion
+    note on link
+    <b>Administrador</b> selecciona Contenido
+    <b>Sistema</b> presenta el Contenido, su estado, sus traducciones y los Países afectados
+    <b>Sistema</b> presenta advertencia: se pierde también su historial
+    <b>Sistema</b> permite solicitar confirmar/cancelar eliminación
+    end note
+
+    ConfirmandoEliminacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar eliminación
+    <b>Sistema</b> presenta el Componente sin ese Contenido
+    end note
+
+    SeleccionandoContenido -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+    ConfirmandoEliminacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+eliminarContenido -[#green]-> SALIDA
+note on link
+Contenido eliminado
+end note
+
+eliminarContenido -[#red]-> SALIDA
+note on link
+nada que eliminar, sin cambios
+end note
+
+eliminarContenido -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

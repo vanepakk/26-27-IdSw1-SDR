@@ -1,0 +1,68 @@
+@startuml rellenarFormulario
+
+skinparam linetype polyline
+
+' Detalle de rellenarFormulario(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario().
+' El Visitante no ve la Vista: rellena el formulario publicado en el Directorio o Subdirectorio abierto.
+
+state DIRECTORIOS_ABIERTO
+state SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> rellenarFormulario
+note on link
+<b>Visitante</b> solicita rellenar Formulario de información
+end note
+
+state rellenarFormulario as "rellenarFormulario()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta solicitud de nombre de contacto, correo electrónico, teléfono de contacto y consulta
+    <b>Sistema</b> permite solicitar enviar
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Visitante</b> introduce nombre de contacto, correo electrónico, teléfono de contacto y consulta
+    <b>Visitante</b> solicita enviar
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos completos y válidos]
+    <b>Sistema</b> presenta confirmación de envío
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [dato que falta o no válido]
+    <b>Sistema</b> presenta mensaje de rechazo con los datos que faltan o no son válidos
+    end note
+
+    SolicitandoDatos -[#blue]-> [*]
+    note on link
+    <b>Visitante</b> solicita cancelar
+    end note
+
+}
+
+rellenarFormulario -[#green]-> SALIDA
+note on link
+Formulario enviado
+end note
+
+rellenarFormulario -[#red]-> SALIDA
+note on link
+dato que falta o no válido, no se envía
+end note
+
+rellenarFormulario -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

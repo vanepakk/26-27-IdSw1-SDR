@@ -1,0 +1,69 @@
+@startuml crearIdioma
+
+skinparam linetype polyline
+
+' Detalle de crearIdioma(): amplía la autotransición
+' PAISES_ABIERTO --> PAISES_ABIERTO : crearIdioma() del diagrama de contexto.
+' Administrador crea Idioma (minuta 2, §5).
+
+state PAISES_ABIERTO
+state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
+
+PAISES_ABIERTO -[#green]-> crearIdioma
+note on link
+<b>Administrador</b> solicita crear Idioma
+end note
+
+state crearIdioma as "crearIdioma()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta los Idiomas que ya existen
+    <b>Sistema</b> presenta solicitud de nombre del Idioma
+    <b>Sistema</b> permite solicitar crear
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce nombre
+    <b>Administrador</b> solicita crear
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [nombre introducido y no repetido]
+    <b>Sistema</b> presenta la lista de Idiomas con el Idioma nuevo
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [falta el nombre o el Idioma ya existe]
+    <b>Sistema</b> presenta mensaje de rechazo: falta el nombre o el Idioma ya existe
+    end note
+
+    SolicitandoDatos -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+crearIdioma -[#green]-> PAISES_ABIERTO_SALIDA
+note on link
+Idioma creado
+end note
+
+crearIdioma -[#red]-> PAISES_ABIERTO_SALIDA
+note on link
+dato que falta o repetido, no se crea
+end note
+
+crearIdioma -[#blue]-> PAISES_ABIERTO_SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

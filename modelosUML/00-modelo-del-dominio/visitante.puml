@@ -5,26 +5,33 @@ skinparam linetype polyline
 
 ' Diagrama de contexto del Visitante: recortado del DiagramaDeContexto000.
 ' No inicia sesión: entra a la web con navegar(), navega por países, directorios
-' y vistas, acepta cookies, cambia de idioma y rellena formularios.
+' y subdirectorios, acepta cookies, cambia de idioma y rellena formularios.
+' El Visitante no ve la Vista: la Vista es la plantilla del gestor. Lo que ve es el
+' Contenido publicado del Directorio o Subdirectorio en el que está; por eso no
+' tiene VISTA_ABIERTO.
 
 state PAISES_ABIERTO
 state DIRECTORIOS_ABIERTO
-state VISTA_ABIERTO
 
-' Entra a la web con navegar(), que lo deja en la lista de países (como funiber.org)
+' Entra a la web con navegar(): por la página de inicio (lista de países, como
+' funiber.org) o directamente por la URL de un Directorio o Subdirectorio
 [*] --> PAISES_ABIERTO : navegar()
-' Acepta las cookies al entrar, antes de elegir país
+[*] --> DIRECTORIOS_ABIERTO : navegar()
+' Acepta las cookies al entrar, entre por donde entre
 PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()
-' idioma es atributo de País: cambiar de idioma es pasar al Directorio de otro País
-DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
-' El formulario es un Componente de la Vista: se rellena sin salir de ella
-VISTA_ABIERTO --> VISTA_ABIERTO : rellenarFormulario()
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()
 ' DirectorioRaiz contiene 1..* Directorio: PAISES_ABIERTO es la lista; cada
 ' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
-' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
-DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
-VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
+' Subdirectorio no tiene estado propio: se recorre sin salir de DIRECTORIOS_ABIERTO.
+' El Visitante ve el Contenido publicado del Subdirectorio
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
+' País tiene por defecto Idioma y ofrece además otros: se cambia de idioma sin salir
+' del Directorio o Subdirectorio; solo se ofrecen los idiomas con la traducción completa
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
+' El formulario es un Componente de tipo formulario: el Visitante lo rellena donde
+' se muestra, sin salir del Directorio o Subdirectorio
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario()
 
 @enduml

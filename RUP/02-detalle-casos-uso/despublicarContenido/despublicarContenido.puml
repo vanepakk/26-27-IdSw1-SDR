@@ -1,0 +1,78 @@
+@startuml despublicarContenido
+
+skinparam linetype polyline
+
+' Detalle de despublicarContenido(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : despublicarContenido() del diagrama de contexto.
+' Retira el Contenido de la web sin perder su texto, sus traducciones ni su historial.
+
+state VISTA_ABIERTO
+state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> despublicarContenido
+note on link
+<b>Administrador</b> solicita despublicar Contenido
+end note
+
+state despublicarContenido as "despublicarContenido()" {
+
+    state " " as SeleccionandoContenido
+    state " " as ConfirmandoDespublicacion
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoContenido
+    note on link
+    [la Vista tiene Contenido publicado]
+    <b>Sistema</b> presenta el Contenido publicado de la Vista, por Componente e Idioma
+    <b>Sistema</b> presenta selección de Contenido
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [la Vista no tiene Contenido publicado]
+    <b>Sistema</b> presenta mensaje: no hay Contenido publicado
+    end note
+
+    SeleccionandoContenido -[#green]-> ConfirmandoDespublicacion
+    note on link
+    <b>Administrador</b> selecciona Contenido
+    <b>Sistema</b> presenta el Contenido, los Países donde dejará de verse y las traducciones afectadas
+    <b>Sistema</b> permite solicitar confirmar/cancelar
+    end note
+
+    ConfirmandoDespublicacion -[#green]-> [*]
+    note on link
+    <b>Administrador</b> solicita confirmar
+    <b>Sistema</b> presenta el Contenido como no publicado
+    end note
+
+    SeleccionandoContenido -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+    ConfirmandoDespublicacion -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+despublicarContenido -[#green]-> VISTA_ABIERTO_SALIDA
+note on link
+Contenido despublicado
+end note
+
+despublicarContenido -[#red]-> VISTA_ABIERTO_SALIDA
+note on link
+nada que despublicar, sin cambios
+end note
+
+despublicarContenido -[#blue]-> VISTA_ABIERTO_SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

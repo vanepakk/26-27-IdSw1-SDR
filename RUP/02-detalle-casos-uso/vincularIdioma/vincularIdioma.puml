@@ -1,0 +1,68 @@
+@startuml vincularIdioma
+
+skinparam linetype polyline
+
+' Detalle de vincularIdioma(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularIdioma() del diagrama de contexto.
+' País * -- * Idioma : ofrece además.
+
+state DIRECTORIOS_ABIERTO
+state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> vincularIdioma
+note on link
+<b>Administrador</b> solicita vincular Idioma
+end note
+
+state vincularIdioma as "vincularIdioma()" {
+
+    state " " as SeleccionandoIdioma
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoIdioma
+    note on link
+    [quedan Idiomas por vincular al País]
+    <b>Sistema</b> presenta el Idioma por defecto del País
+    <b>Sistema</b> presenta los Idiomas que ya ofrece
+    <b>Sistema</b> presenta los Idiomas que se pueden vincular
+    <b>Sistema</b> permite solicitar vincular
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [no quedan Idiomas por vincular]
+    <b>Sistema</b> presenta mensaje: no quedan Idiomas por vincular
+    end note
+
+    SeleccionandoIdioma -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Idioma
+    <b>Administrador</b> solicita vincular
+    <b>Sistema</b> presenta los Idiomas del País actualizados
+    end note
+
+    SeleccionandoIdioma -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+vincularIdioma -[#green]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+Idioma vinculado al País
+end note
+
+vincularIdioma -[#red]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+nada que vincular, sin cambios
+end note
+
+vincularIdioma -[#blue]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

@@ -1,0 +1,67 @@
+@startuml desvincularComponente
+
+skinparam linetype polyline
+
+' Detalle de desvincularComponente(): amplía la autotransición
+' VISTA_ABIERTO --> VISTA_ABIERTO : desvincularComponente() del diagrama de contexto.
+' Lo contrario de vincularComponente(): el Componente sale de esta Vista y sigue en las demás.
+
+state VISTA_ABIERTO
+state SALIDA as "VISTA_ABIERTO"
+
+VISTA_ABIERTO -[#green]-> desvincularComponente
+note on link
+<b>Administrador</b> solicita desvincular Componente
+end note
+
+state desvincularComponente as "desvincularComponente()" {
+
+    state " " as SeleccionandoComponente
+    state c0 <<choice>>
+
+    [*] -[#green]-> c0
+
+    c0 -[#green]-> SeleccionandoComponente
+    note on link
+    [la Vista tiene Componentes que también están en otras Vistas]
+    <b>Sistema</b> presenta los Componentes de esta Vista que también están en otras: tipo, denominación y Vistas que los usan
+    <b>Sistema</b> presenta los Países que usan la Vista abierta
+    <b>Sistema</b> permite solicitar desvincular
+    end note
+
+    c0 -[#red]-> [*]
+    note on link
+    [ningún Componente de la Vista está en otra Vista]
+    <b>Sistema</b> presenta mensaje: ningún Componente está compartido; para quitarlo del todo, eliminarComponente()
+    end note
+
+    SeleccionandoComponente -[#green]-> [*]
+    note on link
+    <b>Administrador</b> selecciona Componente
+    <b>Administrador</b> solicita desvincular
+    <b>Sistema</b> presenta la Vista sin el Componente
+    end note
+
+    SeleccionandoComponente -[#blue]-> [*]
+    note on link
+    <b>Administrador</b> solicita cancelar
+    end note
+
+}
+
+desvincularComponente -[#green]-> SALIDA
+note on link
+Componente desvinculado
+end note
+
+desvincularComponente -[#red]-> SALIDA
+note on link
+nada que desvincular, sin cambios
+end note
+
+desvincularComponente -[#blue]-> SALIDA
+note on link
+cancelado, sin cambios
+end note
+
+@enduml

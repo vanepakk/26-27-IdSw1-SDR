@@ -1,0 +1,62 @@
+@startuml crearSubdirectorio
+
+skinparam linetype polyline
+
+' Detalle de crearSubdirectorio(): amplía la autotransición
+' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : crearSubdirectorio() del diagrama de contexto.
+' Subdirectorio no tiene estado propio (composición de Directorio): se entra y se
+' sale por el Directorio abierto.
+
+state DIRECTORIOS_ABIERTO
+state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
+
+DIRECTORIOS_ABIERTO -[#green]-> crearSubdirectorio
+note on link
+<b>Administrador</b> solicita crear Subdirectorio
+end note
+
+state crearSubdirectorio as "crearSubdirectorio()" {
+
+    state " " as SolicitandoDatos
+    state c <<choice>>
+
+    [*] -[#green]-> SolicitandoDatos
+    note on link
+    <b>Sistema</b> presenta el Directorio y sus Subdirectorios actuales
+    <b>Sistema</b> presenta solicitud de nombre y ruta del Subdirectorio
+    <b>Sistema</b> permite solicitar crear
+    end note
+
+    SolicitandoDatos -[#green]-> c
+    note on link
+    <b>Administrador</b> introduce nombre y ruta
+    <b>Administrador</b> solicita crear
+    end note
+
+    c -[#green]-> [*]
+    note on link
+    [datos completos y nombre y ruta
+    no usados en el Directorio]
+    <b>Sistema</b> presenta el Directorio con el Subdirectorio nuevo,
+    sin Vistas vinculadas
+    end note
+
+    c -[#red]-> [*]
+    note on link
+    [dato que falta, o nombre o ruta ya usados en el Directorio]
+    <b>Sistema</b> presenta mensaje de rechazo: dato que falta,
+    o nombre o ruta ya usados
+    end note
+}
+
+crearSubdirectorio -[#green]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+Subdirectorio creado
+end note
+
+crearSubdirectorio -[#red]-> DIRECTORIOS_ABIERTO_SALIDA
+note on link
+dato que falta o repetido, no se crea
+end note
+
+@enduml

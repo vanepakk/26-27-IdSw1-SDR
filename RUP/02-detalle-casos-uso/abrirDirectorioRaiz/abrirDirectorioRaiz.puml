@@ -1,0 +1,41 @@
+@startuml abrirDirectorioRaiz
+
+skinparam linetype polyline
+
+' Detalle de abrirDirectorioRaiz(): amplía las transiciones hacia PAISES_ABIERTO.
+
+state PAIS_ABIERTO
+state DIRECTORIOS_ABIERTO
+state VISTA_ABIERTO
+state SALIDA as "PAISES_ABIERTO"
+
+PAIS_ABIERTO -[#green]-> abrirDirectorioRaiz
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
+end note
+
+DIRECTORIOS_ABIERTO -[#green]-> abrirDirectorioRaiz
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
+end note
+
+VISTA_ABIERTO -[#green]-> abrirDirectorioRaiz
+note on link
+<b>Visitante / Editor / Administrador</b> solicita abrir Directorio raíz
+end note
+
+state abrirDirectorioRaiz as "abrirDirectorioRaiz()" {
+
+
+    [*] -[#green]-> [*]
+    note on link
+    <b>Sistema</b> presenta los Directorios de los Países; al Editor y al Administrador, también las Vistas del Directorio raíz
+    end note
+}
+
+abrirDirectorioRaiz -[#green]-> SALIDA
+note on link
+Directorio raíz abierto
+end note
+
+@enduml
