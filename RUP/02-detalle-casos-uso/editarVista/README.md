@@ -52,5 +52,5 @@
 ## Referencias
 
 * [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) — `VISTA_ABIERTO --> VISTA_ABIERTO : editarVista()`
-* [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) — `editarVista` — Administrador y sus cuatro `<<extend>>` de `Componente`
+* [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) — `editarVista` — Administrador y sus cinco `<<extend>>` de `Componente`
 * [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) — atributos de `Vista`: nombre, título; `Vista "*" --> "*" Componente : se compone de`

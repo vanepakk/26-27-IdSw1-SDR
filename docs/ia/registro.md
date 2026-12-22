@@ -34,3 +34,13 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Preguntas:** ninguna.
 - **Resultado:** `Visitante` inicia sesión, los paquetes son Web, Acceso y Panel del gestor, y las fichas coinciden con ellos. La herencia usa `<|-right-`, no `<|-d-` como traía el plan, porque así Administrador queda debajo de Editor.
 - **Revisión:** pendiente
+
+## `fix(detalle): editarVista tiene cinco extend`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** corregir en la ficha de `editarVista` «cuatro `<<extend>>`» por «cinco».
+- **Preguntas:**
+  - IA: ¿das por buena la Fase 2, corrijo el error y sigo con la Fase 3? → Sí.
+- **Resultado:** una palabra corregida, que ahora coincide con el diagrama de casos de uso.
+- **Revisión:** pendiente
