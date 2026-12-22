@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de cambiarIdioma(): amplía la autotransición
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma().
-' El Visitante sigue en el mismo País y en el mismo Directorio o Subdirectorio.
-
 state DIRECTORIOS_ABIERTO
 state SALIDA as "DIRECTORIOS_ABIERTO"
 

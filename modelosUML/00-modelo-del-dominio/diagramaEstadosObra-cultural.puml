@@ -1,8 +1,6 @@
 @startuml obra-cultural-estados
 title Obra cultural - Diagrama de estados
 hide empty description
-skinparam shadowing false
-skinparam monochrome true
 
 state "Promocionada" as Promocionada
 state "Presentada" as Presentada

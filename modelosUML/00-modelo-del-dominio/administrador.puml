@@ -3,11 +3,6 @@
 left to right direction
 skinparam linetype polyline
 
-' Diagrama de contexto del Administrador: recortado del DiagramaDeContexto000.
-' Administrador --|> Editor: tiene todo lo del Editor, más crear y eliminar la
-' estructura, editar la vista (componentes), publicar, despublicar y eliminar
-' Contenido, crear y vincular idiomas y restaurar versiones.
-
 state SESION_CERRADA
 state PAIS_ABIERTO
 state PAISES_ABIERTO
@@ -17,64 +12,41 @@ state VERSIONES_ABIERTO
 
 [*] --> SESION_CERRADA
 SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
-' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
-' PAIS_ABIERTO es la entrada del gestor tras iniciar sesión (como SISTEMA_DISPONIBLE
-' en pyCelda); la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
 PAIS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()
-' Editor -- Contenido : cambia -- sin salir de la vista
 VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
-' Componente contiene Contenido: se añade Contenido a un Componente que ya existe
 VISTA_ABIERTO --> VISTA_ABIERTO : añadirContenido()
-' Historial del Contenido (Contenido 1 -- 1..* Versión), en un Idioma: el Editor consulta
 VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
 VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
-' El Administrador restaura una versión anterior desde el historial
 VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()
-' DirectorioRaiz contiene 1..* Directorio: PAISES_ABIERTO es la lista; cada
-' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
-' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
-' Vistas del Directorio raíz (Directorio raíz -- Vista : tiene como base)
 PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
-' Patrón lista/detalle de pyCelda: crearX() abre lo recién creado;
-' eliminarX() desde el padre, sin abrirlo (como eliminarFacultad()).
-' Subdirectorio no tiene estado propio: es composición de Directorio y se crea y elimina
-' desde DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()
 PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio()
-' Administrador crea Idioma; Vistas del Directorio raíz
 PAISES_ABIERTO --> PAISES_ABIERTO : crearIdioma()
 PAISES_ABIERTO --> VISTA_ABIERTO : crearVista()
 PAISES_ABIERTO --> PAISES_ABIERTO : eliminarVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : crearSubdirectorio()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio()
-' Navegar por los Subdirectorios del Directorio, sin salir de DIRECTORIOS_ABIERTO
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
-' vincularVista(): Subdirectorio * -- * Vista : muestra -- enlaza una Vista ya existente
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista()
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista()
-' País ofrece además Idioma
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularIdioma()
-' editarVista() ya no abre un estado: es una transición de la Vista, y sus <<extend>>
-' (componentes y publicación) también son autotransiciones de VISTA_ABIERTO
 VISTA_ABIERTO --> VISTA_ABIERTO : editarVista()
 VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()
 VISTA_ABIERTO --> VISTA_ABIERTO : editarComponente()
 VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente()
-' Se publica el Contenido, en un Idioma; la Vista es una plantilla y no se publica
 VISTA_ABIERTO --> VISTA_ABIERTO : publicarContenido()
 VISTA_ABIERTO --> VISTA_ABIERTO : despublicarContenido()
 VISTA_ABIERTO --> VISTA_ABIERTO : eliminarContenido()
-' Vista se compone de Componente: un Componente ya existente se comparte, no se duplica
 VISTA_ABIERTO --> VISTA_ABIERTO : vincularComponente()
 VISTA_ABIERTO --> VISTA_ABIERTO : desvincularComponente()
 

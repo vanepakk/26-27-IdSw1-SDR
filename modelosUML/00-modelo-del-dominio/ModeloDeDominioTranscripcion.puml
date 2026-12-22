@@ -1,16 +1,5 @@
 @startuml
 title Modelo del dominio - FUNIBER
-left to right direction
-skinparam monochrome true
-skinparam shadowing false
-skinparam linetype ortho
-skinparam defaultFontName Arial
-skinparam defaultFontSize 13
-skinparam classAttributeIconSize 0
-skinparam roundcorner 5
-skinparam nodesep 65
-skinparam ranksep 75
-skinparam packageStyle rectangle
 hide circle
 hide empty members
 class "Universidad" as U
@@ -63,59 +52,50 @@ enum "Estado" as ES {
     no publicado
 }
 }
-U -right-> C : vincula
-C -right-> F : establece
-F -down-> INV : financia
-INV -down-> I : produce
-I -down-> AC : genera
-F -down-> A : organiza
-F -down-> O : presenta
-O -down-> E : organiza
-E -down-> N : genera
-F -down-> PA : ofrece
-F -down-> AN : emite
+U --> C : vincula
+C --> F : establece
+F --> INV : financia
+INV --> I : produce
+I --> AC : genera
+F --> A : organiza
+F --> O : presenta
+O --> E : organiza
+E --> N : genera
+F --> PA : ofrece
+F --> AN : emite
 AC --> N : sustenta
 AC --> P : puede derivar
 A --> P : se asocia a
 N --> P : puede derivar
 AN --> P : puede derivar
-PA -down-> B : ofrece
-PA -down-> T : recibe
+PA --> B : ofrece
+PA --> T : recibe
 A --> US : es vista por
 O --> US : es vista por
 PA --> US : es visto por
 US --> P : ve
 US --> FO : rellena
-T -right-> PS : varía según
-M -right-> PS : se rige según
-R "1" -down-> "1..*" D : contiene
-D "1" -down-> "*" S : contiene
-PS "1" -right- "1" D : corresponde a
+T --> PS : varía según
+M --> PS : se rige según
+R "1" --> "1..*" D : contiene
+D "1" --> "*" S : contiene
+PS "1" -- "1" D : corresponde a
 D --> "1" V : tiene como principal
-S "*" -down-> "*" V : muestra
-V "*" -down-> "*" CO : se compone de
-CO -down-> CT : contiene
+S "*" --> "*" V : muestra
+V "*" --> "*" CO : se compone de
+CO --> CT : contiene
 V "1" --> "1..*" VE : tiene
 CO "1" --> "1..*" VE : tiene
-CT "1" -down-> "1..*" VE : tiene
+CT "1" --> "1..*" VE : tiene
 AD "1" --> "*" D : crea
 AD --> "*" S : crea
 AD --> CO : edita
 AD --> VE : publica
 AD --> VE : restaura
 ED --> CT : cambia
-AD --|> ED
+ED <|-- AD
 CO ..> TC
 VE ..> ES
-BF -[norank]right-> BW : es gestionado por
-CT -[norank]left- BF : recibe
-U -[hidden]right- C
-C -[hidden]right- BF
-T -[hidden]right- PS
-PS -[hidden]right- D
-INV -[hidden]right- A
-A -[hidden]right- O
-O -[hidden]right- AN
-AN -[hidden]right- PA
-R -[hidden]right- AD
+BF --> BW : es gestionado por
+CT -- BF : recibe
 @enduml

@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de desvincularComponente(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : desvincularComponente() del diagrama de contexto.
-' Lo contrario de vincularComponente(): el Componente sale de esta Vista y sigue en las demás.
-
 state VISTA_ABIERTO
 state SALIDA as "VISTA_ABIERTO"
 

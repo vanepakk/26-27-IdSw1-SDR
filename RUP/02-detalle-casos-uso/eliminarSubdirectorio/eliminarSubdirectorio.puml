@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de eliminarSubdirectorio(): amplía la autotransición
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarSubdirectorio() del diagrama de contexto.
-' Subdirectorio * -- * Vista : muestra: las Vistas no se eliminan con él.
-
 state DIRECTORIOS_ABIERTO
 state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
 

@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de editarContenido(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido() del diagrama de contexto.
-' Cambia el Contenido que ya hay, o rellena el hueco de un Componente vacío que dejó el Administrador.
-' Editor --> Contenido : cambia. Guardar deja una Versión nueva no publicada.
-
 state VISTA_ABIERTO
 state SALIDA as "VISTA_ABIERTO"
 

@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de abrirPanelGestor(): amplía PAISES_ABIERTO --> PAIS_ABIERTO del
-' diagrama de contexto. Primitiva de navegación: vuelve al panel del gestor.
-' Extiende iniciarSesion() con la condición "credenciales válidas".
-' Actor: Editor (lo hereda el Administrador).
-
 state PAISES_ABIERTO
 state PAIS_ABIERTO_SALIDA as "PAIS_ABIERTO"
 

@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de eliminarDirectorio(): amplía la autotransición
-' PAISES_ABIERTO --> PAISES_ABIERTO : eliminarDirectorio() del diagrama de contexto.
-' Se elimina desde la lista, sin abrir el Directorio. Bloqueo por
-' Directorio 1 -- * Subdirectorio y Directorio raíz 1 -- 1..* Directorio.
-
 state PAISES_ABIERTO
 state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
 

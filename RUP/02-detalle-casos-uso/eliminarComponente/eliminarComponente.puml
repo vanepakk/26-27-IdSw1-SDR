@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de eliminarComponente(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : eliminarComponente().
-' Borra el Componente, con su Contenido, de todas las Vistas que lo usan.
-' Para quitarlo solo de esta Vista está desvincularComponente().
-
 state VISTA_ABIERTO
 state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
 

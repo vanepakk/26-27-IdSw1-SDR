@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de crearDirectorio(): amplía la transición
-' PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio() del diagrama de contexto.
-' Directorio 1 -- 1 País: crear el Directorio de un País da de alta ese País
-' con su Idioma por defecto, elegido entre los creados con crearIdioma().
-
 state PAISES_ABIERTO
 state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
 state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"

@@ -1,20 +1,11 @@
 @startuml navegar
 
 skinparam linetype polyline
-skinparam noteBackgroundColor #FEFECE
-skinparam noteBorderColor #999999
-
-' Detalle de navegar(): amplía las transiciones de entrada del Visitante
-' [*] --> PAISES_ABIERTO : navegar() y [*] --> DIRECTORIOS_ABIERTO : navegar().
-' Parte de la versión de Vanessa, sin el estado previo WEB_NO_ABIERTO: el
-' Visitante no inicia sesión, entra a la web desde fuera (pseudoestado inicial).
-' El Visitante no ve la Vista (es la plantilla del gestor): ve el Contenido
-' publicado. Nunca llega a VISTA_ABIERTO.
 
 state "PAISES_ABIERTO" as finPaises
 state "DIRECTORIOS_ABIERTO" as finDirectorios
 
-[*] -[#green]down-> navegar
+[*] -[#green]-> navegar
 note on link
 <b>Visitante</b> solicita acceder a la web pública de FUNIBER
 (por la página de inicio o por la URL de un Directorio o Subdirectorio)
@@ -24,9 +15,9 @@ state navegar as "navegar()" {
 
     state c <<choice>>
 
-    [*] -[#green]down-> c
+    [*] -[#green]-> c
 
-    c -[#green]down-> [*]
+    c -[#green]-> [*]
     note on link
     [página de inicio]
     <b>Sistema</b> presenta la web pública de FUNIBER
@@ -35,7 +26,7 @@ state navegar as "navegar()" {
     <b>Sistema</b> permite solicitar abrirDirectorio(), gestionarPreferenciasCookies()
     end note
 
-    c -[#green]down-> [*]
+    c -[#green]-> [*]
     note on link
     [URL de un Directorio o Subdirectorio con Contenido publicado]
     <b>Sistema</b> presenta el Directorio o Subdirectorio de la URL
@@ -45,7 +36,7 @@ state navegar as "navegar()" {
     cambiarIdioma(), rellenarFormulario(), gestionarPreferenciasCookies()
     end note
 
-    c -[#red]down-> [*]
+    c -[#red]-> [*]
     note on link
     [URL que no existe o sin Contenido publicado]
     <b>Sistema</b> presenta mensaje: página no encontrada
@@ -53,17 +44,17 @@ state navegar as "navegar()" {
     end note
 }
 
-navegar -[#green]down-> finPaises
+navegar -[#green]-> finPaises
 note on link
 [página de inicio]
 end note
 
-navegar -[#green]down-> finDirectorios
+navegar -[#green]-> finDirectorios
 note on link
 [URL de un Directorio o Subdirectorio]
 end note
 
-navegar -[#red]down-> finPaises
+navegar -[#red]-> finPaises
 note on link
 página no encontrada
 end note

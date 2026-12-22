@@ -2,8 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de abrirDirectorioRaiz(): amplía las transiciones hacia PAISES_ABIERTO.
-
 state PAIS_ABIERTO
 state DIRECTORIOS_ABIERTO
 state VISTA_ABIERTO

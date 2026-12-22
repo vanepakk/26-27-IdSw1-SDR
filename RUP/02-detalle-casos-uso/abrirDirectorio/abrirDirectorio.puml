@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de abrirDirectorio(): amplía la transición
-' PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio().
-' Directorio 1 -- 1 País: abrir el Directorio es entrar en un País.
-
 state PAISES_ABIERTO
 state SALIDA as "DIRECTORIOS_ABIERTO"
 state VUELTA as "PAISES_ABIERTO"

@@ -1,8 +1,6 @@
 @startuml version-estados
 title Versión (Gestor Web) - Diagrama de estados
 hide empty description
-skinparam shadowing false
-skinparam monochrome true
 
 state "No publicado" as NoPublicado
 state "Publicado" as Publicado

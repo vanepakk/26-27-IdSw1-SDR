@@ -1,19 +1,6 @@
 @startuml actoresCasosUsoGestorWebPanel
 
 left to right direction
-skinparam packageStyle rectangle
-skinparam usecase {
-  BackgroundColor #FFFFFF
-  BorderColor #555555
-}
-skinparam rectangle {
-  BorderColor #888888
-  FontStyle bold
-}
-
-' VARIANTE: en vez de 17 flechas <<extend>> hacia abrirPanelGestor(), el panel
-' se dibuja como un recuadro. Todo lo que está dentro se hace DESDE el panel
-' (tras iniciar sesión y abrirPanelGestor()); lo de fuera es la web pública.
 
 actor Visitante
 actor UsuarioNoLogueado
@@ -29,8 +16,6 @@ rectangle "Web pública" {
   usecase abrirDirectorio as "abrirDirectorio()"
   usecase abrirSubdirectorio as "abrirSubdirectorio()"
 }
-' El Visitante no ve la Vista: es la plantilla del gestor. Ve el Contenido
-' publicado del Directorio o Subdirectorio que abre
 
 usecase iniciarSesion as "iniciarSesion()"
 
@@ -74,7 +59,6 @@ rectangle "Panel del gestor" {
   }
 }
 
-' --- Visitante ---
 Visitante -- navegar
 Visitante -- gestionarPreferenciasCookies
 Visitante -- cambiarIdioma
@@ -83,11 +67,9 @@ Visitante -- abrirDirectorioRaiz
 Visitante -- abrirDirectorio
 Visitante -- abrirSubdirectorio
 
-' --- Acceso al panel ---
 UsuarioNoLogueado -- iniciarSesion
 iniciarSesion <.. abrirPanelGestor : <<extend>>\n(credenciales válidas)
 
-' --- Editor ---
 abrirDirectorioRaiz -- Editor
 abrirDirectorio -- Editor
 abrirSubdirectorio -- Editor
@@ -99,7 +81,6 @@ Editor -- abrirPanelGestor
 Editor -- cerrarSesion
 abrirVersiones <.. restaurarVersion : <<extend>>\n(rol = Administrador)
 
-' --- Administrador (hereda todo lo del Editor) ---
 Editor <|-- Administrador
 Administrador -- publicarContenido
 Administrador -- despublicarContenido

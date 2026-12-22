@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de vincularVista(): amplía la autotransición
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : vincularVista().
-' Subdirectorio * -- * Vista : muestra; Directorio -- 0..1 Vista : tiene como principal.
-
 state DIRECTORIOS_ABIERTO
 state SALIDA as "DIRECTORIOS_ABIERTO"
 

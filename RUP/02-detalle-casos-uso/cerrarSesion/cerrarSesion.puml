@@ -2,9 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de cerrarSesion(): amplía la transición
-' PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion().
-
 state PAIS_ABIERTO
 state SALIDA as "SESION_CERRADA"
 state VUELTA as "PAIS_ABIERTO"

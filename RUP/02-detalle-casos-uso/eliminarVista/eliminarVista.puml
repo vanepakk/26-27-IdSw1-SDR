@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de eliminarVista(): amplía las autotransiciones
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : eliminarVista() (Vista propia del País) y
-' PAISES_ABIERTO --> PAISES_ABIERTO : eliminarVista() (Vista del Directorio raíz).
-' Se elimina desde la lista, sin abrir la Vista (como eliminarFacultad() en pyCelda).
-
 state DIRECTORIOS_ABIERTO
 state PAISES_ABIERTO
 state SALIDA as "DIRECTORIOS_ABIERTO o PAISES_ABIERTO"

@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de iniciarSesion(): amplía SESION_CERRADA --> PAIS_ABIERTO y la
-' autotransición de fallo SESION_CERRADA --> SESION_CERRADA del diagrama de contexto.
-' Actor UsuarioNoLogueado: el rol (Editor o Administrador) solo existe tras validar.
-' Punto de extensión "credenciales válidas": lo extiende abrirPanelGestor().
-
 state SESION_CERRADA
 state PAIS_ABIERTO_SALIDA as "PAIS_ABIERTO"
 state SESION_CERRADA_SALIDA as "SESION_CERRADA"

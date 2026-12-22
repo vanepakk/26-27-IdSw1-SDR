@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de desvincularVista(): amplía la autotransición
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista() del diagrama de contexto.
-' Lo contrario de vincularVista(): la Vista deja de mostrarse ahí, pero no se elimina.
-
 state DIRECTORIOS_ABIERTO
 state SALIDA as "DIRECTORIOS_ABIERTO"
 

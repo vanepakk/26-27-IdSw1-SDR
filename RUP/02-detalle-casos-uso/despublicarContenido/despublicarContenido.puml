@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de despublicarContenido(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : despublicarContenido() del diagrama de contexto.
-' Retira el Contenido de la web sin perder su texto, sus traducciones ni su historial.
-
 state VISTA_ABIERTO
 state VISTA_ABIERTO_SALIDA as "VISTA_ABIERTO"
 

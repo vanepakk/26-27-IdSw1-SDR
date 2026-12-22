@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de crearIdioma(): amplía la autotransición
-' PAISES_ABIERTO --> PAISES_ABIERTO : crearIdioma() del diagrama de contexto.
-' Administrador crea Idioma (minuta 2, §5).
-
 state PAISES_ABIERTO
 state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
 

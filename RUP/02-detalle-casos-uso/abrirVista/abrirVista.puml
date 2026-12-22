@@ -2,10 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de abrirVista(): amplía las transiciones hacia VISTA_ABIERTO.
-' Solo Editor y Administrador: el Visitante no ve la Vista (es la plantilla del
-' gestor); ve el Contenido publicado desde DIRECTORIOS_ABIERTO.
-
 state DIRECTORIOS_ABIERTO
 state PAISES_ABIERTO
 state VERSIONES_ABIERTO

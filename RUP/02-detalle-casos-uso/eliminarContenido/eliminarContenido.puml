@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de eliminarContenido(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : eliminarContenido() del diagrama de contexto.
-' Es lo contrario de añadirContenido(): quita uno de los Contenidos de un Componente.
-' Solo el Administrador elimina Contenido.
-
 state VISTA_ABIERTO
 state SALIDA as "VISTA_ABIERTO"
 

@@ -3,10 +3,6 @@
 left to right direction
 skinparam linetype polyline
 
-' Diagrama de contexto del Editor: recortado del DiagramaDeContexto000.
-' Navega la estructura, cambia el Contenido (Editor -- Contenido : cambia) y
-' consulta las versiones; no crea ni elimina estructura, no edita vistas ni publica.
-
 state SESION_CERRADA
 state PAIS_ABIERTO
 state PAISES_ABIERTO
@@ -16,31 +12,19 @@ state VERSIONES_ABIERTO
 
 [*] --> SESION_CERRADA
 SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
-' credenciales invalidas: no hay transicion de estado, self-loop explicito (como pyCelda)
 SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 PAIS_ABIERTO --> SESION_CERRADA : cerrarSesion()
-' PAIS_ABIERTO es la entrada del gestor tras iniciar sesión (como SISTEMA_DISPONIBLE
-' en pyCelda); la vuelta usa abrirPanelGestor(), como abrirPanelAdministracion()
 PAIS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()
-' Editor -- Contenido : cambia -- sin salir de la vista
 VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()
-' Componente contiene Contenido: el Editor añade Contenido a un Componente que ya existe
-' (por ejemplo, un grado más al Componente de grados)
 VISTA_ABIERTO --> VISTA_ABIERTO : añadirContenido()
-' Historial del Contenido (Contenido 1 -- 1..* Versión), en un Idioma: el Editor consulta
 VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()
 VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()
-' DirectorioRaiz contiene 1..* Directorio: PAISES_ABIERTO es la lista; cada
-' Directorio corresponde a un País (Directorio 1 -- 1 País): DIRECTORIOS_ABIERTO
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
 DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
-' Subdirectorio no tiene estado propio: se recorre sin salir de DIRECTORIOS_ABIERTO
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
-' Vista: cuelga del Directorio (Directorio -- Vista : tiene como principal)
 DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
-' Vistas del Directorio raíz (Directorio raíz -- Vista : tiene como base)
 PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()
 VISTA_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
 

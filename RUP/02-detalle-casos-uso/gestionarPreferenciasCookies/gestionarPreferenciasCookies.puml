@@ -2,11 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de gestionarPreferenciasCookies(): amplía las autotransiciones
-' PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies() y
-' DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies().
-' El Visitante puede entrar por cualquiera de los dos estados (navegar()).
-
 state PAISES_ABIERTO
 state DIRECTORIOS_ABIERTO
 state SALIDA as "PAISES_ABIERTO o DIRECTORIOS_ABIERTO"

@@ -2,12 +2,6 @@
 
 skinparam linetype polyline
 
-' Detalle de añadirContenido(): amplía la autotransición
-' VISTA_ABIERTO --> VISTA_ABIERTO : añadirContenido() del diagrama de contexto.
-' Se añade Contenido a un Componente que YA tiene Contenido (otro grado, más información...).
-' No se parte de cero: el Componente vacío que deja el Administrador se rellena con editarContenido().
-' Es lo contrario de eliminarContenido().
-
 state VISTA_ABIERTO
 state SALIDA as "VISTA_ABIERTO"
 
