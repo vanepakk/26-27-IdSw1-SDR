@@ -39,7 +39,7 @@
 
 **Escenario principal**
 
-1. El Administrador selecciona un Subdirectorio y solicita eliminarlo.
+1. El Administrador solicita eliminar un Subdirectorio.
 2. El Sistema presenta nombre y ruta del Subdirectorio, las Vistas que muestra y advertencia de eliminación (las Vistas no se eliminan), y permite solicitar confirmar o cancelar eliminación.
 3. El Administrador solicita confirmar eliminación.
 4. El Sistema presenta el Directorio actualizado, sin el Subdirectorio.

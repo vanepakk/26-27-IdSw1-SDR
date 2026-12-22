@@ -12,17 +12,17 @@ end note
 
 state despublicarContenido as "despublicarContenido()" {
 
-    state " " as SeleccionandoContenido
+    state " " as SolicitandoContenido
     state " " as ConfirmandoDespublicacion
     state c0 <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoContenido
+    c0 -[#green]-> SolicitandoContenido
     note on link
     [la Vista tiene Contenido publicado]
     <b>Sistema</b> presenta el Contenido publicado de la Vista, por Componente e Idioma
-    <b>Sistema</b> presenta selección de Contenido
+    <b>Sistema</b> permite introducir Contenido
     end note
 
     c0 -[#red]-> [*]
@@ -31,9 +31,9 @@ state despublicarContenido as "despublicarContenido()" {
     <b>Sistema</b> presenta mensaje: no hay Contenido publicado
     end note
 
-    SeleccionandoContenido -[#green]-> ConfirmandoDespublicacion
+    SolicitandoContenido -[#green]-> ConfirmandoDespublicacion
     note on link
-    <b>Administrador</b> selecciona Contenido
+    <b>Administrador</b> introduce Contenido
     <b>Sistema</b> presenta el Contenido, los Países donde dejará de verse y las traducciones afectadas
     <b>Sistema</b> permite solicitar confirmar/cancelar
     end note
@@ -44,7 +44,7 @@ state despublicarContenido as "despublicarContenido()" {
     <b>Sistema</b> presenta el Contenido como no publicado
     end note
 
-    SeleccionandoContenido -[#blue]-> [*]
+    SolicitandoContenido -[#blue]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     end note

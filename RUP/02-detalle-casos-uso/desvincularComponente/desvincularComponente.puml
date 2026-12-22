@@ -12,12 +12,12 @@ end note
 
 state desvincularComponente as "desvincularComponente()" {
 
-    state " " as SeleccionandoComponente
+    state " " as SolicitandoComponente
     state c0 <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoComponente
+    c0 -[#green]-> SolicitandoComponente
     note on link
     [la Vista tiene Componentes que también están en otras Vistas]
     <b>Sistema</b> presenta los Componentes de esta Vista que también están en otras: tipo, denominación y Vistas que los usan
@@ -31,14 +31,13 @@ state desvincularComponente as "desvincularComponente()" {
     <b>Sistema</b> presenta mensaje: ningún Componente está compartido; para quitarlo del todo, eliminarComponente()
     end note
 
-    SeleccionandoComponente -[#green]-> [*]
+    SolicitandoComponente -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Componente
-    <b>Administrador</b> solicita desvincular
+    <b>Administrador</b> solicita desvincular un Componente
     <b>Sistema</b> presenta la Vista sin el Componente
     end note
 
-    SeleccionandoComponente -[#blue]-> [*]
+    SolicitandoComponente -[#blue]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     end note

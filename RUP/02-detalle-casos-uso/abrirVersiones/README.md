@@ -40,7 +40,7 @@
 
 **Escenario principal**
 
-1. El Editor selecciona un Contenido y un Idioma, y solicita abrir Versiones.
+1. El Editor solicita abrir Versiones de un Contenido en un Idioma.
 2. El Sistema presenta el listado de Versiones de ese Contenido en ese Idioma, con número, fecha, estado y descripción de los cambios; al Administrador le permite solicitar restaurar Versión.
 
 **Extensiones**

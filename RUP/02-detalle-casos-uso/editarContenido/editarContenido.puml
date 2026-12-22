@@ -12,19 +12,19 @@ end note
 
 state editarContenido as "editarContenido()" {
 
-    state " " as SeleccionandoContenido
+    state " " as SolicitandoContenido
     state " " as EditandoDatos
     state c0 <<choice>>
     state c <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoContenido
+    c0 -[#green]-> SolicitandoContenido
     note on link
     [la Vista tiene Componentes]
     <b>Sistema</b> presenta los Componentes de la Vista con su tipo y su Contenido, por Idioma
     <b>Sistema</b> presenta como hueco por rellenar los Componentes vacíos
-    <b>Sistema</b> presenta selección de Contenido o hueco, e Idioma
+    <b>Sistema</b> permite introducir Contenido o hueco, e Idioma
     end note
 
     c0 -[#red]-> [*]
@@ -33,9 +33,9 @@ state editarContenido as "editarContenido()" {
     <b>Sistema</b> presenta mensaje: la Vista no tiene Componentes
     end note
 
-    SeleccionandoContenido -[#green]-> EditandoDatos
+    SolicitandoContenido -[#green]-> EditandoDatos
     note on link
-    <b>Editor</b> selecciona Contenido o hueco, e Idioma
+    <b>Editor</b> introduce Contenido o hueco, e Idioma
     <b>Sistema</b> presenta los datos del Contenido según el tipo de Componente (texto, imagen, enlace, grado...); vacíos si es un hueco
     <b>Sistema</b> presenta las Vistas y los Países a los que llegará el cambio
     <b>Sistema</b> permite introducir cambios
@@ -60,7 +60,7 @@ state editarContenido as "editarContenido()" {
     <b>Sistema</b> presenta mensaje de rechazo: dato que falta
     end note
 
-    SeleccionandoContenido -[#blue]-> [*]
+    SolicitandoContenido -[#blue]-> [*]
     note on link
     <b>Editor</b> solicita cancelar
     end note

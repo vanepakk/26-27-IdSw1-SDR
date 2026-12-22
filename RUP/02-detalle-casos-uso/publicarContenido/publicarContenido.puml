@@ -12,19 +12,18 @@ end note
 
 state publicarContenido as "publicarContenido()" {
 
-    state " " as SeleccionandoContenido
+    state " " as SolicitandoContenido
 
-    [*] -[#green]-> SeleccionandoContenido
+    [*] -[#green]-> SolicitandoContenido
     note on link
     <b>Sistema</b> presenta datos actuales de la Vista
     <b>Sistema</b> muestra listado de Componentes de la Vista con Contenido sin publicar, con idioma y versión
     <b>Sistema</b> permite solicitar publicar
     end note
 
-    SeleccionandoContenido -[#green]-> [*]
+    SolicitandoContenido -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Contenido
-    <b>Administrador</b> solicita publicar
+    <b>Administrador</b> solicita publicar un Contenido
     end note
 }
 

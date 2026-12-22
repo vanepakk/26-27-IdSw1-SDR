@@ -40,7 +40,7 @@
 
 1. El actor solicita abrir Directorio.
 2. El Sistema presenta los Directorios de los Países.
-3. El actor selecciona un Directorio.
+3. El actor introduce un Directorio.
 4. El Sistema presenta el Directorio con sus Subdirectorios: al Visitante, el Contenido publicado de su vista principal, en el Idioma por defecto del País; al Editor y al Administrador, sus Vistas.
 
 **Extensiones**

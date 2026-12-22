@@ -12,12 +12,12 @@ end note
 
 state desvincularVista as "desvincularVista()" {
 
-    state " " as SeleccionandoVista
+    state " " as SolicitandoVista
     state c0 <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoVista
+    c0 -[#green]-> SolicitandoVista
     note on link
     [el Directorio o sus Subdirectorios tienen Vistas vinculadas]
     <b>Sistema</b> presenta la Vista principal del Directorio y las Vistas que muestra cada Subdirectorio
@@ -31,15 +31,15 @@ state desvincularVista as "desvincularVista()" {
     <b>Sistema</b> presenta mensaje: no hay Vistas vinculadas
     end note
 
-    SeleccionandoVista -[#green]-> [*]
+    SolicitandoVista -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Subdirectorio o Vista principal
-    <b>Administrador</b> selecciona Vista
+    <b>Administrador</b> introduce Subdirectorio o Vista principal
+    <b>Administrador</b> introduce Vista
     <b>Administrador</b> solicita desvincular
     <b>Sistema</b> presenta el Directorio sin la Vista vinculada
     end note
 
-    SeleccionandoVista -[#blue]-> [*]
+    SolicitandoVista -[#blue]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     end note

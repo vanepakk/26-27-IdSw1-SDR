@@ -41,7 +41,7 @@
 
 1. El Administrador solicita vincular Vista.
 2. El Sistema presenta los Subdirectorios del Directorio y la vista principal, las Vistas del Directorio y del Directorio raíz aún no vinculadas, y los Países que ya usan cada una, y permite solicitar vincular.
-3. El Administrador selecciona un Subdirectorio o la vista principal, selecciona una Vista y solicita vincular.
+3. El Administrador introduce un Subdirectorio o la vista principal, introduce una Vista y solicita vincular.
 4. El Sistema presenta el Directorio con la Vista vinculada.
 
 **Extensiones**

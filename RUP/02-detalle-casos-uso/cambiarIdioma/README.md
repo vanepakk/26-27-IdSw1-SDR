@@ -41,7 +41,7 @@
 
 1. El Visitante solicita cambiar Idioma.
 2. El Sistema presenta el Idioma actual y los Idiomas del País con la traducción publicada de todo el Contenido de esta página.
-3. El Visitante selecciona un Idioma.
+3. El Visitante introduce un Idioma.
 4. El Sistema presenta el Contenido publicado de la página en ese Idioma.
 
 **Extensiones**

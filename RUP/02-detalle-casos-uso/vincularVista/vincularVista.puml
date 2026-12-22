@@ -20,8 +20,8 @@ state vincularVista as "vincularVista()" {
     c0 -[#green]-> SolicitandoDatos
     note on link
     [hay Vistas por vincular]
-    <b>Sistema</b> presenta selección de Subdirectorio del Directorio o de la Vista principal del Directorio
-    <b>Sistema</b> presenta selección de Vista: las del Directorio y las del Directorio raíz aún no vinculadas
+    <b>Sistema</b> permite introducir Subdirectorio del Directorio o la Vista principal del Directorio
+    <b>Sistema</b> permite introducir Vista: las del Directorio y las del Directorio raíz aún no vinculadas
     <b>Sistema</b> presenta los Países que ya usan cada Vista
     <b>Sistema</b> permite solicitar vincular
     end note
@@ -34,8 +34,8 @@ state vincularVista as "vincularVista()" {
 
     SolicitandoDatos -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Subdirectorio o Vista principal
-    <b>Administrador</b> selecciona Vista
+    <b>Administrador</b> introduce Subdirectorio o Vista principal
+    <b>Administrador</b> introduce Vista
     <b>Administrador</b> solicita vincular
     <b>Sistema</b> presenta el Directorio con la Vista vinculada
     end note

@@ -41,7 +41,7 @@
 
 1. El Administrador solicita vincular Componente.
 2. El Sistema presenta los Componentes que no están en esta Vista, con su tipo, su denominación y las Vistas que ya lo usan, y los Países que usan la Vista abierta.
-3. El Administrador selecciona uno, introduce el orden de visualización en esta Vista y solicita vincular.
+3. El Administrador introduce un Componente y su orden de visualización en esta Vista y solicita vincular.
 4. El Sistema presenta la Vista con el Componente en ese orden.
 
 **Extensiones**

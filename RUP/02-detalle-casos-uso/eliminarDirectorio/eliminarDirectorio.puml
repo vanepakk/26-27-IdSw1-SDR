@@ -7,8 +7,7 @@ state PAISES_ABIERTO_SALIDA as "PAISES_ABIERTO"
 
 PAISES_ABIERTO -[#green]-> eliminarDirectorio
 note on link
-<b>Administrador</b> selecciona Directorio
-<b>Administrador</b> solicita eliminar Directorio
+<b>Administrador</b> solicita eliminar un Directorio
 end note
 
 state eliminarDirectorio as "eliminarDirectorio()" {

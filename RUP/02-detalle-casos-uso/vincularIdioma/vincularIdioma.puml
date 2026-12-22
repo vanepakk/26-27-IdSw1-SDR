@@ -12,12 +12,12 @@ end note
 
 state vincularIdioma as "vincularIdioma()" {
 
-    state " " as SeleccionandoIdioma
+    state " " as SolicitandoIdioma
     state c0 <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoIdioma
+    c0 -[#green]-> SolicitandoIdioma
     note on link
     [quedan Idiomas por vincular al País]
     <b>Sistema</b> presenta el Idioma por defecto del País
@@ -32,14 +32,13 @@ state vincularIdioma as "vincularIdioma()" {
     <b>Sistema</b> presenta mensaje: no quedan Idiomas por vincular
     end note
 
-    SeleccionandoIdioma -[#green]-> [*]
+    SolicitandoIdioma -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Idioma
-    <b>Administrador</b> solicita vincular
+    <b>Administrador</b> solicita vincular un Idioma
     <b>Sistema</b> presenta los Idiomas del País actualizados
     end note
 
-    SeleccionandoIdioma -[#blue]-> [*]
+    SolicitandoIdioma -[#blue]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     end note

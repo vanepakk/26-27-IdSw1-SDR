@@ -40,7 +40,7 @@
 
 1. El actor solicita abrir Subdirectorio.
 2. El Sistema presenta los Subdirectorios del Directorio.
-3. El actor selecciona un Subdirectorio.
+3. El actor introduce un Subdirectorio.
 4. El Sistema presenta el Subdirectorio: al Visitante, el Contenido publicado, en su Idioma; al Editor y al Administrador, las Vistas que muestra.
 
 **Extensiones**

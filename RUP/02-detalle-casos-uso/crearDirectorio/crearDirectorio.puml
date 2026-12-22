@@ -19,15 +19,14 @@ state crearDirectorio as "crearDirectorio()" {
     [*] -[#green]-> SolicitandoDatos
     note on link
     <b>Sistema</b> presenta los Países que ya tienen Directorio
-    <b>Sistema</b> presenta selección de Idioma por defecto entre los Idiomas creados
+    <b>Sistema</b> permite introducir Idioma por defecto entre los Idiomas creados
     <b>Sistema</b> presenta solicitud de País, nombre y ruta del Directorio
     <b>Sistema</b> permite solicitar crear
     end note
 
     SolicitandoDatos -[#green]-> c
     note on link
-    <b>Administrador</b> selecciona Idioma por defecto
-    <b>Administrador</b> introduce País, nombre y ruta
+    <b>Administrador</b> introduce Idioma por defecto, País, nombre y ruta
     <b>Administrador</b> solicita crear
     end note
 

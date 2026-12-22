@@ -41,7 +41,7 @@
 
 1. El Administrador solicita eliminar Contenido.
 2. El Sistema presenta los Componentes de la Vista con su tipo y el Contenido que tienen, por Idioma, y las Vistas que comparten cada Componente.
-3. El Administrador selecciona un Contenido.
+3. El Administrador introduce un Contenido.
 4. El Sistema presenta el Contenido, su estado, sus traducciones y los Países afectados, advierte de que se pierde su historial, y permite solicitar confirmar o cancelar.
 5. El Administrador solicita confirmar.
 6. El Sistema presenta el Componente sin ese Contenido.

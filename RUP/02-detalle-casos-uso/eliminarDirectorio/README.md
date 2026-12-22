@@ -39,7 +39,7 @@
 
 **Escenario principal**
 
-1. El Administrador selecciona un Directorio y solicita eliminarlo.
+1. El Administrador solicita eliminar un Directorio.
 2. El Sistema presenta información del Directorio (País, Idioma por defecto y ruta), las Vistas propias del País y advertencia de eliminación, y permite solicitar confirmar o cancelar eliminación.
 3. El Administrador solicita confirmar eliminación.
 4. El Sistema presenta la lista de Directorios actualizada.

@@ -26,7 +26,7 @@ state crearVista as "crearVista()" {
     note on link
     <b>Sistema</b> permite introducir nombre de la Vista
     <b>Sistema</b> permite introducir título de la Vista
-    <b>Sistema</b> presenta selección de Vista de partida (opcional)
+    <b>Sistema</b> permite introducir Vista de partida (opcional)
     <b>Sistema</b> permite solicitar crear
     end note
 
@@ -34,7 +34,7 @@ state crearVista as "crearVista()" {
     note on link
     <b>Administrador</b> introduce nombre
     <b>Administrador</b> introduce título
-    <b>Administrador</b> selecciona Vista de partida
+    <b>Administrador</b> introduce Vista de partida (opcional)
     <b>Administrador</b> solicita crear
     end note
 }

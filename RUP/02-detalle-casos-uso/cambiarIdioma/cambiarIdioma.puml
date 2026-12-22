@@ -12,22 +12,22 @@ end note
 
 state cambiarIdioma as "cambiarIdioma()" {
 
-    state " " as SeleccionandoIdioma
+    state " " as SolicitandoIdioma
 
-    [*] -[#green]-> SeleccionandoIdioma
+    [*] -[#green]-> SolicitandoIdioma
     note on link
     <b>Sistema</b> presenta el Idioma actual
     <b>Sistema</b> presenta los Idiomas del País con la traducción publicada de todo el Contenido de esta página
-    <b>Sistema</b> presenta selección de Idioma
+    <b>Sistema</b> permite introducir Idioma
     end note
 
-    SeleccionandoIdioma -[#green]-> [*]
+    SolicitandoIdioma -[#green]-> [*]
     note on link
-    <b>Visitante</b> selecciona Idioma
+    <b>Visitante</b> introduce Idioma
     <b>Sistema</b> presenta el Contenido publicado de la página en ese Idioma
     end note
 
-    SeleccionandoIdioma -[#blue]-> [*]
+    SolicitandoIdioma -[#blue]-> [*]
     note on link
     <b>Visitante</b> solicita cancelar
     end note

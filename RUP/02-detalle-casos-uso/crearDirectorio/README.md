@@ -39,8 +39,8 @@
 **Escenario principal**
 
 1. El Administrador solicita crear Directorio.
-2. El Sistema presenta los Países que ya tienen Directorio y presenta selección de Idioma por defecto entre los Idiomas creados con `crearIdioma()`, y solicitud de País, nombre y ruta del Directorio.
-3. El Administrador selecciona el Idioma por defecto, introduce País, nombre y ruta y solicita crear.
+2. El Sistema presenta los Países que ya tienen Directorio y permite introducir el Idioma por defecto, entre los Idiomas creados con `crearIdioma()`, y el País, el nombre y la ruta del Directorio.
+3. El Administrador introduce Idioma por defecto, País, nombre y ruta y solicita crear.
 4. El Sistema presenta el Directorio nuevo.
 
 **Extensiones**

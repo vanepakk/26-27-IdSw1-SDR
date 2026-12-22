@@ -41,9 +41,9 @@
 
 1. El Editor solicita añadir Contenido.
 2. El Sistema presenta los Componentes de la Vista con su tipo y el Contenido que ya tienen, por Idioma, y las Vistas que comparten cada Componente.
-3. El Editor selecciona el Componente al que añade.
-4. El Sistema presenta el Contenido que ya tiene el Componente y la solicitud de los datos del Contenido nuevo según el tipo de Componente (texto, imagen, enlace, grado...), con la selección de Idioma y, si es una traducción, del Contenido original, y permite solicitar añadir.
-5. El Editor introduce los datos, selecciona el Idioma (y el original, si es una traducción) y solicita añadir.
+3. El Editor introduce el Componente al que añade.
+4. El Sistema presenta el Contenido que ya tiene el Componente y la solicitud de los datos del Contenido nuevo según el tipo de Componente (texto, imagen, enlace, grado...), permite introducir el Idioma y, si es una traducción, el Contenido original, y permite solicitar añadir.
+5. El Editor introduce los datos, el Idioma y, si es una traducción, el Contenido original, y solicita añadir.
 6. El Sistema presenta el Componente con el Contenido añadido, como no publicado.
 
 **Extensiones**

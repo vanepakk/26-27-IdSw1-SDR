@@ -13,21 +13,21 @@ end note
 
 state abrirDirectorio as "abrirDirectorio()" {
 
-    state " " as SeleccionandoDirectorio
+    state " " as SolicitandoDirectorio
 
-    [*] -[#green]-> SeleccionandoDirectorio
+    [*] -[#green]-> SolicitandoDirectorio
     note on link
     <b>Sistema</b> presenta los Directorios de los Países
-    <b>Sistema</b> presenta selección de Directorio
+    <b>Sistema</b> permite introducir Directorio
     end note
 
-    SeleccionandoDirectorio -[#green]-> [*]
+    SolicitandoDirectorio -[#green]-> [*]
     note on link
-    <b>Visitante / Editor / Administrador</b> selecciona Directorio
+    <b>Visitante / Editor / Administrador</b> introduce Directorio
     <b>Sistema</b> presenta el Directorio con sus Subdirectorios: al Visitante, el Contenido publicado de su vista principal; al Editor y al Administrador, sus Vistas
     end note
 
-    SeleccionandoDirectorio -[#blue]-> [*]
+    SolicitandoDirectorio -[#blue]-> [*]
     note on link
     <b>Visitante / Editor / Administrador</b> solicita cancelar
     end note

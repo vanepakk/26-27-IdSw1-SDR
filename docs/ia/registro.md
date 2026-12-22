@@ -54,3 +54,13 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
   - Persona: ¿qué archivos reviso para poner las revisiones en «aceptado»? → Una lista de archivos por commit.
 - **Resultado:** imágenes y fuentes en sus carpetas `contexto/`, el general como cuarta iteración y el Visitante con `iniciarSesion()` en su diagrama. No quedan enlaces rotos.
 - **Revisión:** completada
+
+## `fix(detalle): solo los verbos permitidos para actor y sistema`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** Fase 4 del plan de la tutoría: usar en el detalle solo los verbos permitidos por el temario, en los diagramas y en sus fichas.
+- **Preguntas:**
+  - IA: ¿das por buena la Fase 3 y sigo con la Fase 4? → Sí, con las revisiones completadas a mano.
+- **Resultado:** en 19 casos de uso el actor «introduce» o «solicita» y el sistema «permite introducir», en lugar de seleccionar. Quedan dos notas de diseño con «selección» y «seleccionado», pendientes de decidir.
+- **Revisión:** pendiente

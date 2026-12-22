@@ -41,7 +41,7 @@
 
 1. El Editor solicita editar Contenido.
 2. El Sistema presenta los Componentes de la Vista con su tipo y su Contenido, por Idioma, y los Componentes vacíos como hueco por rellenar.
-3. El Editor selecciona un Contenido, o un hueco, y un Idioma.
+3. El Editor introduce un Contenido, o un hueco, y un Idioma.
 4. El Sistema presenta los datos del Contenido según el tipo de Componente (texto, imagen, enlace, grado...) (vacíos si es un hueco) y las Vistas y Países a los que llegará el cambio, y permite solicitar guardar.
 5. El Editor introduce los cambios y solicita guardar.
 6. El Sistema presenta el Componente con el Contenido cambiado, en una Versión nueva no publicada.

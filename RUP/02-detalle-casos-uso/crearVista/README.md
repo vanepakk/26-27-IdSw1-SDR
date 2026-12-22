@@ -39,8 +39,8 @@
 **Escenario principal**
 
 1. El Administrador solicita crear una Vista.
-2. El Sistema permite introducir el nombre y el título de la Vista y presenta la selección de una Vista de partida, que es opcional.
-3. El Administrador introduce el nombre y el título, selecciona la Vista de partida si quiere y solicita crear.
+2. El Sistema permite introducir el nombre y el título de la Vista y una Vista de partida, que es opcional.
+3. El Administrador introduce el nombre, el título y, si quiere, la Vista de partida, y solicita crear.
 4. El Sistema presenta la Vista creada.
 
 **Extensiones**

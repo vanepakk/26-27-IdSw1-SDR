@@ -29,7 +29,7 @@
 |**Nivel**|Objetivo de usuario|
 |**Paquete**|Panel del gestor › Contenido y versiones|
 |**Precondición**|Sesión abierta como Administrador, en `VISTA_ABIERTO`|
-|**Garantía de éxito**|`VISTA_ABIERTO`: el Contenido seleccionado queda publicado|
+|**Garantía de éxito**|`VISTA_ABIERTO`: el Contenido solicitado queda publicado|
 |**Relación**|Ninguna: asociación directa `Administrador -- publicarContenido`|
 
 </div>
@@ -40,7 +40,7 @@
 
 1. El Administrador solicita publicar Contenido.
 2. El Sistema presenta los datos actuales de la Vista y el listado de Componentes de la Vista con Contenido sin publicar, con idioma y versión.
-3. El Administrador selecciona el Contenido y solicita publicar.
+3. El Administrador solicita publicar un Contenido.
 4. El Sistema presenta el Contenido publicado.
 
 **Extensiones**

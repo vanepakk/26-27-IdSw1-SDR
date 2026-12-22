@@ -41,7 +41,7 @@
 
 1. El Administrador solicita despublicar Contenido.
 2. El Sistema presenta el Contenido publicado de la Vista, por Componente e Idioma.
-3. El Administrador selecciona un Contenido.
+3. El Administrador introduce un Contenido.
 4. El Sistema presenta el Contenido, los Países donde dejará de verse y las traducciones afectadas, y permite solicitar confirmar o cancelar.
 5. El Administrador solicita confirmar.
 6. El Sistema presenta el Contenido como no publicado.

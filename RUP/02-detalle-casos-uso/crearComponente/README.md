@@ -42,7 +42,7 @@
 
 1. El Administrador solicita crear Componente.
 2. El Sistema presenta la solicitud de tipo y denominación, y los Países que usan la Vista si son varios.
-3. El Administrador selecciona el tipo, introduce la denominación y solicita crear.
+3. El Administrador introduce el tipo y la denominación y solicita crear.
 4. El Sistema presenta el Componente creado, vacío, al final de la Vista.
 
 **Extensiones**

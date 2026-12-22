@@ -23,7 +23,7 @@ state crearComponente as "crearComponente()" {
     [*] -[#green]-> SolicitandoDatos
     note on link
     <b>Sistema</b> presenta solicitud de datos mínimos del Componente
-    <b>Sistema</b> presenta selección de tipo de componente
+    <b>Sistema</b> permite introducir tipo de componente
     <b>Sistema</b> presenta los Países que usan la Vista, si son varios
     <b>Sistema</b> permite solicitar crear
     end note
@@ -31,7 +31,7 @@ state crearComponente as "crearComponente()" {
 
     SolicitandoDatos -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona tipo de componente
+    <b>Administrador</b> introduce tipo de componente
     <b>Administrador</b> introduce denominación
     <b>Administrador</b> solicita crear
     <b>Sistema</b> presenta el Componente creado, vacío, al final de la Vista

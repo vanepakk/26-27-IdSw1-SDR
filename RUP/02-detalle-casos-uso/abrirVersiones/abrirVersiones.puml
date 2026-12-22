@@ -7,8 +7,7 @@ state VERSIONES_ABIERTO
 
 VISTA_ABIERTO -[#green]-> abrirVersiones
 note on link
-<b>Editor</b> selecciona Contenido e Idioma
-<b>Editor</b> solicita abrir Versiones
+<b>Editor</b> solicita abrir Versiones de un Contenido en un Idioma
 end note
 
 state abrirVersiones as "abrirVersiones()" {

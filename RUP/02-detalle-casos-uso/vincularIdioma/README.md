@@ -41,7 +41,7 @@
 
 1. El Administrador solicita vincular Idioma.
 2. El Sistema presenta el Idioma por defecto del País, los que ya ofrece y los que se pueden vincular, y permite solicitar vincular.
-3. El Administrador selecciona un Idioma y solicita vincular.
+3. El Administrador solicita vincular un Idioma.
 4. El Sistema presenta los Idiomas del País actualizados.
 
 **Extensiones**

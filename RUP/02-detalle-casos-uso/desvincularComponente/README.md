@@ -41,7 +41,7 @@
 
 1. El Administrador solicita desvincular Componente.
 2. El Sistema presenta los Componentes de esta Vista que también están en otras, con su tipo, su denominación y las Vistas que los usan, y los Países que usan la Vista abierta.
-3. El Administrador selecciona uno y solicita desvincular.
+3. El Administrador solicita desvincular un Componente.
 4. El Sistema presenta la Vista sin el Componente.
 
 **Extensiones**

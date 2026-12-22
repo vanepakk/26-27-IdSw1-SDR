@@ -7,8 +7,7 @@ state DIRECTORIOS_ABIERTO_SALIDA as "DIRECTORIOS_ABIERTO"
 
 DIRECTORIOS_ABIERTO -[#green]-> eliminarSubdirectorio
 note on link
-<b>Administrador</b> selecciona Subdirectorio
-<b>Administrador</b> solicita eliminar Subdirectorio
+<b>Administrador</b> solicita eliminar un Subdirectorio
 end note
 
 state eliminarSubdirectorio as "eliminarSubdirectorio()" {

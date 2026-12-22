@@ -12,12 +12,12 @@ end note
 
 state vincularComponente as "vincularComponente()" {
 
-    state " " as SeleccionandoComponente
+    state " " as SolicitandoComponente
     state c0 <<choice>>
 
     [*] -[#green]-> c0
 
-    c0 -[#green]-> SeleccionandoComponente
+    c0 -[#green]-> SolicitandoComponente
     note on link
     [hay Componentes que no están en esta Vista]
     <b>Sistema</b> presenta los Componentes que no están en esta Vista: tipo, denominación y Vistas que ya lo usan
@@ -32,15 +32,15 @@ state vincularComponente as "vincularComponente()" {
     <b>Sistema</b> presenta mensaje: no hay Componentes sin vincular
     end note
 
-    SeleccionandoComponente -[#green]-> [*]
+    SolicitandoComponente -[#green]-> [*]
     note on link
-    <b>Administrador</b> selecciona Componente
+    <b>Administrador</b> introduce Componente
     <b>Administrador</b> introduce orden de visualización
     <b>Administrador</b> solicita vincular
     <b>Sistema</b> presenta la Vista con el Componente
     end note
 
-    SeleccionandoComponente -[#blue]-> [*]
+    SolicitandoComponente -[#blue]-> [*]
     note on link
     <b>Administrador</b> solicita cancelar
     end note

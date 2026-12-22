@@ -12,21 +12,21 @@ end note
 
 state abrirSubdirectorio as "abrirSubdirectorio()" {
 
-    state " " as SeleccionandoSubdirectorio
+    state " " as SolicitandoSubdirectorio
 
-    [*] -[#green]-> SeleccionandoSubdirectorio
+    [*] -[#green]-> SolicitandoSubdirectorio
     note on link
     <b>Sistema</b> presenta los Subdirectorios del Directorio
-    <b>Sistema</b> presenta selección de Subdirectorio
+    <b>Sistema</b> permite introducir Subdirectorio
     end note
 
-    SeleccionandoSubdirectorio -[#green]-> [*]
+    SolicitandoSubdirectorio -[#green]-> [*]
     note on link
-    <b>Visitante / Editor / Administrador</b> selecciona Subdirectorio
+    <b>Visitante / Editor / Administrador</b> introduce Subdirectorio
     <b>Sistema</b> presenta el Subdirectorio: al Visitante, el Contenido publicado, en su Idioma; al Editor y al Administrador, las Vistas que muestra
     end note
 
-    SeleccionandoSubdirectorio -[#blue]-> [*]
+    SolicitandoSubdirectorio -[#blue]-> [*]
     note on link
     <b>Visitante / Editor / Administrador</b> solicita cancelar
     end note

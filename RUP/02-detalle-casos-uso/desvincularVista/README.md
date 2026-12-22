@@ -41,7 +41,7 @@
 
 1. El Administrador solicita desvincular Vista.
 2. El Sistema presenta la Vista principal del Directorio, las Vistas que muestra cada Subdirectorio y los otros Países que usan cada una, y permite solicitar desvincular.
-3. El Administrador selecciona un Subdirectorio o la vista principal, selecciona la Vista y solicita desvincular.
+3. El Administrador introduce un Subdirectorio o la vista principal, introduce la Vista y solicita desvincular.
 4. El Sistema presenta el Directorio sin la Vista vinculada.
 
 **Extensiones**
