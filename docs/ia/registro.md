@@ -74,3 +74,13 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
   - IA: ¿cambio las frases de `abrirDirectorio` y `publicarContenido` como propongo? → Sí.
 - **Resultado:** las dos notas usan ahora los mismos verbos que el escenario.
 - **Revisión:** pendiente
+
+## `refactor(flujos): flujo de trabajo de FUNIBER sin tecnicismos`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** Fase 5 del plan de la tutoría: reescribir los dos flujos para que describan cómo trabaja FUNIBER, sin nombrar la herramienta.
+- **Preguntas:**
+  - IA: ¿quito los enlaces a estos flujos en `editarContenido` y `vincularVista`? → Sí.
+- **Resultado:** los dos flujos nuevos no mencionan directorios, vistas ni ningún otro término del gestor, y en el README llevan el rótulo «FUNIBER».
+- **Revisión:** pendiente

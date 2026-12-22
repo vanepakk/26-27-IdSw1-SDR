@@ -1,31 +1,29 @@
-@startuml
-title Flujo de adaptación de oferta académica por país - Gestor-Web
+@startuml flujo-adaptacion-oferta
+title Adaptación de la oferta académica a un país
 
 start
-:Seleccionar **País** (con su **idioma** y **denominación**);
+:FUNIBER quiere ofrecer un programa académico en un país;
 
-if (¿Existe **Directorio** asociado al **País**\nen el **Directorio raíz**?) then (No)
-  :Crear **Directorio** para el **País**;
-else (Sí)
-endif
+if (¿Ese tipo de programa existe en el país?) then (Sí)
+  :Reunir la información común del programa
+  (titulación, becas...);
 
-if (¿Existe el **Subdirectorio** del área\ncon la nomenclatura del **País**?) then (No)
-  :Crear **Subdirectorio** en el **Directorio**;
-  :Asociar **Vista** al **Subdirectorio**;
-  :Editar **Componente** (ej. tipo **formulario**);
-else (Sí)
-endif
+  if (¿El país usa otro idioma?) then (Sí)
+    :Traducir la información;
+  else (No)
+  endif
 
-:Tomar el **Contenido** base del **Programa académico**\nde **FUNIBER** (con **Beca**, **Titulación** y **Marco normativo**);
-:Traducir **Contenido** al **idioma** del **País**\n(manteniendo el mismo contenido base);
-:Adaptar **nombre de titulación** y nombres locales\nsegún la **denominación** del **País** (ej. máster/maestría/magíster);
-:Actualizar **Contenido** dentro del **Componente**;
-:Registrar nueva **Versión** (de **Contenido**,\n**Componente** y **Vista**) con estado **no publicado**;
+  :Usar la denominación del país
+  (máster, maestría, magíster...);
 
-if (¿Activar **Versión** en el **Directorio** del **País**?) then (Sí)
-  :Cambiar estado de la **Versión** a **publicado**\n(visible en la **Vista** del **Subdirectorio**);
+  if (¿La normativa del país exige cambios?) then (Sí)
+    :Ajustar la información a la normativa;
+  else (No)
+  endif
+
+  :Publicar el programa en el país;
 else (No)
-  :Guardar **Versión** en el historial\ncon estado **no publicado**;
+  :No ofrecer el programa en ese país;
 endif
 
 stop

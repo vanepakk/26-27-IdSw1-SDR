@@ -53,14 +53,14 @@ Carpeta: [`diagramaDeFlujo/`](/RUP/00-modelo-del-dominio/diagramaDeFlujo)
 
 <div align="center">
 
-| Publicación de contenido · GESTOR-WEB |
+| Publicación de contenido · FUNIBER |
 |:-:|
-| ![Publicación de contenido · GESTOR-WEB](/RUP/00-modelo-del-dominio/diagramaDeFlujo/publicacionContenido.svg) |
+| ![Publicación de contenido · FUNIBER](/RUP/00-modelo-del-dominio/diagramaDeFlujo/publicacionContenido.svg) |
 | <sup><i>Fuente: [publicacionContenido.puml](/modelosUML/00-modelo-del-dominio/publicacionContenido.puml)</i></sup> |
 
-| Adaptación de la oferta académica por país · GESTOR-WEB |
+| Adaptación de la oferta académica por país · FUNIBER |
 |:-:|
-| ![Adaptación de la oferta académica por país · GESTOR-WEB](/RUP/00-modelo-del-dominio/diagramaDeFlujo/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.svg) |
+| ![Adaptación de la oferta académica por país · FUNIBER](/RUP/00-modelo-del-dominio/diagramaDeFlujo/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.svg) |
 | <sup><i>Fuente: [adaptaciónOfertaAcadémicaPorPaís.puml](/modelosUML/00-modelo-del-dominio/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.puml)</i></sup> |
 
 </div>
