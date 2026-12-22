@@ -9,3 +9,5 @@ Durante el desarrollo del proyecto se han utilizado diferentes modelos de inteli
 - Corrección de rutas relativas y enlaces entre documentos.
 - Asistencia en el uso de Git y GitHub.
 
+
+Cada commit hecho con IA se documenta en el [registro](/docs/ia/registro.md), según las reglas de [AGENTS.md](/AGENTS.md).

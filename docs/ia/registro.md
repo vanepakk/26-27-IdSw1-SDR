@@ -1,0 +1,27 @@
+# Registro de commits hechos con IA
+
+Una ficha por commit, de la más antigua a la más reciente. Las reglas están en [AGENTS.md](/AGENTS.md).
+
+Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `git show <hash>`.
+
+---
+
+## `style(modelos): diagramas sin estilos ni comentarios`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** aplicar en una rama nueva un plan de correcciones de la tutoría, escrito por fases, con un commit por fase y parando al final de cada una. Este commit es la Fase 1.
+- **Preguntas:**
+  - IA: ¿doy por buena la Fase 1 y sigo con la Fase 2? → Antes hay que crear este registro y probarlo con la Fase 1.
+- **Resultado:** 38 diagramas sin comentarios, estilos ni trucos de colocación, con sus `.svg` exportados de nuevo. En los modelos del dominio, Editor queda encima de Administrador.
+- **Revisión:** pendiente
+
+## `docs(ia): registro de commits hechos con IA`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** crear un registro breve con el nombre de cada commit, el resumen del prompt y las preguntas, y dejar las reglas en un archivo que pueda seguir la IA de cualquier compañero.
+- **Preguntas:**
+  - Persona: ¿cómo demuestro que uso la IA correctamente? → Con el plan, un registro por fase, un commit por fase con coautoría y la revisión de una persona.
+- **Resultado:** reglas en `AGENTS.md`, que `CLAUDE.md` carga para Claude Code, y este registro con la Fase 1 como primera ficha.
+- **Revisión:** pendiente
