@@ -27,7 +27,7 @@
 |**Objetivo**|Volver al panel del gestor (`PAIS_ABIERTO`), punto de partida de todo lo que se hace dentro del gestor|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Subfunción|
-|**Paquete**|Panel del gestor › Acceso|
+|**Paquete**|Acceso|
 |**Precondición**|Sesión abierta como Editor o Administrador, en `PAISES_ABIERTO`|
 |**Garantía de éxito**|`PAIS_ABIERTO`: panel del gestor con acceso al Directorio raíz y a cerrar sesión|
 |**Relación**|`<<extend>>` de `iniciarSesion()` con la condición "credenciales válidas"|

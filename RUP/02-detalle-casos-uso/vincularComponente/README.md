@@ -27,7 +27,7 @@
 |**Objetivo**|Añadir a la `Vista` un `Componente` que ya existe, compartido y no duplicado|
 |**Tipo**|Secundario; extiende a [`editarVista()`](/RUP/02-detalle-casos-uso/editarVista/README.md)|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Edición de la vista|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|`VISTA_ABIERTO`|
 |**Garantía de éxito**|El `Componente` queda compartido entre las `Vista`, no duplicado|
 |**Garantía mínima**|Si no hay Componentes por vincular o se cancela, no cambia nada y se vuelve a `VISTA_ABIERTO`|

@@ -44,7 +44,7 @@ Estados del sistema y casos de uso que llevan de uno a otro, para cada actor.
 
 Quién usa el sistema y qué objetivos tiene.
 
-**[Ver actores y diagrama de casos de uso](/RUP/01-actores-casos-uso/README.md)**: Visitante, UsuarioNoLogueado, Editor y Administrador.
+**[Ver actores y diagrama de casos de uso](/RUP/01-actores-casos-uso/README.md)**: Visitante, Editor y Administrador.
 
 ---
 

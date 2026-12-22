@@ -27,7 +27,7 @@
 |**Objetivo**|Hacer que un `Subdirectorio`, o el `Directorio` como vista principal, deje de mostrar una `Vista`, sin eliminarla|
 |**Tipo**|Primario|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Estructura|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|`DIRECTORIOS_ABIERTO`|
 |**Garantía de éxito**|La `Vista` deja de mostrarse en ese `Subdirectorio` o como vista principal de este `País`; sigue existiendo y en los demás `País` que la usan|
 |**Garantía mínima**|Si no hay Vistas vinculadas o se cancela, no cambia nada|

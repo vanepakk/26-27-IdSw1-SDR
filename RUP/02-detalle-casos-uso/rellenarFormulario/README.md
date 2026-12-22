@@ -27,7 +27,7 @@
 |**Objetivo**|Pedir información a FUNIBER rellenando el `Formulario de información` publicado en el `Directorio` o `Subdirectorio` abierto|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Web pública|
+|**Paquete**|Web|
 |**Precondición**|`DIRECTORIOS_ABIERTO`, y el `Directorio` o `Subdirectorio` abierto muestra un `Componente` de tipo `formulario` con `Contenido` publicado|
 |**Garantía de éxito**|Queda registrado el `Formulario de información` con su fecha de solicitud|
 |**Garantía mínima**|Si falta un dato, no es válido o se cancela, no se envía nada y se sigue en `DIRECTORIOS_ABIERTO`|

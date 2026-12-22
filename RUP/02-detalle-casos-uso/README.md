@@ -10,11 +10,11 @@
 
 | Caso de uso | Actor | Especificación |
 |---|---|:-:|
-| [`iniciarSesion()`](/RUP/02-detalle-casos-uso/iniciarSesion/README.md) | UsuarioNoLogueado | [svg](/RUP/02-detalle-casos-uso/iniciarSesion/iniciarSesion.svg) |
+| [`iniciarSesion()`](/RUP/02-detalle-casos-uso/iniciarSesion/README.md) | Visitante | [svg](/RUP/02-detalle-casos-uso/iniciarSesion/iniciarSesion.svg) |
 | [`abrirPanelGestor()`](/RUP/02-detalle-casos-uso/abrirPanelGestor/README.md) | Editor, Administrador | [svg](/RUP/02-detalle-casos-uso/abrirPanelGestor/abrirPanelGestor.svg) |
 | [`cerrarSesion()`](/RUP/02-detalle-casos-uso/cerrarSesion/README.md) | Editor, Administrador | [svg](/RUP/02-detalle-casos-uso/cerrarSesion/cerrarSesion.svg) |
 
-## Navegación y web pública
+## Web
 
 | Caso de uso | Actor | Especificación |
 |---|---|:-:|
@@ -34,18 +34,19 @@
 | [`eliminarDirectorio()`](/RUP/02-detalle-casos-uso/eliminarDirectorio/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/eliminarDirectorio/eliminarDirectorio.svg) |
 | [`crearSubdirectorio()`](/RUP/02-detalle-casos-uso/crearSubdirectorio/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/crearSubdirectorio/crearSubdirectorio.svg) |
 | [`eliminarSubdirectorio()`](/RUP/02-detalle-casos-uso/eliminarSubdirectorio/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/eliminarSubdirectorio/eliminarSubdirectorio.svg) |
-| [`crearVista()`](/RUP/02-detalle-casos-uso/crearVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/crearVista/crearVista.svg) |
-| [`eliminarVista()`](/RUP/02-detalle-casos-uso/eliminarVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/eliminarVista/eliminarVista.svg) |
-| [`vincularVista()`](/RUP/02-detalle-casos-uso/vincularVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/vincularVista/vincularVista.svg) |
-| [`desvincularVista()`](/RUP/02-detalle-casos-uso/desvincularVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/desvincularVista/desvincularVista.svg) |
 | [`crearIdioma()`](/RUP/02-detalle-casos-uso/crearIdioma/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/crearIdioma/crearIdioma.svg) |
 | [`vincularIdioma()`](/RUP/02-detalle-casos-uso/vincularIdioma/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/vincularIdioma/vincularIdioma.svg) |
 
-## Edición de la vista
+## Vista
 
 | Caso de uso | Actor | Especificación |
 |---|---|:-:|
+| [`abrirVista()`](/RUP/02-detalle-casos-uso/abrirVista/README.md) | Editor, Administrador | [svg](/RUP/02-detalle-casos-uso/abrirVista/abrirVista.svg) |
+| [`crearVista()`](/RUP/02-detalle-casos-uso/crearVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/crearVista/crearVista.svg) |
 | [`editarVista()`](/RUP/02-detalle-casos-uso/editarVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/editarVista/editarVista.svg) |
+| [`eliminarVista()`](/RUP/02-detalle-casos-uso/eliminarVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/eliminarVista/eliminarVista.svg) |
+| [`vincularVista()`](/RUP/02-detalle-casos-uso/vincularVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/vincularVista/vincularVista.svg) |
+| [`desvincularVista()`](/RUP/02-detalle-casos-uso/desvincularVista/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/desvincularVista/desvincularVista.svg) |
 | [`crearComponente()`](/RUP/02-detalle-casos-uso/crearComponente/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/crearComponente/crearComponente.svg) |
 | [`editarComponente()`](/RUP/02-detalle-casos-uso/editarComponente/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/editarComponente/editarComponente.svg) |
 | [`eliminarComponente()`](/RUP/02-detalle-casos-uso/eliminarComponente/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/eliminarComponente/eliminarComponente.svg) |
@@ -56,7 +57,6 @@
 
 | Caso de uso | Actor | Especificación |
 |---|---|:-:|
-| [`abrirVista()`](/RUP/02-detalle-casos-uso/abrirVista/README.md) | Editor, Administrador | [svg](/RUP/02-detalle-casos-uso/abrirVista/abrirVista.svg) |
 | [`añadirContenido()`](/RUP/02-detalle-casos-uso/añadirContenido/README.md) | Editor | [svg](/RUP/02-detalle-casos-uso/añadirContenido/añadirContenido.svg) |
 | [`editarContenido()`](/RUP/02-detalle-casos-uso/editarContenido/README.md) | Editor | [svg](/RUP/02-detalle-casos-uso/editarContenido/editarContenido.svg) |
 | [`publicarContenido()`](/RUP/02-detalle-casos-uso/publicarContenido/README.md) | Administrador | [svg](/RUP/02-detalle-casos-uso/publicarContenido/publicarContenido.svg) |

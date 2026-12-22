@@ -27,7 +27,7 @@
 |**Objetivo**|Ver el mismo `Directorio` o `Subdirectorio` en otro `Idioma` que ofrece el `País`|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Web pública|
+|**Paquete**|Web|
 |**Precondición**|`DIRECTORIOS_ABIERTO`|
 |**Garantía de éxito**|El Contenido publicado se presenta en el Idioma elegido, sin cambiar de País ni de Directorio o Subdirectorio|
 |**Garantía mínima**|Si se cancela, la página sigue en el Idioma actual|

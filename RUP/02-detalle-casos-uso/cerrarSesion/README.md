@@ -27,7 +27,7 @@
 |**Objetivo**|Terminar la sesión en el gestor|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Acceso|
+|**Paquete**|Acceso|
 |**Precondición**|`PAIS_ABIERTO`, con sesión iniciada|
 |**Garantía de éxito**|La sesión termina y se pasa a `SESION_CERRADA`|
 |**Garantía mínima**|Si se cancela, la sesión sigue en `PAIS_ABIERTO`|

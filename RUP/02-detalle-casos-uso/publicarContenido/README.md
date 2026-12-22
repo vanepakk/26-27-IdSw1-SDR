@@ -24,7 +24,7 @@
 |Atributo|Valor|
 |-|-|
 |**Actor**|`Administrador`|
-|**Objetivo**|Dejar publicado en la web pública el Contenido de la Vista que se necesite en cada momento: el Administrador elige qué Contenido publica y el resto sigue como borrador|
+|**Objetivo**|Dejar publicado en la web el Contenido de la Vista que se necesite en cada momento: el Administrador elige qué Contenido publica y el resto sigue como borrador|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
 |**Paquete**|Panel del gestor › Contenido y versiones|

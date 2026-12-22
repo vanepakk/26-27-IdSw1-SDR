@@ -25,3 +25,12 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
   - Persona: ¿cómo demuestro que uso la IA correctamente? → Con el plan, un registro por fase, un commit por fase con coautoría y la revisión de una persona.
 - **Resultado:** reglas en `AGENTS.md`, que `CLAUDE.md` carga para Claude Code, y este registro con la Fase 1 como primera ficha.
 - **Revisión:** pendiente
+
+## `refactor(casos-de-uso): un actor menos, paquetes y herencia según tutoría`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** Fase 2 del plan de la tutoría: quitar el actor `UsuarioNoLogueado`, reorganizar los paquetes de casos de uso y actualizar los textos.
+- **Preguntas:** ninguna.
+- **Resultado:** `Visitante` inicia sesión, los paquetes son Web, Acceso y Panel del gestor, y las fichas coinciden con ellos. La herencia usa `<|-right-`, no `<|-d-` como traía el plan, porque así Administrador queda debajo de Editor.
+- **Revisión:** pendiente

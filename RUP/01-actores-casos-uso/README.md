@@ -16,8 +16,7 @@ Los diagramas de contexto están en [Modelo del dominio → Diagramas de context
 
 | Actor | Descripción |
 |---|---|
-| `Visitante` | Entra en la web pública sin iniciar sesión: navega por países, directorios y vistas, acepta las cookies, cambia de idioma y rellena formularios. |
-| `UsuarioNoLogueado` | Todavía no ha iniciado sesión en el gestor; solo puede `iniciarSesion()`. |
+| `Visitante` | Entra en la web sin iniciar sesión: navega por países, directorios y subdirectorios, gestiona las cookies, cambia de idioma y rellena formularios. También puede iniciar sesión. |
 | `Editor` | Inicia sesión, navega la estructura, cambia el contenido de las vistas y consulta las versiones. |
 | `Administrador` | Hereda lo del Editor y además crea y elimina la estructura, edita las vistas y sus componentes, y publica y restaura versiones. |
 

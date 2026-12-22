@@ -17,7 +17,7 @@ state abrirVersiones as "abrirVersiones()" {
     note on link
     <b>Sistema</b> presenta listado de Versiones del Contenido en ese Idioma
     <b>Sistema</b> presenta número de versión, fecha, estado y descripción de los cambios de cada Versión
-    <b>Sistema</b> permite solicitar restaurar Versión, si el actor es Administrador
+    [rol = Administrador] <b>Sistema</b> permite solicitar restaurar Versión
     end note
 }
 

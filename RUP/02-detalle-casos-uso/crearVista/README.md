@@ -27,7 +27,7 @@
 |**Objetivo**|Crear una Vista nueva en el Directorio abierto y poder empezarla con los Componentes de otra Vista ya vinculados para no montarla Componente a Componente|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Estructura|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|Sesión abierta como Administrador, en `DIRECTORIOS_ABIERTO` (Vista propia del País) o en `PAISES_ABIERTO` (Vista del Directorio raíz)|
 |**Garantía de éxito**|`VISTA_ABIERTO`: la Vista creada, con los Componentes de la Vista de partida ya vinculados si se eligió una|
 |**Relación**|Ninguna: asociación directa `Administrador -- crearVista`|

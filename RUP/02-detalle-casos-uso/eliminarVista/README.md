@@ -27,7 +27,7 @@
 |**Objetivo**|Eliminar una `Vista` que ya no se usa, desde la lista y sin abrirla|
 |**Tipo**|Primario|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Estructura|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|`DIRECTORIOS_ABIERTO` (Vistas del País) o `PAISES_ABIERTO` (Vistas del Directorio raíz)|
 |**Garantía de éxito**|La Vista desaparece; sus Componentes siguen en las demás Vistas que los usan|
 |**Garantía mínima**|Si la Vista está en uso o se cancela, no cambia nada y se vuelve al estado de entrada|

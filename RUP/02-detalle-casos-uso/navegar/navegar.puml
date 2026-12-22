@@ -7,7 +7,7 @@ state "DIRECTORIOS_ABIERTO" as finDirectorios
 
 [*] -[#green]-> navegar
 note on link
-<b>Visitante</b> solicita acceder a la web pública de FUNIBER
+<b>Visitante</b> solicita acceder a la web de FUNIBER
 (por la página de inicio o por la URL de un Directorio o Subdirectorio)
 end note
 
@@ -20,7 +20,7 @@ state navegar as "navegar()" {
     c -[#green]-> [*]
     note on link
     [página de inicio]
-    <b>Sistema</b> presenta la web pública de FUNIBER
+    <b>Sistema</b> presenta la web de FUNIBER
     <b>Sistema</b> presenta los Directorios de los Países
     <b>Sistema</b> muestra el Contenido publicado de la página de inicio
     <b>Sistema</b> permite solicitar abrirDirectorio(), gestionarPreferenciasCookies()

@@ -27,7 +27,7 @@
 |**Objetivo**|Hacer que un `Subdirectorio`, o el `Directorio` como vista principal, muestre una `Vista` que ya existe, compartida con los demás Países que la usan|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Estructura|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|`DIRECTORIOS_ABIERTO`|
 |**Garantía de éxito**|La Vista queda vinculada y compartida: un cambio en ella llega a todos los Países que la tienen vinculada|
 |**Garantía mínima**|Si no hay Vistas por vincular o se cancela, no cambia nada|

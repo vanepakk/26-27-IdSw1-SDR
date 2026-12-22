@@ -27,7 +27,7 @@
 |**Objetivo**|Decidir qué cookies acepta al entrar en la web|
 |**Tipo**|Secundario|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Web pública|
+|**Paquete**|Web|
 |**Precondición**|`PAISES_ABIERTO` o `DIRECTORIOS_ABIERTO`|
 |**Garantía de éxito**|Quedan guardadas las preferencias del Visitante y se sigue en el mismo estado|
 |**Garantía mínima**|Si se cancela, no cambia nada|
@@ -50,7 +50,7 @@
 
 ## Trazabilidad con el modelo del dominio
 
-- Sin clase en el modelo del dominio: es un requisito de la web pública, no un concepto de FUNIBER.
+- Sin clase en el modelo del dominio: es un requisito de la web, no un concepto de FUNIBER.
 
 ## Referencias
 

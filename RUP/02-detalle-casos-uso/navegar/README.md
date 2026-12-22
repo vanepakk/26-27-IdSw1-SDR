@@ -24,10 +24,10 @@
 |Atributo|Valor|
 |-|-|
 |**Actor**|`Visitante`|
-|**Objetivo**|Entrar en la web pública de FUNIBER, por la página de inicio o por la URL de un `Directorio` o `Subdirectorio`, y ver su `Contenido` publicado|
+|**Objetivo**|Entrar en la web de FUNIBER, por la página de inicio o por la URL de un `Directorio` o `Subdirectorio`, y ver su `Contenido` publicado|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Web pública|
+|**Paquete**|Web|
 |**Precondición**|Ninguna: el Visitante no inicia sesión. Entra desde fuera de la web (pseudoestado inicial del contexto)|
 |**Garantía de éxito**|Por la página de inicio, `PAISES_ABIERTO`; por la URL, `DIRECTORIOS_ABIERTO` con el `Directorio` o `Subdirectorio` pedido. Nunca `VISTA_ABIERTO`|
 |**Garantía mínima**|No se modifica nada. Si la URL no existe, se presenta la página de inicio (`PAISES_ABIERTO`)|
@@ -39,13 +39,13 @@
 
 **Escenario principal**
 
-1. El Visitante solicita acceder a la web pública de FUNIBER por la URL de un Directorio o Subdirectorio.
+1. El Visitante solicita acceder a la web de FUNIBER por la URL de un Directorio o Subdirectorio.
 2. El Sistema presenta el Directorio o Subdirectorio de la URL y muestra su Contenido publicado, en el Idioma por defecto del País.
 3. El Sistema presenta las opciones de navegación (sus Subdirectorios) y permite solicitar `abrirSubdirectorio()`, `abrirDirectorioRaiz()`, `cambiarIdioma()`, `rellenarFormulario()` y `gestionarPreferenciasCookies()`.
 
 **Extensiones**
 
-- 1a. El Visitante entra por la página de inicio: el Sistema presenta la web pública, los Directorios de los Países y el Contenido publicado de la página de inicio, y permite solicitar `abrirDirectorio()` y `gestionarPreferenciasCookies()`. Fin en `PAISES_ABIERTO`.
+- 1a. El Visitante entra por la página de inicio: el Sistema presenta la web, los Directorios de los Países y el Contenido publicado de la página de inicio, y permite solicitar `abrirDirectorio()` y `gestionarPreferenciasCookies()`. Fin en `PAISES_ABIERTO`.
 - 2a. La URL no existe o no tiene Contenido publicado: el Sistema presenta mensaje de página no encontrada y los Directorios de los Países. Fin en `PAISES_ABIERTO`.
 
 ## Trazabilidad con el modelo del dominio

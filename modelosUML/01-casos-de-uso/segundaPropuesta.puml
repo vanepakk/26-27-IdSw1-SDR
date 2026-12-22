@@ -3,30 +3,27 @@
 left to right direction
 
 actor Visitante
-actor UsuarioNoLogueado
 actor Editor
 actor Administrador
 
-rectangle "Web pública" {
+package "Web" {
   usecase navegar as "navegar()"
   usecase gestionarPreferenciasCookies as "gestionarPreferenciasCookies()"
-  usecase cambiarIdioma as "cambiarIdioma()"
-  usecase rellenarFormulario as "rellenarFormulario()"
   usecase abrirDirectorioRaiz as "abrirDirectorioRaiz()"
   usecase abrirDirectorio as "abrirDirectorio()"
   usecase abrirSubdirectorio as "abrirSubdirectorio()"
+  usecase cambiarIdioma as "cambiarIdioma()"
+  usecase rellenarFormulario as "rellenarFormulario()"
 }
 
-usecase iniciarSesion as "iniciarSesion()"
+package "Acceso" {
+  usecase iniciarSesion as "iniciarSesion()"
+  usecase abrirPanelGestor as "abrirPanelGestor()"
+  usecase cerrarSesion as "cerrarSesion()"
+}
 
-rectangle "Panel del gestor" {
-  rectangle "Acceso" {
-    usecase abrirPanelGestor as "abrirPanelGestor()"
-    usecase cerrarSesion as "cerrarSesion()"
-  }
-
-  rectangle "Contenido y versiones" {
-    usecase abrirVista as "abrirVista()"
+package "Panel del gestor" {
+  package "Contenido y versiones" {
     usecase anadirContenido as "añadirContenido()"
     usecase editarContenido as "editarContenido()"
     usecase publicarContenido as "publicarContenido()"
@@ -36,70 +33,72 @@ rectangle "Panel del gestor" {
     usecase restaurarVersion as "restaurarVersion()"
   }
 
-  rectangle "Estructura" {
-    usecase crearDirectorio as "crearDirectorio()"
-    usecase eliminarDirectorio as "eliminarDirectorio()"
-    usecase crearSubdirectorio as "crearSubdirectorio()"
-    usecase eliminarSubdirectorio as "eliminarSubdirectorio()"
+  package "Vista" {
+    usecase abrirVista as "abrirVista()"
     usecase crearVista as "crearVista()"
+    usecase editarVista as "editarVista()"
     usecase eliminarVista as "eliminarVista()"
     usecase vincularVista as "vincularVista()"
     usecase desvincularVista as "desvincularVista()"
-    usecase crearIdioma as "crearIdioma()"
-    usecase vincularIdioma as "vincularIdioma()"
-  }
-
-  rectangle "Edición de la vista" {
-    usecase editarVista as "editarVista()"
     usecase crearComponente as "crearComponente()"
     usecase editarComponente as "editarComponente()"
     usecase eliminarComponente as "eliminarComponente()"
     usecase vincularComponente as "vincularComponente()"
     usecase desvincularComponente as "desvincularComponente()"
   }
+
+  package "Estructura" {
+    usecase crearDirectorio as "crearDirectorio()"
+    usecase eliminarDirectorio as "eliminarDirectorio()"
+    usecase crearSubdirectorio as "crearSubdirectorio()"
+    usecase eliminarSubdirectorio as "eliminarSubdirectorio()"
+    usecase crearIdioma as "crearIdioma()"
+    usecase vincularIdioma as "vincularIdioma()"
+  }
 }
+
+Editor <|-right- Administrador
 
 Visitante -- navegar
 Visitante -- gestionarPreferenciasCookies
-Visitante -- cambiarIdioma
-Visitante -- rellenarFormulario
 Visitante -- abrirDirectorioRaiz
 Visitante -- abrirDirectorio
 Visitante -- abrirSubdirectorio
-
-UsuarioNoLogueado -- iniciarSesion
-iniciarSesion <.. abrirPanelGestor : <<extend>>\n(credenciales válidas)
+Visitante -- cambiarIdioma
+Visitante -- rellenarFormulario
+Visitante -- iniciarSesion
 
 abrirDirectorioRaiz -- Editor
 abrirDirectorio -- Editor
 abrirSubdirectorio -- Editor
-abrirVista -- Editor
+Editor -- abrirPanelGestor
+Editor -- cerrarSesion
+Editor -- abrirVista
 Editor -- anadirContenido
 Editor -- editarContenido
 Editor -- abrirVersiones
-Editor -- abrirPanelGestor
-Editor -- cerrarSesion
-abrirVersiones <.. restaurarVersion : <<extend>>\n(rol = Administrador)
 
-Editor <|-- Administrador
 Administrador -- publicarContenido
 Administrador -- despublicarContenido
 Administrador -- eliminarContenido
-Administrador -- crearIdioma
-Administrador -- vincularIdioma
+Administrador -- crearVista
+Administrador -- editarVista
+Administrador -- eliminarVista
+Administrador -- vincularVista
+Administrador -- desvincularVista
 Administrador -- crearDirectorio
 Administrador -- eliminarDirectorio
 Administrador -- crearSubdirectorio
 Administrador -- eliminarSubdirectorio
-Administrador -- crearVista
-Administrador -- eliminarVista
-Administrador -- vincularVista
-Administrador -- desvincularVista
-Administrador -- editarVista
-editarVista <.. crearComponente : <<extend>>
-editarVista <.. editarComponente : <<extend>>
-editarVista <.. eliminarComponente : <<extend>>
-editarVista <.. vincularComponente : <<extend>>
-editarVista <.. desvincularComponente : <<extend>>
+Administrador -- crearIdioma
+Administrador -- vincularIdioma
+
+abrirPanelGestor ..> iniciarSesion : <<extend>>\n[credenciales válidas]
+restaurarVersion ..> abrirVersiones : <<extend>>\n[rol = Administrador]
+crearComponente ..> editarVista : <<extend>>
+editarComponente ..> editarVista : <<extend>>
+eliminarComponente ..> editarVista : <<extend>>
+vincularComponente ..> editarVista : <<extend>>
+desvincularComponente ..> editarVista : <<extend>>
 
 @enduml

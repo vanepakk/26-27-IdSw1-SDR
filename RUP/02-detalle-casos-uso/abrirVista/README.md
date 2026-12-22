@@ -27,7 +27,7 @@
 |**Objetivo**|Abrir una Vista para trabajar su Contenido: ver sus Componentes y el Contenido de cada uno, publicado y sin publicar|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
-|**Paquete**|Panel del gestor › Contenido y versiones|
+|**Paquete**|Panel del gestor › Vista|
 |**Precondición**|Sesión abierta, en `DIRECTORIOS_ABIERTO`, `PAISES_ABIERTO` (Vistas del Directorio raíz) o `VERSIONES_ABIERTO`|
 |**Garantía de éxito**|`VISTA_ABIERTO`: la Vista abierta, con el Contenido publicado y sin publicar de sus Componentes|
 |**Relación**|Ninguna: asociación directa `Editor -- abrirVista`|

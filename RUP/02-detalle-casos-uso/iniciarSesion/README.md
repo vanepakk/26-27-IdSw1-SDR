@@ -23,7 +23,7 @@
 
 |Atributo|Valor|
 |-|-|
-|**Actor**|`UsuarioNoLogueado`|
+|**Actor**|`Visitante`|
 |**Objetivo**|Validar las credenciales y, si corresponden a un `Editor` o a un `Administrador`, entrar al gestor web|
 |**Tipo**|Primario, esencial|
 |**Nivel**|Objetivo de usuario|
@@ -38,9 +38,9 @@
 
 **Escenario principal**
 
-1. El UsuarioNoLogueado solicita iniciar sesión.
+1. El Visitante solicita iniciar sesión.
 2. El Sistema presenta solicitud de correo electrónico y contraseña.
-3. El UsuarioNoLogueado introduce correo electrónico y contraseña y solicita entrar.
+3. El Visitante introduce correo electrónico y contraseña y solicita entrar.
 4. El Sistema presenta el panel del gestor del rol identificado (punto de extensión "credenciales válidas").
 
 **Extensiones**
@@ -54,11 +54,11 @@
 
 ## Notas de diseño
 
-- El actor es `UsuarioNoLogueado` porque el rol (Editor o Administrador) solo existe después de validar las credenciales.
+- El actor es `Visitante` porque el rol de Editor o Administrador solo existe después de validar las credenciales.
 - El fallo es una autotransición de `SESION_CERRADA` en el diagrama de contexto.
 
 ## Referencias
 
 - [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) y [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml): `SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()`
-- [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `UsuarioNoLogueado -- iniciarSesion`, `iniciarSesion <.. abrirPanelGestor : <<extend>> (credenciales válidas)`
+- [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Visitante -- iniciarSesion`, `abrirPanelGestor ..> iniciarSesion : <<extend>> [credenciales válidas]`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)
