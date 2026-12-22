@@ -14,7 +14,7 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Preguntas:**
   - IA: ¿doy por buena la Fase 1 y sigo con la Fase 2? → Antes hay que crear este registro y probarlo con la Fase 1.
 - **Resultado:** 38 diagramas sin comentarios, estilos ni trucos de colocación, con sus `.svg` exportados de nuevo. En los modelos del dominio, Editor queda encima de Administrador.
-- **Revisión:** pendiente
+- **Revisión:** completada
 
 ## `docs(ia): registro de commits hechos con IA`
 
@@ -24,7 +24,7 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Preguntas:**
   - Persona: ¿cómo demuestro que uso la IA correctamente? → Con el plan, un registro por fase, un commit por fase con coautoría y la revisión de una persona.
 - **Resultado:** reglas en `AGENTS.md`, que `CLAUDE.md` carga para Claude Code, y este registro con la Fase 1 como primera ficha.
-- **Revisión:** pendiente
+- **Revisión:** completada
 
 ## `refactor(casos-de-uso): un actor menos, paquetes y herencia según tutoría`
 
@@ -33,7 +33,7 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Prompt:** Fase 2 del plan de la tutoría: quitar el actor `UsuarioNoLogueado`, reorganizar los paquetes de casos de uso y actualizar los textos.
 - **Preguntas:** ninguna.
 - **Resultado:** `Visitante` inicia sesión, los paquetes son Web, Acceso y Panel del gestor, y las fichas coinciden con ellos. La herencia usa `<|-right-`, no `<|-d-` como traía el plan, porque así Administrador queda debajo de Editor.
-- **Revisión:** pendiente
+- **Revisión:** completada
 
 ## `fix(detalle): editarVista tiene cinco extend`
 
@@ -43,7 +43,7 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Preguntas:**
   - IA: ¿das por buena la Fase 2, corrijo el error y sigo con la Fase 3? → Sí.
 - **Resultado:** una palabra corregida, que ahora coincide con el diagrama de casos de uso.
-- **Revisión:** pendiente
+- **Revisión:** completada
 
 ## `refactor(contexto): mover a actores y casos de uso y quitar el general`
 
@@ -53,4 +53,4 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
 - **Preguntas:**
   - Persona: ¿qué archivos reviso para poner las revisiones en «aceptado»? → Una lista de archivos por commit.
 - **Resultado:** imágenes y fuentes en sus carpetas `contexto/`, el general como cuarta iteración y el Visitante con `iniciarSesion()` en su diagrama. No quedan enlaces rotos.
-- **Revisión:** pendiente
+- **Revisión:** completada
