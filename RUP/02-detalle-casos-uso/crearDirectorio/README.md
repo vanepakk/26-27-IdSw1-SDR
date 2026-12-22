@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > crearDirectorio()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -61,6 +61,6 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : crearDirectorio()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Administrador -- crearDirectorio`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

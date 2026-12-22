@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > crearVista()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -61,7 +61,7 @@ Ninguna.
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()` y `PAISES_ABIERTO --> VISTA_ABIERTO : crearVista()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : crearVista()` y `PAISES_ABIERTO --> VISTA_ABIERTO : crearVista()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Administrador -- crearVista`
 - [editarVista()](/RUP/02-detalle-casos-uso/editarVista/README.md): donde se completa la Vista después de crearla
 - [abrirVista()](/RUP/02-detalle-casos-uso/abrirVista/README.md): llega al mismo estado, `VISTA_ABIERTO`

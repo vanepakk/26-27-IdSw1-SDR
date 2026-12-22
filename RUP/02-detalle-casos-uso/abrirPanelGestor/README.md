@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > abrirPanelGestor()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -55,6 +55,6 @@ Ninguna.
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) y [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml): `PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml) y [Diagrama de contexto del Editor](/modelosUML/01-casos-de-uso/contexto/editor.puml): `PAISES_ABIERTO --> PAIS_ABIERTO : abrirPanelGestor()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Editor -- abrirPanelGestor`
 - [iniciarSesion()](/RUP/02-detalle-casos-uso/iniciarSesion/README.md): caso base al que extiende

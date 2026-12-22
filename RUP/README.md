@@ -10,5 +10,5 @@ Documentación del proyecto ordenada por actividad. Cada carpeta tiene su README
 
 | Carpeta | Contenido |
 |---|---|
-| [00-modelo-del-dominio](/RUP/00-modelo-del-dominio/README.md) | Diagrama de clases, diagramas de estados, diagramas de flujo y diagramas de contexto |
-| [01-actores-casos-uso](/RUP/01-actores-casos-uso/README.md) | Diagramas de actores y casos de uso |
+| [00-modelo-del-dominio](/RUP/00-modelo-del-dominio/README.md) | Diagrama de clases, diagramas de estados y diagramas de flujo |
+| [01-actores-casos-uso](/RUP/01-actores-casos-uso/README.md) | Diagramas de actores y casos de uso y diagramas de contexto |

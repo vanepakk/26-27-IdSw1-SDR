@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > publicarContenido()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -60,6 +60,6 @@ Ninguna.
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `VISTA_ABIERTO --> VISTA_ABIERTO : publicarContenido()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `VISTA_ABIERTO --> VISTA_ABIERTO : publicarContenido()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Administrador -- publicarContenido`
 - [editarVista()](/RUP/02-detalle-casos-uso/editarVista/README.md): mismo estado de origen y mismo listado de Componentes

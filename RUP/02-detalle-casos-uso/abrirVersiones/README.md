@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > abrirVersiones()
 
-> |[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+> |[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 > |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -49,7 +49,7 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) y [del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) -- `VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()`; desde ahí, `VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()` (solo Administrador) y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
+- [Diagrama de contexto del Editor](/modelosUML/01-casos-de-uso/contexto/editor.puml) y [del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml) -- `VISTA_ABIERTO --> VERSIONES_ABIERTO : abrirVersiones()`; desde ahí, `VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()` (solo Administrador) y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
 - [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) -- `Editor -- abrirVersiones` y `abrirVersiones <.. restaurarVersion : <<extend>>`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) -- `Contenido "1" --> "1..*" Versión : tiene` (desde la sesión 3, solo el Contenido tiene versiones); atributos de `Versión`: estado, número de versión, fecha, descripción de los cambios
 - [Diagrama de estados de Versión](/modelosUML/00-modelo-del-dominio/diagramaEstadosVersion.puml) -- estados que muestra el listado (publicado / no publicado)

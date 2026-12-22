@@ -36,7 +36,7 @@ Conceptos del negocio con el vocabulario de la clienta.
 
 Estados del sistema y casos de uso que llevan de uno a otro, para cada actor.
 
-**[Ver los diagramas de contexto](/RUP/00-modelo-del-dominio/README.md#diagramas-de-contexto)**: general, Administrador, Editor y Visitante.
+**[Ver los diagramas de contexto](/RUP/01-actores-casos-uso/README.md#diagramas-de-contexto)**: Administrador, Editor y Visitante.
 
 ---
 
@@ -83,8 +83,8 @@ Reuniones de requisitado con la clienta.
 ├── README.md
 ├── AI-uso.md
 ├── RUP/                         imágenes (.svg) y fichas
-│   ├── 00-modelo-del-dominio/   clases, estados, flujo y contexto
-│   ├── 01-actores-casos-uso/    diagrama de casos de uso
+│   ├── 00-modelo-del-dominio/   clases, estados y flujo
+│   ├── 01-actores-casos-uso/    diagrama de casos de uso y contexto
 │   └── 02-detalle-casos-uso/    una carpeta por caso de uso
 ├── modelosUML/                  fuentes PlantUML (.puml)
 │   ├── 00-modelo-del-dominio/

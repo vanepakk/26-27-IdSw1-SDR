@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > desvincularVista()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -62,6 +62,6 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : desvincularVista()`
 - [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Administrador -- desvincularVista`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

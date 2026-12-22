@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > abrirSubdirectorio()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/ultimaIteracion.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -59,5 +59,5 @@
 
 ## Referencias
 
-- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

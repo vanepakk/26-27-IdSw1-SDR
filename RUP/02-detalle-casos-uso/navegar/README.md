@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > navegar()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/visitante.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/visitante.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -63,7 +63,6 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Visitante](/modelosUML/00-modelo-del-dominio/visitante.puml): `[*] --> PAISES_ABIERTO : navegar()` y `[*] --> DIRECTORIOS_ABIERTO : navegar()`
-- [Diagrama de contexto general](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml)
+- [Diagrama de contexto del Visitante](/modelosUML/01-casos-de-uso/contexto/visitante.puml): `[*] --> PAISES_ABIERTO : navegar()` y `[*] --> DIRECTORIOS_ABIERTO : navegar()`
 - [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Visitante -- navegar`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

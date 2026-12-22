@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > gestionarPreferenciasCookies()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/visitante.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/visitante.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -54,4 +54,4 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Visitante](/modelosUML/00-modelo-del-dominio/visitante.puml): `PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()` y `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()`
+- [Diagrama de contexto del Visitante](/modelosUML/01-casos-de-uso/contexto/visitante.puml): `PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()` y `DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()`

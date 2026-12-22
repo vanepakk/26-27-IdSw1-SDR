@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > iniciarSesion()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -59,6 +59,6 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) y [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml): `SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml) y [Diagrama de contexto del Editor](/modelosUML/01-casos-de-uso/contexto/editor.puml): `SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Visitante -- iniciarSesion`, `abrirPanelGestor ..> iniciarSesion : <<extend>> [credenciales válidas]`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)

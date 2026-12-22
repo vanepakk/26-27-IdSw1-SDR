@@ -5,15 +5,23 @@ skinparam linetype polyline
 
 state PAISES_ABIERTO
 state DIRECTORIOS_ABIERTO
+state SESION_CERRADA
+state PAIS_ABIERTO
 
 [*] --> PAISES_ABIERTO : navegar()
 [*] --> DIRECTORIOS_ABIERTO : navegar()
+[*] --> SESION_CERRADA
+
 PAISES_ABIERTO --> PAISES_ABIERTO : gestionarPreferenciasCookies()
-DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()
 PAISES_ABIERTO --> DIRECTORIOS_ABIERTO : abrirDirectorio()
-DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+
+DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : gestionarPreferenciasCookies()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : abrirSubdirectorio()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : cambiarIdioma()
 DIRECTORIOS_ABIERTO --> DIRECTORIOS_ABIERTO : rellenarFormulario()
+DIRECTORIOS_ABIERTO --> PAISES_ABIERTO : abrirDirectorioRaiz()
+
+SESION_CERRADA --> PAIS_ABIERTO : iniciarSesion()
+SESION_CERRADA --> SESION_CERRADA : iniciarSesion()
 
 @enduml

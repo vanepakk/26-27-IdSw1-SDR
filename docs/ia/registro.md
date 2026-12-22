@@ -44,3 +44,13 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
   - IA: ¿das por buena la Fase 2, corrijo el error y sigo con la Fase 3? → Sí.
 - **Resultado:** una palabra corregida, que ahora coincide con el diagrama de casos de uso.
 - **Revisión:** pendiente
+
+## `refactor(contexto): mover a actores y casos de uso y quitar el general`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** Fase 3 del plan de la tutoría: llevar los diagramas de contexto a «Actores y casos de uso», retirar el general y actualizar los enlaces.
+- **Preguntas:**
+  - Persona: ¿qué archivos reviso para poner las revisiones en «aceptado»? → Una lista de archivos por commit.
+- **Resultado:** imágenes y fuentes en sus carpetas `contexto/`, el general como cuarta iteración y el Visitante con `iniciarSesion()` en su diagrama. No quedan enlaces rotos.
+- **Revisión:** pendiente

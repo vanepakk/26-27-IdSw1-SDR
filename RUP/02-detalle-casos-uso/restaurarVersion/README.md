@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > restaurarVersion()
 
-> |[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+> |[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 > |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -52,7 +52,7 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) -- `VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()`
+- [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml) -- `VERSIONES_ABIERTO --> VERSIONES_ABIERTO : restaurarVersion()`
 - [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) -- `abrirVersiones <.. restaurarVersion : <<extend>>` (condición: rol = Administrador)
 - [Diagrama de estados de Versión](/modelosUML/00-modelo-del-dominio/diagramaEstadosVersion.puml) -- `NoPublicado --> Publicado : se restaura` y `Publicado --> NoPublicado : se publica una versión más nueva`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) -- `Contenido "1" --> "1..*" Versión : tiene`

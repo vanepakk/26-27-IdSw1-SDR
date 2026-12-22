@@ -8,8 +8,6 @@
 
 Quién usa el gestor web y qué objetivos tiene cada actor.
 
-Los diagramas de contexto están en [Modelo del dominio → Diagramas de contexto](/RUP/00-modelo-del-dominio/README.md#diagramas-de-contexto).
-
 ---
 
 ## Actores
@@ -46,3 +44,35 @@ Carpeta: [`primerasIteraciones/`](/RUP/01-actores-casos-uso/primerasIteraciones)
 | Primera | [svg](/RUP/01-actores-casos-uso/primerasIteraciones/primeraIteracion.svg) | [puml](/modelosUML/01-casos-de-uso/primeraIteracion.puml) |
 | Segunda | [svg](/RUP/01-actores-casos-uso/primerasIteraciones/actoresCasosUso-%20segunda%20iteracion.svg) | [puml](/modelosUML/00-modelo-del-dominio/segundaIteraci%C3%B3n.puml) |
 | Segunda, versión 2 | [svg](/RUP/01-actores-casos-uso/primerasIteraciones/segunaIteracion-version2.svg) | [puml](/modelosUML/01-casos-de-uso/segundaIteracion-version2.puml) |
+
+---
+
+## Diagramas de contexto
+
+Carpeta: [`contexto/`](/RUP/01-actores-casos-uso/contexto)
+
+### Iteración final
+
+<div align="center">
+
+| Administrador | Editor | Visitante |
+| :-: | :-: | :-: |
+| ![Administrador](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg) | ![Editor](/RUP/01-actores-casos-uso/contexto/iteracionFinal/editor.svg) | ![Visitante](/RUP/01-actores-casos-uso/contexto/iteracionFinal/visitante.svg) |
+| <sup><i>[Fuente](/modelosUML/01-casos-de-uso/contexto/administrador.puml)</i></sup> | <sup><i>[Fuente](/modelosUML/01-casos-de-uso/contexto/editor.puml)</i></sup> | <sup><i>[Fuente](/modelosUML/01-casos-de-uso/contexto/visitante.puml)</i></sup> |
+
+</div>
+
+### Iteraciones anteriores
+
+| Iteración | Diagrama | Imagen | Fuente |
+|---|---|---|---|
+| 1 | General | [svg](/RUP/01-actores-casos-uso/contexto/primeraIteracion/DiagramaDeContexto000.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/DiagramaDeContexto000.puml) |
+| 1 | Administrador | [svg](/RUP/01-actores-casos-uso/contexto/primeraIteracion/DiagramaDeContexto001-ActorAdministrador.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/DiagramaDeContexto001-ActorAdministrador) |
+| 1 | Editor | [svg](/RUP/01-actores-casos-uso/contexto/primeraIteracion/DiagramaDeContexto001-ActorEditor.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/DiagramaDeContexto001-ActorEditor.puml) |
+| 1 | Usuario | [svg](/RUP/01-actores-casos-uso/contexto/primeraIteracion/DiagramaDeContexto001-ActorUsuario.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/DiagramaDeContexto001-ActorUsuario.puml) |
+| 2 | General | [svg](/RUP/01-actores-casos-uso/contexto/segundaIteracion/segunda%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/segundaIteracion.puml) |
+| 3 | General | [svg](/RUP/01-actores-casos-uso/contexto/terceraIteracion/DiagramaDeContexto000-tercera%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/DiagramaDeContexto000-terceraIteracion.puml) |
+| 3 | Administrador | [svg](/RUP/01-actores-casos-uso/contexto/terceraIteracion/diagramaContextoAdministrador-%20tercera%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/diagramaContextoAdministrador-terceraIteracion.puml) |
+| 3 | Editor | [svg](/RUP/01-actores-casos-uso/contexto/terceraIteracion/diagramaContextoEditor-%20tercera%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/diagramaContextoEditor-terceraIteracion) |
+| 3 | Visitante | [svg](/RUP/01-actores-casos-uso/contexto/terceraIteracion/diagramaContextoVisitante%20-%20tercera%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/diagramaContextoVisitante-terceraIteracion.puml) |
+| 4 | General | [svg](/RUP/01-actores-casos-uso/contexto/cuartaIteracion/ultimaIteracion.svg) | [puml](/modelosUML/01-casos-de-uso/contexto/iteracionFinal.puml) |

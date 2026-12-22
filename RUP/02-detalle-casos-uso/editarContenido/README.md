@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > editarContenido()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -69,7 +69,7 @@
 
 ## Referencias
 
-- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml): `VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()`
+- [Diagrama de contexto del Editor](/modelosUML/01-casos-de-uso/contexto/editor.puml): `VISTA_ABIERTO --> VISTA_ABIERTO : editarContenido()`
 - [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Editor -- editarContenido`
 - [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml)
 - [Flujo de publicación de contenido](/modelosUML/00-modelo-del-dominio/publicacionContenido.puml)

@@ -8,7 +8,7 @@
 
 Conceptos del negocio con el vocabulario de la clienta, en dos bloques: **FUNIBER** (cómo funciona hoy) y **GESTOR-WEB** (solución propuesta).
 
-**Contenido:** [Diagrama de clases](#diagrama-de-clases) · [Diagramas de estados](#diagramas-de-estados) · [Diagramas de flujo](#diagramas-de-flujo) · [Diagramas de contexto](#diagramas-de-contexto)
+**Contenido:** [Diagrama de clases](#diagrama-de-clases) · [Diagramas de estados](#diagramas-de-estados) · [Diagramas de flujo](#diagramas-de-flujo)
 
 ---
 
@@ -64,39 +64,3 @@ Carpeta: [`diagramaDeFlujo/`](/RUP/00-modelo-del-dominio/diagramaDeFlujo)
 | <sup><i>Fuente: [adaptaciónOfertaAcadémicaPorPaís.puml](/modelosUML/00-modelo-del-dominio/adaptaci%C3%B3nOfertaAcad%C3%A9micaPorPa%C3%ADs.puml)</i></sup> |
 
 </div>
-
----
-
-## Diagramas de contexto
-
-Carpeta: [`diagramasDeContexto/`](/RUP/00-modelo-del-dominio/diagramasDeContexto)
-
-### Iteración final
-
-<div align="center">
-
-| General |
-|:-:|
-| ![General](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/ultimaIteracion.svg) |
-| <sup><i>Fuente: [iteracionFinal.puml](/modelosUML/00-modelo-del-dominio/iteracionFinal.puml)</i></sup> |
-
-| Administrador | Editor | Visitante |
-| :-: | :-: | :-: |
-| ![Administrador](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg) | ![Editor](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg) | ![Visitante](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/visitante.svg) |
-| <sup><i>[Fuente](/modelosUML/00-modelo-del-dominio/administrador.puml)</i></sup> | <sup><i>[Fuente](/modelosUML/00-modelo-del-dominio/editor.puml)</i></sup> | <sup><i>[Fuente](/modelosUML/00-modelo-del-dominio/visitante.puml)</i></sup> |
-
-</div>
-
-### Iteraciones anteriores
-
-| Iteración | Diagrama | Imagen | Fuente |
-|---|---|---|---|
-| 1 | General | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/primeraIteracion/DiagramaDeContexto000.svg) | [puml](/modelosUML/00-modelo-del-dominio/DiagramaDeContexto000.puml) |
-| 1 | Administrador | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/primeraIteracion/DiagramaDeContexto001-ActorAdministrador.svg) | [puml](/modelosUML/00-modelo-del-dominio/DiagramaDeContexto001-ActorAdministrador) |
-| 1 | Editor | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/primeraIteracion/DiagramaDeContexto001-ActorEditor.svg) | [puml](/modelosUML/00-modelo-del-dominio/DiagramaDeContexto001-ActorEditor.puml) |
-| 1 | Usuario | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/primeraIteracion/DiagramaDeContexto001-ActorUsuario.svg) | [puml](/modelosUML/00-modelo-del-dominio/DiagramaDeContexto001-ActorUsuario.puml) |
-| 2 | General | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/segundaIteracion/segunda%20iteracion.svg) | [puml](/modelosUML/01-casos-de-uso/segundaIteracion.puml) |
-| 3 | General | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/terceraIteracion/DiagramaDeContexto000-tercera%20iteracion.svg) | [puml](/modelosUML/00-modelo-del-dominio/DiagramaDeContexto000-terceraIteracion.puml) |
-| 3 | Administrador | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/terceraIteracion/diagramaContextoAdministrador-%20tercera%20iteracion.svg) | [puml](/modelosUML/00-modelo-del-dominio/diagramaContextoAdministrador-terceraIteracion.puml) |
-| 3 | Editor | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/terceraIteracion/diagramaContextoEditor-%20tercera%20iteracion.svg) | [puml](/modelosUML/00-modelo-del-dominio/diagramaContextoEditor-terceraIteracion) |
-| 3 | Visitante | [svg](/RUP/00-modelo-del-dominio/diagramasDeContexto/terceraIteracion/diagramaContextoVisitante%20-%20tercera%20iteracion.svg) | [puml](/modelosUML/00-modelo-del-dominio/diagramaContextoVisitante-terceraIteracion.puml) |

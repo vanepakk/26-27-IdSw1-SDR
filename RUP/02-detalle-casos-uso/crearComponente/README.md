@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > crearComponente()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/admin.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -51,6 +51,6 @@
 
 ## Referencias
 
-* [Diagrama de contexto del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml) — `VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()`
+* [Diagrama de contexto del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml) — `VISTA_ABIERTO --> VISTA_ABIERTO : crearComponente()`
 * [Actores y casos de uso (iteración final)](/modelosUML/01-casos-de-uso/segundaPropuesta.puml) — `crearComponente ..> editarVista : <<extend>>`
 * [Modelo del dominio](/modelosUML/00-modelo-del-dominio/ModeloDeDominioAtributos.puml) — `Vista "*" --> "*" Componente : se compone de`; atributos de `Componente`: tipo, denominación; `Componente en la Vista { orden de visualización }`; Tipo de componente: formulario, contacto

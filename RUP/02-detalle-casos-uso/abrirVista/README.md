@@ -6,7 +6,7 @@
 
 # Gestor web FUNIBER > abrirVista()
 
-|[🏠️](/README.md)|[DdC](/RUP/00-modelo-del-dominio/diagramasDeContexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
+|[🏠️](/README.md)|[DdC](/RUP/01-actores-casos-uso/contexto/iteracionFinal/editor.svg)|**Detalle**|Análisis|Diseño|Desarrollo|Pruebas|
 |-|-|-|-|-|-|-|
 
 <div align=center>
@@ -61,6 +61,6 @@ Ninguna.
 
 ## Referencias
 
-- [Diagrama de contexto del Editor](/modelosUML/00-modelo-del-dominio/editor.puml) y [del Administrador](/modelosUML/00-modelo-del-dominio/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()`, `PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()` y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
+- [Diagrama de contexto del Editor](/modelosUML/01-casos-de-uso/contexto/editor.puml) y [del Administrador](/modelosUML/01-casos-de-uso/contexto/administrador.puml): `DIRECTORIOS_ABIERTO --> VISTA_ABIERTO : abrirVista()`, `PAISES_ABIERTO --> VISTA_ABIERTO : abrirVista()` y `VERSIONES_ABIERTO --> VISTA_ABIERTO : abrirVista()`
 - [Diagrama de actores y casos de uso](/modelosUML/01-casos-de-uso/segundaPropuesta.puml): `Editor -- abrirVista`
 - [publicarContenido()](/RUP/02-detalle-casos-uso/publicarContenido/README.md): sale de `VISTA_ABIERTO`, el estado al que lleva este caso de uso
