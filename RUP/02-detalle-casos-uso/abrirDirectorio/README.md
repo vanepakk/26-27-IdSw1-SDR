@@ -55,7 +55,7 @@
 ## Notas
 
 - **El Visitante no ve la Vista:** ve el Contenido publicado de la vista principal del Directorio, no la Vista.
-- Desde `VISTA_ABIERTO` (solo Editor y Administrador), `abrirDirectorio()` vuelve al Directorio de la Vista abierta, sin selección.
+- Desde `VISTA_ABIERTO` (solo Editor y Administrador), `abrirDirectorio()` vuelve al Directorio de la Vista abierta, sin introducir Directorio.
 
 ## Referencias
 

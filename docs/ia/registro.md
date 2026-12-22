@@ -64,3 +64,13 @@ Para ver los cambios de un commit: `git log --oneline` para buscar su nombre y `
   - IA: ¿das por buena la Fase 3 y sigo con la Fase 4? → Sí, con las revisiones completadas a mano.
 - **Resultado:** en 19 casos de uso el actor «introduce» o «solicita» y el sistema «permite introducir», en lugar de seleccionar. Quedan dos notas de diseño con «selección» y «seleccionado», pendientes de decidir.
 - **Revisión:** pendiente
+
+## `fix(detalle): quitar «selección» de dos notas de diseño`
+
+**Fecha:** 2026-12-22 · **Persona:** RrubioCasa · **IA:** Claude Code (Opus 5.6)
+
+- **Prompt:** cambiar las dos frases de las notas de diseño que aún hablaban de seleccionar.
+- **Preguntas:**
+  - IA: ¿cambio las frases de `abrirDirectorio` y `publicarContenido` como propongo? → Sí.
+- **Resultado:** las dos notas usan ahora los mismos verbos que el escenario.
+- **Revisión:** pendiente

@@ -55,7 +55,7 @@ Ninguna.
 ## Notas de diseño
 
 - Sustituye a `publicarVista()`: «Se publica Contenido. La Vista es una plantilla y no se publica» (decisión acordada con el clientes).
-- Se elige Contenido a Contenido: solo se publica lo seleccionado, lo demás no cambia.
+- Se publica Contenido a Contenido: solo se publica el solicitado, lo demás no cambia.
 - Mismo estilo que `editarVista()`: sin `<<choice>>` ni cancelación, autotransición sobre `VISTA_ABIERTO`.
 
 ## Referencias
